@@ -5,6 +5,9 @@
 import { normalizeWithMap, parseTerms } from '../_lib/normalize.js';
 
 const MAX_PAGE_SIZE = 20;
+const MAX_PAGE = 50;
+const MAX_QUERY_LEN = 80;
+const MAX_TERM_LEN = 30;
 const SNIPPETS_PER_DOC = 3;
 const SNIPPET_CHARS = 160;
 
@@ -35,12 +38,15 @@ async function rankDocs(env, ctx, terms, version) {
     if (counts.every((c) => c > 0)) ranked.push([r.id, counts.reduce((a, b) => a + b, 0)]);
   }
   ranked.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-  ctx.waitUntil(
-    env.DB.batch([
-      env.DB.prepare('INSERT OR REPLACE INTO rank_cache (key, value) VALUES (?1, ?2)').bind(key, JSON.stringify(ranked)),
-      env.DB.prepare('DELETE FROM rank_cache WHERE rowid <= (SELECT MAX(rowid) FROM rank_cache) - 5000'),
-    ]).catch(() => {}),
-  );
+  // Only cache non-empty results so random gibberish probes cannot exhaust D1 write quota
+  if (ranked.length > 0) {
+    ctx.waitUntil(
+      env.DB.batch([
+        env.DB.prepare('INSERT OR REPLACE INTO rank_cache (key, value) VALUES (?1, ?2)').bind(key, JSON.stringify(ranked)),
+        env.DB.prepare('DELETE FROM rank_cache WHERE rowid <= (SELECT MAX(rowid) FROM rank_cache) - 5000'),
+      ]).catch(() => {}),
+    );
+  }
   return ranked;
 }
 
@@ -67,7 +73,8 @@ export async function onRequestGet(context) {
   try {
     return await handle(context);
   } catch (e) {
-    return json({ error: String(e && e.message || e) }, 500);
+    console.error('search error:', e);
+    return json({ error: 'search service temporarily unavailable' }, 500);
   }
 }
 
@@ -75,10 +82,16 @@ async function handle({ request, env, waitUntil }) {
   const ctx = { waitUntil };
   if (!env.DB) return json({ error: 'search database not bound' }, 503);
   const url = new URL(request.url);
-  const terms = parseTerms(url.searchParams.get('q') ?? '');
+  const rawQ = (url.searchParams.get('q') ?? '').trim();
+  if (rawQ.length > MAX_QUERY_LEN) {
+    return json({ error: `query too long (max ${MAX_QUERY_LEN} chars)` }, 400);
+  }
+  const terms = parseTerms(rawQ).map((t) => t.slice(0, MAX_TERM_LEN)).filter(Boolean);
   if (!terms.length) return json({ terms: [], total: 0, page: 1, results: [] });
-  const page = Math.max(1, Number(url.searchParams.get('page')) || 1);
-  const size = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(url.searchParams.get('size')) || 10));
+  const rawPage = Number(url.searchParams.get('page')) || 1;
+  const page = Math.min(MAX_PAGE, Math.max(1, Math.floor(rawPage)));
+  const size = Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(Number(url.searchParams.get('size')) || 10)));
+  if (rawPage > MAX_PAGE) return json({ terms, total: 0, page, size, results: [] });
 
   const version = (await env.DB.prepare("SELECT value FROM meta WHERE name = 'version'").first('value')) || '';
   const ranked = await rankDocs(env, ctx, terms, version);

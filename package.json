@@ -3,6 +3,7 @@
     "astro": "^5.7.0"
   },
   "name": "xianmiwenku",
+  "packageManager": "pnpm@12.21.0",
   "private": true,
   "scripts": {
     "build": "astro build",

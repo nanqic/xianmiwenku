@@ -14,9 +14,9 @@
 python -m venv .venv
 .venv/Scripts/pip install -r scripts/requirements-sync.txt   # Windows
 .venv/Scripts/python scripts/sync_xianmixuezi.py --include-famen --max-pages 80 --allow-partial
-npm install
-npm run dev     # 本地预览
-npm run build   # 构建输出 dist/
+pnpm install
+pnpm run dev     # 本地预览
+pnpm run build   # 构建输出 dist/
 ```
 
 ## 全文搜索（Cloudflare D1）

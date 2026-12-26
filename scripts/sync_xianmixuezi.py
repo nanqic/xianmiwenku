@@ -287,6 +287,8 @@ def clean_markdown(md: str) -> str:
         lines.append(line)
     text = "\n".join(lines)
     text = re.sub(r"^(#{1,6})\s*<https?://[^>]+#h\.[^>]+>\s*", r"\1 ", text, flags=re.M)
+    # Card links: [![](img) <raw url>](dest) -> [![](img)](dest)
+    text = re.sub(r"(\[!\[[^\]]*\]\([^)]+\))\s+https?://[^\]\s]+\]", r"\1]", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 

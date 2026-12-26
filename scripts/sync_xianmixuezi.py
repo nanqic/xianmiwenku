@@ -620,6 +620,8 @@ class PageRecord:
     title: str
     markdown: str
     content_hash: str
+    structure_hash: str = ""
+    slot_images: List[Optional[str]] = field(default_factory=list)
     body_links: List[str] = field(default_factory=list)
     images: List[str] = field(default_factory=list)
     cover: Optional[str] = None
@@ -815,6 +817,8 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
     famen_nav_tree: List[dict] = []
     errors: List[str] = []
     ok_pages = 0
+    reused_img_pages = 0
+    downloaded_img_count = 0
 
     headers = {"User-Agent": USER_AGENT, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5"}
 
@@ -913,22 +917,68 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                 body_links = clean_container(content_node, url, allowed_hosts, embeds_out)
                 site, route = url_to_route(url)
 
-                page_images: List[str] = []
+                page_title = extract_page_title(soup, url)
+                if route == "法门类" and page_title in ("修持法门", "显密学子"):
+                    page_title = "法门总览"
+
+                # Collect valid <img> slots & compute URL-independent structure hash
+                valid_imgs: List[Tuple[Tag, str]] = []
                 for img in list(content_node.find_all("img")):
                     src = (img.get("src") or img.get("data-src") or "").strip()
                     if not src or src.startswith("data:") or args.no_images:
                         img.decompose()
                         continue
-                    local_path = download_image(client, urljoin(url, src), state, args.dry_run)
-                    if local_path:
-                        img["src"] = local_path
-                        page_images.append(local_path)
-                    else:
-                        img.decompose()
+                    slot_idx = len(valid_imgs)
+                    valid_imgs.append((img, urljoin(url, src)))
+                    img["src"] = f"XMWK_IMG_SLOT_{slot_idx}"
 
-                page_title = extract_page_title(soup, url)
-                if route == "法门类" and page_title in ("修持法门", "显密学子"):
-                    page_title = "法门总览"
+                skeleton_md = clean_markdown(
+                    html_to_md(str(content_node), heading_style="ATX", bullets="-"),
+                    page_title,
+                    embeds_out,
+                )
+                structure_hash = sha256_text(f"{page_title}\n{len(valid_imgs)}\n{skeleton_md}")
+
+                # Incremental image skip: if page structure is unchanged and all cached
+                # local images exist on disk, reuse them with 0 image CDN requests.
+                prev_entry = prev_pages.get(url)
+                prev_slots = prev_entry.get("slotImages") if isinstance(prev_entry, dict) else None
+                can_reuse_images = (
+                    not args.refresh_images
+                    and not args.no_images
+                    and prev_entry is not None
+                    and prev_entry.get("structureHash") == structure_hash
+                    and isinstance(prev_slots, list)
+                    and len(prev_slots) == len(valid_imgs)
+                    and all(
+                        (pth is None) or (REPO_ROOT / "public" / unquote(pth).lstrip("/")).exists()
+                        for pth in prev_slots
+                    )
+                )
+
+                page_images: List[str] = []
+                slot_images: List[Optional[str]] = []
+                if can_reuse_images:
+                    if valid_imgs:
+                        reused_img_pages += 1
+                    for (img, _), local_path in zip(valid_imgs, prev_slots):
+                        slot_images.append(local_path)
+                        if local_path:
+                            img["src"] = local_path
+                            page_images.append(local_path)
+                        else:
+                            img.decompose()
+                else:
+                    for img, full_src in valid_imgs:
+                        local_path = download_image(client, full_src, state, args.dry_run)
+                        downloaded_img_count += 1
+                        slot_images.append(local_path)
+                        if local_path:
+                            img["src"] = local_path
+                            page_images.append(local_path)
+                        else:
+                            img.decompose()
+
                 body_md = clean_markdown(
                     html_to_md(str(content_node), heading_style="ATX", bullets="-"),
                     page_title,
@@ -946,6 +996,8 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                     title=page_title,
                     markdown=body_md,
                     content_hash="",
+                    structure_hash=structure_hash,
+                    slot_images=slot_images,
                     body_links=body_links,
                     images=page_images,
                 )
@@ -954,7 +1006,8 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
     truncated = remaining > 0 and args.max_pages > 0 and len(visited) >= args.max_pages
     complete = not truncated and remaining == 0
     print(f"\nCrawl: visited={len(visited)} ok={ok_pages} saved={len(records_by_url)} "
-          f"errors={len(errors)} queued_left={remaining} complete={complete}")
+          f"errors={len(errors)} queued_left={remaining} complete={complete} "
+          f"img_reused_pages={reused_img_pages} img_downloaded={downloaded_img_count}")
 
     # --- Safety guards ---
     if any(u in errors for u in start_urls) or ok_pages == 0:
@@ -992,6 +1045,7 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                         rec.markdown,
                     ).strip()
                 rec.images = [i for i in rec.images if i not in decorative_imgs]
+                rec.slot_images = [None if p in decorative_imgs else p for p in rec.slot_images]
 
     # Assign real covers (skipping images reused across >=3 pages)
     real_img_freq = Counter(img for rec in records_by_url.values() for img in set(rec.images))
@@ -1092,6 +1146,8 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
             "route": rec.route,
             "title": rec.title,
             "hash": rec.content_hash,
+            "structureHash": rec.structure_hash,
+            "slotImages": rec.slot_images,
         }
 
     # --- Preserve previously synced pages that transiently failed this run ---
@@ -1182,6 +1238,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--delay-min", type=float, default=0.2, help="Min polite delay per worker (s)")
     p.add_argument("--delay-max", type=float, default=0.5, help="Max polite delay per worker (s)")
     p.add_argument("--no-images", action="store_true", help="Skip downloading images")
+    p.add_argument("--refresh-images", action="store_true", help="Force re-downloading images even if page structure is unchanged")
     p.add_argument("--dry-run", action="store_true", help="Crawl & report without writing files")
     p.add_argument("--allow-partial", action="store_true", help="Allow writing a limited seed crawl")
     return p.parse_args()

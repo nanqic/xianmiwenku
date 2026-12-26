@@ -1201,6 +1201,20 @@ button:active {
   color: var(--gold);
 }
 
+.prose blockquote.resource-card ul {
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.prose blockquote.resource-card li {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;

@@ -48,6 +48,13 @@ try:
 except ImportError:
     HAS_PILLOW = False
 
+try:
+    from pypdf import PdfReader
+
+    HAS_PYPDF = True
+except ImportError:
+    HAS_PYPDF = False
+
 # ---------------------------------------------------------------------------
 # Paths & Constants
 # ---------------------------------------------------------------------------
@@ -100,6 +107,9 @@ ALLOWED_IMAGE_DOMAINS = (
     "xianmixuezi.com",
 )
 CONTROL_WS_RE = re.compile(r"[\x00-\x20\x7f]+")
+DRIVE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,80}$")
+MAX_PDF_EXTRACT_BYTES = 5 * 1024 * 1024
+MAX_EXTRACTED_TEXT_CHARS = 120_000
 
 
 def is_safe_http_url(url: str) -> bool:
@@ -308,7 +318,12 @@ def clean_external_resource_url(url: str) -> Tuple[str, str, str]:
     return "link", url, host or "外部资源"
 
 
-def format_embed_markdown(kind: str, clean_url: str, label: str) -> str:
+def format_embed_markdown(
+    kind: str,
+    clean_url: str,
+    label: str,
+    folder_items: Optional[List[Tuple[str, str]]] = None,
+) -> str:
     titles = {
         "video": "视频资源",
         "drive": "网盘资料",
@@ -321,11 +336,173 @@ def format_embed_markdown(kind: str, clean_url: str, label: str) -> str:
     if not clean_label or clean_label.lower() in ("drive folder", "folderview", "embeddedfolderview"):
         clean_label = {
             "video": "前往 YouTube 观看视频",
-            "drive": "前往 Google Drive 查看或下载资料",
+            "drive": "前往 Google Drive 查看全部资料",
             "doc": "查看在线文档",
             "link": clean_url,
         }.get(kind, clean_url)
-    return f"\n\n> **{badge}**：[{clean_label}]({clean_url})\n\n"
+    block = f"\n\n> **{badge}**：[{clean_label}]({clean_url})"
+    if folder_items:
+        block += "\n>"
+        for item_name, item_url in folder_items:
+            safe_name = item_name.replace("[", "［").replace("]", "］")
+            block += f"\n> - [{safe_name}]({item_url})"
+    return block + "\n\n"
+
+
+def extract_drive_folder_id(url: str) -> Optional[str]:
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    if "drive.google.com" not in host and "docs.google.com" not in host:
+        return None
+    m = re.search(r"/drive/folders/([A-Za-z0-9_-]{10,80})", parsed.path)
+    if m:
+        return m.group(1)
+    qs = parse_qs(parsed.query)
+    fid = qs.get("id", [""])[0]
+    if ("folderview" in parsed.path or "embeddedfolderview" in parsed.path) and DRIVE_ID_RE.match(fid):
+        return fid
+    return None
+
+
+def extract_google_doc_id(url: str) -> Optional[str]:
+    parsed = urlparse(url)
+    if "docs.google.com" not in parsed.netloc.lower():
+        return None
+    m = re.search(r"/document/d/([A-Za-z0-9_-]{10,80})", parsed.path)
+    return m.group(1) if m else None
+
+
+def fetch_drive_folder_items(
+    client: httpx.Client,
+    folder_id: str,
+    state: "SyncState",
+    refresh: bool = False,
+) -> List[Tuple[str, str]]:
+    """Fetch public Google Drive folder file listing without downloading binaries."""
+    if not DRIVE_ID_RE.match(folder_id):
+        return []
+    with state.lock:
+        if not refresh and folder_id in state.drive_folders:
+            return [tuple(x) for x in state.drive_folders[folder_id]]
+
+    url = f"https://drive.google.com/embeddedfolderview?id={folder_id}#list"
+    items: List[Tuple[str, str]] = []
+    seen: Set[str] = set()
+    try:
+        with state.img_sem:
+            resp = client.get(url, follow_redirects=False, timeout=12.0)
+        if resp.status_code == 200 and "text/html" in resp.headers.get("content-type", ""):
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                name = a.get_text(" ", strip=True)
+                href = a["href"].strip()
+                if not name or not is_safe_http_url(href):
+                    continue
+                # Normalize Drive file / subfolder links
+                m_file = re.search(r"/file/d/([A-Za-z0-9_-]{10,80})", href)
+                m_dir = re.search(r"/drive/folders/([A-Za-z0-9_-]{10,80})", href)
+                if m_file:
+                    clean_href = f"https://drive.google.com/file/d/{m_file.group(1)}/view"
+                elif m_dir:
+                    clean_href = f"https://drive.google.com/drive/folders/{m_dir.group(1)}"
+                else:
+                    clean_href = href.split("?")[0]
+                if clean_href in seen:
+                    continue
+                seen.add(clean_href)
+                items.append((name, clean_href))
+                if len(items) >= 60:
+                    break
+    except Exception as exc:
+        print(f"  [WARN] drive folder list failed {folder_id}: {exc}")
+
+    with state.lock:
+        state.drive_folders[folder_id] = [list(x) for x in items]
+    return items
+
+
+def extract_fallback_doc_text(
+    client: httpx.Client,
+    embed_meta: List[Tuple[str, str, List[Tuple[str, str]]]],
+    state: "SyncState",
+) -> Optional[str]:
+    """
+    Only for pages that have almost no webpage prose of their own:
+    extract plain text from an embedded public Google Doc or a small PDF (<=5MB)
+    so readers still get readable text without storing binary PDFs in Git.
+    """
+    has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
+
+    # 1) Try public Google Doc plain text export
+    for kind, clean_u, _ in embed_meta:
+        doc_id = extract_google_doc_id(clean_u)
+        if not doc_id:
+            continue
+        export_url = f"https://docs.google.com/document/d/{doc_id}/export?format=txt"
+        try:
+            with state.img_sem:
+                resp = client.get(export_url, follow_redirects=True, timeout=15.0)
+            if resp.status_code == 200 and "text/plain" in resp.headers.get("content-type", ""):
+                txt = resp.text.lstrip("\ufeff").strip()
+                if len(txt) >= 30:
+                    return txt[:MAX_EXTRACTED_TEXT_CHARS]
+        except Exception:
+            pass
+
+    # 2) Try small PDF inside embedded Drive folder (if pypdf is installed)
+    if not HAS_PYPDF:
+        return None
+    for _, _, items in embed_meta:
+        for name, item_url in items:
+            if not name.lower().endswith(".pdf"):
+                continue
+            m = re.search(r"/file/d/([A-Za-z0-9_-]{10,80})", item_url)
+            if not m:
+                continue
+            dl_url = f"https://drive.google.com/uc?export=download&id={m.group(1)}"
+            try:
+                cur_url = dl_url
+                pdf_bytes: Optional[bytes] = None
+                with state.img_sem:
+                    for _hop in range(4):
+                        if not is_allowed_image_url(cur_url, has_proxy=has_proxy):
+                            break
+                        with client.stream("GET", cur_url, follow_redirects=False, timeout=20.0) as resp:
+                            if resp.status_code in (301, 302, 303, 307, 308):
+                                loc = resp.headers.get("location", "").strip()
+                                if not loc:
+                                    break
+                                cur_url = urljoin(cur_url, loc)
+                                continue
+                            if resp.status_code != 200:
+                                break
+                            ct = resp.headers.get("content-type", "").lower()
+                            if "pdf" not in ct and "octet-stream" not in ct:
+                                break
+                            chunks, total = [], 0
+                            too_big = False
+                            for chunk in resp.iter_bytes():
+                                total += len(chunk)
+                                if total > MAX_PDF_EXTRACT_BYTES:
+                                    too_big = True
+                                    break
+                                chunks.append(chunk)
+                            if not too_big:
+                                pdf_bytes = b"".join(chunks)
+                            break
+                if pdf_bytes:
+                    reader = PdfReader(io.BytesIO(pdf_bytes))
+                    parts = []
+                    for page in reader.pages[:120]:
+                        t = (page.extract_text() or "").strip()
+                        if t:
+                            parts.append(t)
+                    joined = "\n\n".join(parts).strip()
+                    if len(joined) >= 40:
+                        return joined[:MAX_EXTRACTED_TEXT_CHARS]
+            except Exception as exc:
+                print(f"  [WARN] pdf text extract failed {name}: {exc}")
+    return None
 
 
 def safe_extension(raw_url: str, content_type: str = "") -> str:
@@ -449,7 +626,7 @@ def clean_container(
     container: Tag,
     base_url: str,
     allowed_hosts: Set[str],
-    embeds_out: Dict[str, str],
+    embeds_out: Dict[str, Tuple[str, str, str]],
 ) -> List[str]:
     """
     Strip boilerplate, unwrap Google redirects, collect external embeds via
@@ -470,7 +647,7 @@ def clean_container(
             return None
         seen_embed_urls.add(clean_u)
         token = f"XMWKEMBEDTOKEN{len(embeds_out)}END"
-        embeds_out[token] = format_embed_markdown(kind, clean_u, label or default_lbl)
+        embeds_out[token] = (kind, clean_u, label or default_lbl)
         return token
 
     # 1) Replace iframes (YouTube playlists, Drive previews, Docs embeds)
@@ -633,6 +810,7 @@ class PageRecord:
 class SyncState:
     manifest: Dict[str, dict] = field(default_factory=dict)
     downloaded_images: Dict[str, str] = field(default_factory=dict)
+    drive_folders: Dict[str, List[List[str]]] = field(default_factory=dict)
     img_sem: threading.Semaphore = field(default_factory=lambda: threading.Semaphore(2))
     lock: threading.Lock = field(default_factory=threading.Lock)
     changed: bool = False
@@ -805,7 +983,11 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
 
     manifest = load_manifest()
     prev_pages: Dict[str, dict] = manifest.get("pages", {})
-    state = SyncState(manifest=manifest)
+    prev_drive_folders: Dict[str, List[List[str]]] = manifest.get("driveFolders", {})
+    state = SyncState(
+        manifest=manifest,
+        drive_folders={k: list(v) for k, v in prev_drive_folders.items() if isinstance(v, list)},
+    )
 
     visited: Set[str] = set()
     queued: Set[str] = set(start_urls)
@@ -913,8 +1095,8 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                     enqueue(norm, high=is_hi)
 
                 content_node = extract_google_sites_content(soup)
-                embeds_out: Dict[str, str] = {}
-                body_links = clean_container(content_node, url, allowed_hosts, embeds_out)
+                embeds_raw: Dict[str, Tuple[str, str, str]] = {}
+                body_links = clean_container(content_node, url, allowed_hosts, embeds_raw)
                 site, route = url_to_route(url)
 
                 page_title = extract_page_title(soup, url)
@@ -932,10 +1114,14 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                     valid_imgs.append((img, urljoin(url, src)))
                     img["src"] = f"XMWK_IMG_SLOT_{slot_idx}"
 
+                base_embeds_md = {
+                    tok: format_embed_markdown(kind, clean_u, lbl)
+                    for tok, (kind, clean_u, lbl) in embeds_raw.items()
+                }
                 skeleton_md = clean_markdown(
                     html_to_md(str(content_node), heading_style="ATX", bullets="-"),
                     page_title,
-                    embeds_out,
+                    base_embeds_md,
                 )
                 structure_hash = sha256_text(f"{page_title}\n{len(valid_imgs)}\n{skeleton_md}")
 
@@ -943,11 +1129,14 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                 # local images exist on disk, reuse them with 0 image CDN requests.
                 prev_entry = prev_pages.get(url)
                 prev_slots = prev_entry.get("slotImages") if isinstance(prev_entry, dict) else None
+                page_unchanged = (
+                    prev_entry is not None
+                    and prev_entry.get("structureHash") == structure_hash
+                )
                 can_reuse_images = (
                     not args.refresh_images
                     and not args.no_images
-                    and prev_entry is not None
-                    and prev_entry.get("structureHash") == structure_hash
+                    and page_unchanged
                     and isinstance(prev_slots, list)
                     and len(prev_slots) == len(valid_imgs)
                     and all(
@@ -955,6 +1144,20 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                         for pth in prev_slots
                     )
                 )
+
+                # Expand embedded Google Drive folders into readable file lists
+                embeds_out: Dict[str, str] = {}
+                embed_meta: List[Tuple[str, str, List[Tuple[str, str]]]] = []
+                for tok, (kind, clean_u, lbl) in embeds_raw.items():
+                    folder_items: List[Tuple[str, str]] = []
+                    if kind == "drive":
+                        fid = extract_drive_folder_id(clean_u)
+                        if fid:
+                            folder_items = fetch_drive_folder_items(
+                                client, fid, state, refresh=(not page_unchanged or args.refresh_images)
+                            )
+                    embeds_out[tok] = format_embed_markdown(kind, clean_u, lbl, folder_items or None)
+                    embed_meta.append((kind, clean_u, folder_items))
 
                 page_images: List[str] = []
                 slot_images: List[Optional[str]] = []
@@ -984,6 +1187,19 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                     page_title,
                     embeds_out,
                 )
+
+                # If this page has almost no webpage prose and only embedded Drive/Docs,
+                # extract plain text from the Doc or small PDF so it's readable in-mirror.
+                if embed_meta:
+                    prose_only = "\n".join(
+                        ln for ln in body_md.splitlines()
+                        if ln.strip() and not ln.strip().startswith((">", "!", "#"))
+                    )
+                    if len(prose_only.strip()) < 40:
+                        extracted = extract_fallback_doc_text(client, embed_meta, state)
+                        if extracted:
+                            body_md = f"{body_md}\n\n### 文档正文\n\n{extracted}".strip()
+
                 depth = len([s for s in route.split("/") if s])
                 if len(body_md) < 8 and not page_images and depth > 2:
                     print("  [SKIP] empty page")
@@ -1204,8 +1420,11 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                 nav_path.write_text(new_nav, encoding="utf-8")
                 state.changed = True
 
-        # Save manifest (pages only — never persist ephemeral Google signed image URLs)
-        if save_manifest({"pages": pages_manifest}):
+        # Save manifest (pages + cached Drive folder listings — never ephemeral image URLs)
+        manifest_payload: Dict[str, dict] = {"pages": pages_manifest}
+        if state.drive_folders:
+            manifest_payload["driveFolders"] = state.drive_folders
+        if save_manifest(manifest_payload):
             state.changed = True
 
         # Only touch sync.json timestamp when real content/nav/images changed,

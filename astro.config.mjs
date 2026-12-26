@@ -4,15 +4,32 @@ import path from 'node:path';
 
 function loadSyncedRoutes() {
   const routes = new Set();
+  const byTwoSeg = new Map();
+  const byLeaf = new Map();
+  const addUnique = (map, key, val) => {
+    if (!key) return;
+    if (!map.has(key)) map.set(key, val);
+    else if (map.get(key) !== val) map.set(key, null); // ambiguous
+  };
+
   const dir = 'src/content/pages';
-  if (!fs.existsSync(dir)) return routes;
+  if (!fs.existsSync(dir)) return { routes, byTwoSeg, byLeaf };
   for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith('.md')) continue;
     const head = fs.readFileSync(path.join(dir, file), 'utf8').slice(0, 1200);
     const m = head.match(/^route:\s*"([^"]*)"/m);
-    if (m) routes.add(m[1]);
+    if (!m) continue;
+    const r = m[1];
+    routes.add(r);
+    const parts = r.split('/').filter(Boolean);
+    if (parts.length >= 2) {
+      addUnique(byTwoSeg, parts.slice(-2).join('/'), r);
+    }
+    if (parts.length >= 1) {
+      addUnique(byLeaf, parts[parts.length - 1], r);
+    }
   }
-  return routes;
+  return { routes, byTwoSeg, byLeaf };
 }
 
 function encodeRoute(route) {
@@ -58,7 +75,21 @@ function extractText(node) {
 }
 
 function rehypeMirrorEnhance() {
-  const syncedRoutes = loadSyncedRoutes();
+  const { routes: syncedRoutes, byTwoSeg, byLeaf } = loadSyncedRoutes();
+
+  const resolveSyncedRoute = (mirrorRoute) => {
+    if (syncedRoutes.has(mirrorRoute)) return mirrorRoute;
+    const parts = mirrorRoute.split('/').filter(Boolean);
+    if (parts.length >= 2) {
+      const hit2 = byTwoSeg.get(parts.slice(-2).join('/'));
+      if (hit2) return hit2;
+    }
+    if (parts.length >= 1) {
+      const hit1 = byLeaf.get(parts[parts.length - 1]);
+      if (hit1) return hit1;
+    }
+    return null;
+  };
 
   const walk = (node) => {
     if (!node.children) return;
@@ -102,8 +133,9 @@ function rehypeMirrorEnhance() {
           const href = rawHref;
           const mirrorRoute = normalizeMirrorHref(href);
           if (mirrorRoute !== null) {
-            if (syncedRoutes.has(mirrorRoute)) {
-              child.properties.href = encodeRoute(mirrorRoute);
+            const resolved = resolveSyncedRoute(mirrorRoute);
+            if (resolved !== null) {
+              child.properties.href = encodeRoute(resolved);
               return [child];
             }
             // Internal page not yet included in partial seed sync: show as plain subtle label

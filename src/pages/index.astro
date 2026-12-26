@@ -6,6 +6,12 @@ import syncMeta from '../data/sync.json';
 const books = await getCollection('books');
 const totalChapters = books.reduce((n, b) => n + (b.data.chapterCount ?? 0), 0);
 const hero = books.find((b) => b.data.title === '显密学子首页');
+// Covers repeated across many books are decorative banners/strips from the
+// original site, not real covers; those cards get a typographic cover.
+const coverUse = new Map<string, number>();
+for (const b of books) if (b.data.cover) coverUse.set(b.data.cover, (coverUse.get(b.data.cover) ?? 0) + 1);
+const realCover = (b: (typeof books)[number]) =>
+  b.data.cover && (coverUse.get(b.data.cover) ?? 0) < 2 ? b.data.cover : null;
 
 // Section order follows the original site's navigation.
 const sectionOrder = ['传承源流', '八大宝库', '修持法门', '法门类', '显密学子'];
@@ -42,12 +48,12 @@ for (const [, items] of orderedGroups) {
       <div class="book-grid">
         {items.map((book) => (
           <a class="book-card" href={`/books/${book.id}/`} data-search={`${book.data.title} ${series} ${book.data.description ?? ''}`}>
-            {book.data.cover
-              ? <div class="cover-wrap" style={`--cover:url(${book.data.cover})`}><img src={book.data.cover} alt="" loading="lazy" /></div>
-              : <div class="book-cover-fallback">{book.data.title.slice(0, 2)}</div>}
+            {realCover(book)
+              ? <div class="cover-wrap" style={`--cover:url(${realCover(book)})`}><img src={realCover(book)} alt="" loading="lazy" /></div>
+              : <div class="book-cover-fallback"><span>{book.data.title}</span></div>}
             <div class="book-card-body">
               <h3>{book.data.title}</h3>
-              <p>{book.data.chapterCount ?? 0} 篇{book.data.description ? ` · ${book.data.description}` : ''}</p>
+              <p>{series} · {book.data.chapterCount ?? 0} 篇</p>
             </div>
           </a>
         ))}

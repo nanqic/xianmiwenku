@@ -78,17 +78,20 @@ jobs:
             git status --short | head -n 50
           fi
 
+      - uses: pnpm/action-setup@v4
+        if: steps.changes.outputs.changed == 'true'
+
       - uses: actions/setup-node@v4
         if: steps.changes.outputs.changed == 'true'
         with:
           node-version: "22"
-          cache: npm
+          cache: pnpm
 
       - name: Validate build
         if: steps.changes.outputs.changed == 'true'
         run: |
-          npm ci
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build
 
       - name: Update D1 search index
         if: steps.changes.outputs.changed == 'true' && env.CF_TOKEN != ''
@@ -98,7 +101,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 0a0f37a88c0fddd98b2c93a260081941
         run: |
           node scripts/build-search-sql.mjs
-          npx --yes wrangler@4 d1 execute xianmiwenku-search --remote --file=search-import.sql --yes
+          pnpm dlx wrangler@4 d1 execute xianmiwenku-search --remote --file=search-import.sql --yes
 
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'

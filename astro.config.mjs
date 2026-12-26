@@ -51,6 +51,11 @@ function rehypeInternalLinks() {
     if (!node.children) return;
     node.children = node.children.flatMap((child) => {
       walk(child);
+      if (child.type === 'text') {
+        child.value = child.value.replace(/\]\([^)]+\)/g, '');
+        if (!child.value.trim() && /^[\[\]\s]*$/.test(child.value)) return [];
+        return [child];
+      }
       if (child.type === 'element' && child.tagName === 'a') {
         const href = child.properties?.href || '';
         if (/^https?:\/\//i.test(href)) {

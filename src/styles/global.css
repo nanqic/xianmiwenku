@@ -23,3 +23,13 @@ article table { border-collapse:collapse; width:100%; overflow-x:auto; display:b
 article th, article td { border:1px solid var(--line); padding:.45em .7em; }
 .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--line); }
 .source { margin-top:2rem; color:var(--muted); font-size:.92rem; }
+.site-header { flex-wrap:wrap; }
+nav { flex-wrap:wrap; align-items:center; }
+.nav-menu { position:relative; }
+.nav-menu summary { list-style:none; cursor:pointer; }
+.nav-menu summary::-webkit-details-marker { display:none; }
+.nav-menu summary::after { content:" ▾"; color:var(--muted); font-size:.8em; }
+.nav-dropdown { position:absolute; left:0; top:100%; z-index:20; min-width:11rem; padding:.5rem 0; background:var(--card); border:1px solid var(--line); border-radius:.6rem; box-shadow:0 .6rem 1.6rem rgba(0,0,0,.14); display:flex; flex-direction:column; }
+.nav-dropdown a { padding:.35rem 1rem; white-space:nowrap; }
+.nav-dropdown a:hover { background:var(--bg); text-decoration:none; }
+@media (max-width:640px){ .nav-dropdown{ position:static; box-shadow:none; border:none; padding-left:1rem; } }

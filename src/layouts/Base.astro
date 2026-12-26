@@ -1,7 +1,30 @@
 ---
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description = '显密学子网站内容镜像，便于阅读与检索。', noindex = false } = Astro.props;
+
+// Navigation mirrors the original site's menu (can add, never remove).
+const books = await getCollection('books');
+const clean = (s: string) => s.replace(/[、，,.\s]/g, '');
+const byTitle = new Map(books.map((b) => [clean(b.data.title), b.id]));
+const linkFor = (label: string) => {
+  const id = byTitle.get(clean(label)) || byTitle.get(clean(label.replace(/^[一二三四五六七八九十]+、/, '')));
+  return id ? `/books/${id}/` : `/search/?q=${encodeURIComponent(label)}`;
+};
+const nav: { label: string; children?: string[] }[] = [
+  { label: '显密学子首页' },
+  { label: '传承源流', children: ['传承祖师', '法脉传承', '显教源流', '密教源流'] },
+  {
+    label: '八大宝库',
+    children: ['道次第文库', '般若文库', '净土文库', '弥勒五论', '大圆满前行', '甘露妙法', '法王著作译传', '佛经宝典系列', '金刚乘'],
+  },
+  {
+    label: '修持法门',
+    children: ['一、莲师法门', '二、药师法门', '三、地藏法门', '四、忏悔法门', '五、观音法门', '六、文殊法门', '七、度母法门', '八、普贤行愿', '九、祈祷文', '十、传记', '念修法要'],
+  },
+  { label: '有声书' },
+];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -17,16 +40,25 @@ const { title, description = '显密学子网站内容镜像，便于阅读与�
     <header class="site-header">
       <a class="brand" href="/">显密学子 · 镜像文库</a>
       <nav>
+        {nav.map((item) =>
+          item.children ? (
+            <details class="nav-menu">
+              <summary><a href={linkFor(item.label)}>{item.label}</a></summary>
+              <div class="nav-dropdown">
+                {item.children.map((child) => <a href={linkFor(child)}>{child}</a>)}
+              </div>
+            </details>
+          ) : (
+            <a href={linkFor(item.label)}>{item.label}</a>
+          ),
+        )}
         <a href="/">目录</a>
         <a href="/search/">搜索</a>
-        <a href="https://www.xianmixuezi.com/" rel="noopener">原站</a>
       </nav>
     </header>
     <main><slot /></main>
     <footer>
-      本站为 <a href="https://www.xianmixuezi.com/" rel="noopener">xianmixuezi.com</a>
-      与 <a href="https://famen.xianmixuezi.com/" rel="noopener">famen.xianmixuezi.com</a>
-      的内容镜像，版权归原站及原作者所有；每篇均附原文链接。
+      本站为 xianmixuezi.com 与 famen.xianmixuezi.com 的内容镜像，版权归原站及原作者所有；每篇均附原文链接。
     </footer>
   </body>
 </html>

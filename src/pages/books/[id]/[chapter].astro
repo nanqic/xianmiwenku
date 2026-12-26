@@ -26,7 +26,7 @@ const restricted = /未得灌顶|禁止翻阅|严禁翻阅|不得翻阅|不能�
   <p class="muted"><a href="/">目录</a> / <a href={`/books/${id}/`}>{book?.data.title ?? id}</a></p>
   <h1>{chapter.data.title}</h1>
   <article><Content /></article>
-  {chapter.data.sourceUrl && <p class="source">原文：<a href={chapter.data.sourceUrl} rel="noopener">{chapter.data.sourceUrl}</a></p>}
+  {chapter.data.sourceUrl && <p class="source">原文链接：<a href={chapter.data.sourceUrl} rel="noopener">{decodeURIComponent(chapter.data.sourceUrl)}</a></p>}
   <nav class="pager">
     <span>{prev && <a href={`/books/${id}/${prev.data.order}/`}>← {prev.data.title}</a>}</span>
     <span>{next && <a href={`/books/${id}/${next.data.order}/`}>{next.data.title} →</a>}</span>

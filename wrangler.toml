@@ -1,0 +1,12 @@
+# Cloudflare Pages configuration.
+# Build command: npm run build   Build output directory: dist
+# Custom domain: xmwk.benlaishi.com (bound in the Cloudflare dashboard / API)
+name = "xianmiwenku"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# Full-text search database (see db/schema.sql, functions/api/search.js)
+[[d1_databases]]
+binding = "DB"
+database_name = "xianmiwenku-search"
+database_id = "07d35157-3e8f-40f5-8967-78a7fcecdcdb"

@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = '显密学子网站内容镜像，便于阅读与检索。', noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">显密学子 · 镜像文库</a>
+      <nav>
+        <a href="/">目录</a>
+        <a href="/search/">搜索</a>
+        <a href="https://www.xianmixuezi.com/" rel="noopener">原站</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      本站为 <a href="https://www.xianmixuezi.com/" rel="noopener">xianmixuezi.com</a>
+      与 <a href="https://famen.xianmixuezi.com/" rel="noopener">famen.xianmixuezi.com</a>
+      的内容镜像，版权归原站及原作者所有；每篇均附原文链接。
+    </footer>
+  </body>
+</html>

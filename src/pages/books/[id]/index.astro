@@ -1,0 +1,25 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({ params: { id: book.id } }));
+}
+const { id } = Astro.params;
+const book = await getEntry('books', id!);
+if (!book) throw new Error(`Book not found: ${id}`);
+const chapters = (await getCollection('chapters', ({ data }) => data.book === id))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={`${book.data.title} · 显密学子镜像文库`} description={book.data.description}>
+  <p class="muted"><a href="/">目录</a>{book.data.series ? ` / ${book.data.series}` : ''}</p>
+  <h1>{book.data.title}</h1>
+  {book.data.description && <p class="muted">{book.data.description}</p>}
+  <ol class="chapter-list">
+    {chapters.map((chapter) => (
+      <li><a href={`/books/${id}/${chapter.data.order}/`}>{chapter.data.title}</a></li>
+    ))}
+  </ol>
+  {book.data.sourceUrl && <p class="source">原文栏目：<a href={book.data.sourceUrl} rel="noopener">{book.data.sourceUrl}</a></p>}
+</Base>

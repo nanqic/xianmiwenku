@@ -21,5 +21,4 @@ const chapters = (await getCollection('chapters', ({ data }) => data.book === id
       <li><a href={`/books/${id}/${chapter.data.order}/`}>{chapter.data.title}</a></li>
     ))}
   </ol>
-  {book.data.sourceUrl && <p class="source">原文栏目：<a href={book.data.sourceUrl} rel="noopener">{decodeURIComponent(book.data.sourceUrl)}</a></p>}
 </Base>

@@ -71,7 +71,8 @@ export async function onRequestGet(context) {
   }
 }
 
-async function handle({ request, env, ctx }) {
+async function handle({ request, env, waitUntil }) {
+  const ctx = { waitUntil };
   if (!env.DB) return json({ error: 'search database not bound' }, 503);
   const url = new URL(request.url);
   const terms = parseTerms(url.searchParams.get('q') ?? '');

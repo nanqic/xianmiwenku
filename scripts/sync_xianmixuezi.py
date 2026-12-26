@@ -267,8 +267,14 @@ def clean_container(container: Tag, base_url: str) -> None:
         if urlparse(full).netloc.lower() in ALLOWED_HOSTS_BASE | FAMEN_HOSTS:
             full = normalize_url(full)
         a["href"] = full
-        if not a.get_text(strip=True):
-            a.append(NavigableString(full))
+        # Drop raw-URL text inside links (Google Sites card links); the
+        # image/label already says where it goes.
+        for node in list(a.find_all(string=True)):
+            if node.strip().startswith(("http://", "https://")):
+                node.extract()
+        if not a.get_text(strip=True) and not a.find("img"):
+            parts = [unquote(x) for x in urlparse(full).path.split("/") if x]
+            a.append(NavigableString(parts[-1] if parts else full))
 
 
 def clean_markdown(md: str) -> str:

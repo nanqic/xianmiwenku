@@ -23,6 +23,7 @@ function buildSourceMap() {
       const book = JSON.parse(fs.readFileSync(path.join(booksDir, file), 'utf8'));
       const id = file.replace(/\.json$/, '');
       if (book.sourceUrl) map.set(norm(book.sourceUrl), `/books/${id}/`);
+      if (book.title) map.set('title:' + book.title.replace(/[、，,.\s]/g, ''), `/books/${id}/`);
     }
   }
   const chaptersDir = 'src/content/chapters';
@@ -36,6 +37,8 @@ function buildSourceMap() {
         const source = head.match(/^sourceUrl:\s*"?([^"\n]+)"?/m)?.[1];
         const order = head.match(/^order:\s*(\d+)/m)?.[1];
         if (source && order) map.set(norm(source), `/books/${bookId}/${order}/`);
+        const title = head.match(/^title:\s*"?([^"\n]+)"?/m)?.[1];
+        if (title && order) map.set('title:' + title.replace(/[、，,.\s]/g, ''), `/books/${bookId}/${order}/`);
       }
     }
   }
@@ -54,14 +57,30 @@ function rehypeInternalLinks() {
           const key = norm(href);
           const host = key?.split('/')[0] || '';
           if (host.endsWith('xianmixuezi.com')) {
-            const target = map.get(key);
+            const last = key.split('/').filter(Boolean).pop() || '';
+            const target =
+              map.get(key) || map.get('title:' + last.replace(/[、，,.\s]/g, ''));
+            // Link text that is a raw URL becomes the decoded Chinese title,
+            // or disappears when the link already carries an image/label.
+            const hasImg = JSON.stringify(child).includes('"tagName":"img"');
+            child.children = (child.children || []).filter(
+              (c) => !(c.type === 'text' && /^https?:\/\//i.test(c.value.trim())),
+            );
+            const hasText = child.children.some(
+              (c) => c.type === 'text' && c.value.trim(),
+            );
+            if (!hasText && !hasImg && last) {
+              child.children.push({ type: 'text', value: last });
+            }
             if (target) {
               child.properties.href = target;
               return [child];
             }
-            const last = key.split('/').filter(Boolean).pop() || '';
-            child.properties.href = `/search/?q=${encodeURIComponent(last)}`;
-            return [child];
+            // Not synced yet: keep the label as plain text instead of
+            // sending readers to a search page.
+            return child.children.length
+              ? child.children
+              : [{ type: 'text', value: last }];
           }
           // Other external sites: keep the text, drop the link.
           return child.children;

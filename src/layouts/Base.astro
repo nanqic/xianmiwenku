@@ -10,7 +10,7 @@ const clean = (s: string) => s.replace(/[、，,.\s]/g, '');
 const byTitle = new Map(books.map((b) => [clean(b.data.title), b.id]));
 const linkFor = (label: string) => {
   const id = byTitle.get(clean(label)) || byTitle.get(clean(label.replace(/^[一二三四五六七八九十]+、/, '')));
-  return id ? `/books/${id}/` : `/search/?q=${encodeURIComponent(label)}`;
+  return id ? `/books/${id}/` : '/';
 };
 const nav: { label: string; children?: string[] }[] = [
   { label: '显密学子首页' },

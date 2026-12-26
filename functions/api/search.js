@@ -63,7 +63,15 @@ function snippet(text, terms) {
   };
 }
 
-export async function onRequestGet({ request, env, ctx }) {
+export async function onRequestGet(context) {
+  try {
+    return await handle(context);
+  } catch (e) {
+    return json({ error: String(e && e.message || e) }, 500);
+  }
+}
+
+async function handle({ request, env, ctx }) {
   if (!env.DB) return json({ error: 'search database not bound' }, 503);
   const url = new URL(request.url);
   const terms = parseTerms(url.searchParams.get('q') ?? '');

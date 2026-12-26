@@ -10,3 +10,6 @@ compatibility_date = "2025-01-01"
 binding = "DB"
 database_name = "xianmiwenku-search"
 database_id = "07d35157-3e8f-40f5-8967-78a7fcecdcdb"
+
+[vars]
+SITE_URL = "https://xmwk.benlaishi.com"

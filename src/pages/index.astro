@@ -1,63 +1,152 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import syncMeta from '../data/sync.json';
+import { getPageIndex, routeToHref, type PageEntry } from '../utils/site';
 
-const books = await getCollection('books');
-const totalChapters = books.reduce((n, b) => n + (b.data.chapterCount ?? 0), 0);
-const hero = books.find((b) => b.data.title === '显密学子首页');
-// Covers repeated across many books are decorative banners/strips from the
-// original site, not real covers; those cards get a typographic cover.
-const coverUse = new Map<string, number>();
-for (const b of books) if (b.data.cover) coverUse.set(b.data.cover, (coverUse.get(b.data.cover) ?? 0) + 1);
-const realCover = (b: (typeof books)[number]) =>
-  b.data.cover && (coverUse.get(b.data.cover) ?? 0) < 2 ? b.data.cover : null;
+const index = await getPageIndex();
+const totalPages = index.all.length;
 
-// Section order follows the original site's navigation.
-const sectionOrder = ['传承源流', '八大宝库', '修持法门', '法门类', '显密学子'];
-const groups = new Map<string, typeof books>();
-for (const book of books) {
-  const key = book.data.series || '未分类';
-  groups.set(key, [...(groups.get(key) ?? []), book]);
-}
-const orderedGroups = [...groups.entries()].sort(([a], [b]) => {
-  const ia = sectionOrder.indexOf(a);
-  const ib = sectionOrder.indexOf(b);
-  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b, 'zh');
-});
-for (const [, items] of orderedGroups) {
-  items.sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh'));
+const lineageItems = index.childrenMap.get('传承源流') ?? [];
+const treasuryItems = (index.childrenMap.get('八大宝库') ?? []).filter(
+  (p) => !p.data.title.includes('(原)') && !p.data.route.endsWith('原'),
+);
+const famenItems = index.childrenMap.get('法门类') ?? [];
+const nianxiuPage = index.byRoute.get('念修法要');
+const vajraPage = index.byRoute.get('金刚乘');
+const audioPage = index.byRoute.get('有声书');
+
+const lineageSummaries: Record<string, string> = {
+  '传承祖师': '礼敬印藏显密历代根本及传承上师，溯源清净法脉。',
+  '法脉传承': '总摄佛陀一代圣教至今无间断的师承谱系与传承图鉴。',
+  '显教源流': '深见派与广行派两大车轨，阐明波罗蜜多显教传承脉络。',
+  '密教源流': '如来密意、持明表示与补特伽罗耳传等金刚乘密法源流。',
+};
+
+// If famenItems includes 念修法要 separately, append it cleanly to the 修持法门 directory
+const practiceItems: PageEntry[] = [...famenItems];
+if (nianxiuPage && !practiceItems.some((p) => p.data.route === nianxiuPage.data.route)) {
+  practiceItems.push(nianxiuPage);
 }
 ---
-<Base title="显密学子 · 镜像文库" wide>
-  <section class="hero-banner" style="background-image:url(/hero.webp)">
-    <div class="hero-overlay">
-      <p class="hero-kicker">显密学子 · 镜像文库</p>
-      <h1>传承源流 · 八大宝库<br />修持法门</h1>
-      <p class="hero-meta">共 {books.length} 个栏目 / 书目，{totalChapters} 篇 · 最近同步 {syncMeta.syncedAt}</p>
-      <form class="hero-search" action="/search/" method="get">
-        <input type="search" name="q" placeholder="全文搜索，如：菩提心、莲师、极乐愿文…" aria-label="全文搜索" />
-        <button type="submit">搜索</button>
-      </form>
-    </div>
-  </section>
-
-  {orderedGroups.map(([series, items]) => (
-    <section class="series" data-series>
-      <h2 class="series-title"><span>{series}</span></h2>
-      <div class="book-grid">
-        {items.map((book) => (
-          <a class="book-card" href={`/books/${book.id}/`} data-search={`${book.data.title} ${series} ${book.data.description ?? ''}`}>
-            {realCover(book)
-              ? <div class="cover-wrap" style={`--cover:url(${realCover(book)})`}><img src={realCover(book)} alt="" loading="lazy" /></div>
-              : <div class="book-cover-fallback"><span>{book.data.title}</span></div>}
-            <div class="book-card-body">
-              <h3>{book.data.title}</h3>
-              <p>{series} · {book.data.chapterCount ?? 0} 篇</p>
-            </div>
-          </a>
-        ))}
+<Base title="显密学子 · 镜像文库" currentRoute="">
+  <div class="home-wrap">
+    <section class="hero-stage">
+      <div class="hero-veil">
+        <p class="hero-motto">菩提心为前导　般若为心要　净土为归宿</p>
+        <h1 class="hero-title">显密学子文库</h1>
+        <p class="hero-sub">
+          收录传承源流、八大宝库、修持法门与有声法宝，保持原站目录结构以便静心闻思与检索（已收录 {totalPages} 篇）。
+        </p>
+        <form class="hero-search" action="/search/" method="get">
+          <input
+            type="search"
+            name="q"
+            placeholder="搜索经论、法门、仪轨…"
+            aria-label="全文搜索"
+          />
+          <button type="submit">全文搜索</button>
+        </form>
       </div>
     </section>
-  ))}
+
+    {lineageItems.length > 0 && (
+      <section class="home-section">
+        <div class="section-head">
+          <h2>传承源流</h2>
+          <a class="section-more" href={routeToHref('传承源流')}>查看全部</a>
+        </div>
+        <div class="lineage-grid">
+          {lineageItems.map((item) => (
+            <a class="lineage-item" href={routeToHref(item.data.route)}>
+              <h3>{item.data.title}</h3>
+              <p>{lineageSummaries[item.data.title] || item.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {treasuryItems.length > 0 && (
+      <section class="home-section">
+        <div class="section-head">
+          <h2>八大宝库</h2>
+          <a class="section-more" href={routeToHref('八大宝库')}>查看全部</a>
+        </div>
+        <div class="treasury-grid">
+          {treasuryItems.map((lib) => {
+            const sub = index.childrenMap.get(lib.data.route) ?? [];
+            const descCount = index.descendantCount(lib.data.route);
+            return (
+              <div class="treasury-card">
+                <div>
+                  <div class="treasury-top">
+                    <a class="treasury-title" href={routeToHref(lib.data.route)}>
+                      {lib.data.title}
+                    </a>
+                    {descCount > 0 && <span class="treasury-count">{descCount} 篇</span>}
+                  </div>
+                  {lib.data.description && <p class="treasury-desc">{lib.data.description}</p>}
+                </div>
+                {sub.length > 0 && (
+                  <div class="treasury-links">
+                    {sub.slice(0, 6).map((child) => (
+                      <a class="treasury-chip" href={routeToHref(child.data.route)}>
+                        {child.data.title}
+                      </a>
+                    ))}
+                    {sub.length > 6 && (
+                      <a class="treasury-chip" href={routeToHref(lib.data.route)}>
+                        其余 {sub.length - 6} 项
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {practiceItems.length > 0 && (
+      <section class="home-section">
+        <div class="section-head">
+          <h2>修持法门</h2>
+          <a class="section-more" href={routeToHref('法门类')}>法门总览</a>
+        </div>
+        <div class="famen-grid">
+          {practiceItems.map((item) => {
+            const count = index.descendantCount(item.data.route);
+            return (
+              <a class="famen-row" href={routeToHref(item.data.route)}>
+                <span class="famen-name">{item.data.title}</span>
+                <span class="famen-meta">{count > 0 ? `${count} 篇` : '进入'}</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {(audioPage || vajraPage) && (
+      <section class="home-section">
+        <div class="section-head">
+          <h2>有声书与专题</h2>
+        </div>
+        <div class="spotlight-grid">
+          {audioPage && (
+            <a class="spotlight-box" href={routeToHref(audioPage.data.route)}>
+              <h3>{audioPage.data.title}</h3>
+              <p>{audioPage.data.description || '收录忏悔法门、地藏法门、法王著作、佛经宝典等有声读物与视频播放列表。'}</p>
+            </a>
+          )}
+          {vajraPage && (
+            <a class="spotlight-box is-restricted" href={routeToHref(vajraPage.data.route)}>
+              <h3>{vajraPage.data.title}</h3>
+              <p>{vajraPage.data.description || '金刚乘密法专题（未得相应灌顶请勿翻阅）。'}</p>
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+  </div>
 </Base>

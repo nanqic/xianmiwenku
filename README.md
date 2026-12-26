@@ -1,54 +1,26 @@
 # 显密学子 · 镜像文库
 
-将 [xianmixuezi.com](https://www.xianmixuezi.com) 与
-[famen.xianmixuezi.com](https://famen.xianmixuezi.com)（Google Sites）镜像为
-Astro 静态站，便于在中国大陆等无法直连原站的环境阅读。内容版权归原站及原作者
-所有，每篇均附原文链接。
+将 [xianmixuezi.com](https://www.xianmixuezi.com) 与 [famen.xianmixuezi.com](https://famen.xianmixuezi.com) 镜像为 Astro 静态站，保留原站内容脉络与多级语义路径，便于阅读与检索。
 
 ## 工作方式
 
-- `scripts/sync_xianmixuezi.py`：BFS 抓取两站内部链接，提取 Google Sites 正文
-  区块，转 Markdown；图片下载本地化并尽量转 WebP；YouTube / Google Docs /
-  Drive 嵌入降级为外链提示；站内链接改写为镜像站内路由。
-- 内容落在 `src/content/books/*.json` 与 `src/content/chapters/<bookId>/*.md`，
-  图片在 `public/images/`（按 URL 哈希去重，多书共享）。
-- GitHub Actions（`.github/workflows/sync-xianmixuezi.yml`）每周一、周四
-  03:00 UTC（北京时间 11:00）全量同步；有变更时先 `npm run build` 校验，
-  通过后才提交推送。仓库需在
-  `Settings → Actions → General → Workflow permissions` 开启
-  **Read and write permissions**（workflow 已声明 `contents: write`）。
-- 安全护栏：`--max-pages` 截断的抓取默认拒绝写盘（手动触发时自动 dry-run）；
-  起始页失败、或完整抓取只能到达此前已同步页面的 90% 以下时，拒绝写盘；
-  仅完整抓取后才清理已删除的书目/章节。
+- `scripts/sync_xianmixuezi.py`：并发限速抓取主站与法门子站（自动归一 `sites.google.com/view/xianmixuezi-fm` 等别名），提取原站导航树（`src/data/nav.json`）与正文 Markdown（`src/content/pages/*.md`），保留原站多级语义路径；图片本地化并优化为 WebP（`public/images/`）；YouTube / Google Drive / Google Docs 嵌入清洗为外链卡片。
+- Astro 动态路由 `src/pages/[...slug].astro` 按原站路径生成静态页面，提供目录侧栏、面包屑、阅读主题（宣纸/古卷/静夜）与字号调节。
+- GitHub Actions（`.github/workflows/sync-xianmixuezi.yml`）每周一、周四 03:00 UTC 全量同步并校验构建，有变更时更新 Cloudflare D1 全文搜索索引并推送。
 
 ## 本地运行
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-sync.txt
-.venv/bin/python scripts/sync_xianmixuezi.py --include-famen --max-pages 20 --dry-run
-.venv/bin/python scripts/sync_xianmixuezi.py --include-famen   # 全量同步
+python -m venv .venv
+.venv/Scripts/pip install -r scripts/requirements-sync.txt   # Windows
+.venv/Scripts/python scripts/sync_xianmixuezi.py --include-famen --max-pages 80 --allow-partial
 npm install
 npm run dev     # 本地预览
-npm run build   # 输出 dist/
+npm run build   # 构建输出 dist/
 ```
 
 ## 全文搜索（Cloudflare D1）
 
-搜索方案参考 [huidengvan/hdcx](https://github.com/huidengvan/hdcx) 的 fayu-api：
-正文规范化（去空白标点）后存入 D1，`/api/search`（Pages Function）用 SQL
-`instr` 统计出现次数排名，排名结果缓存到 `rank_cache`；段落打包成块存原文，
-用于生成带高亮的摘要片段。前端只发一个请求，不加载大索引 JS。
-
 - 建表：`db/schema.sql`；生成导入 SQL：`node scripts/build-search-sql.mjs`
 - 导入：`npx wrangler d1 execute xianmiwenku-search --remote --file=search-import.sql --yes`
-- 自动更新：在 GitHub 仓库 Secrets 添加 `CLOUDFLARE_API_TOKEN`
-  （Cloudflare API Token，需 D1 Edit 权限），同步 Action 会在内容变更时自动导入。
-
-## 部署到 Cloudflare Pages
-
-1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，
-   选择本仓库。
-2. Build command：`npm run build`；Build output directory：`dist`。
-3. 之后每次 Action 同步提交到 `main`，Pages 会自动重新构建部署。
-4. 自定义域名：`xmwk.benlaishi.com`；Pages 环境变量可设
-   `SITE_URL=https://xmwk.benlaishi.com`。
+- 服务端检索接口：`functions/api/search.js`

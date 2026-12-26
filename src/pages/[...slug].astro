@@ -1,0 +1,242 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPageIndex, routeToHref, type PageEntry } from '../utils/site';
+
+export async function getStaticPaths() {
+  const index = await getPageIndex();
+  const paths = index.all
+    .filter((entry) => entry.data.route !== '')
+    .map((entry) => ({
+      params: { slug: entry.data.route },
+      props: { entry, isHomeAlias: false },
+    }));
+
+  // Preserve original Google Sites homepage slug /显密学子首页/ as a clean redirect to /
+  if (!index.byRoute.has('显密学子首页')) {
+    paths.push({
+      params: { slug: '显密学子首页' },
+      props: { entry: undefined as unknown as PageEntry, isHomeAlias: true },
+    });
+  }
+
+  return paths;
+}
+
+const { entry, isHomeAlias } = Astro.props;
+
+if (isHomeAlias) {
+  return Astro.redirect('/');
+}
+
+const index = await getPageIndex();
+const { Content, headings } = await render(entry);
+const breadcrumbs = index.getBreadcrumbs(entry.data.route);
+const children = index.childrenMap.get(entry.data.route) ?? [];
+const { siblings, prev, next } = index.getSiblings(entry);
+
+// Determine sidebar tree scope: if this page has siblings under a parent, show parent + siblings (and expand current page's children)
+const parentPage = entry.data.parent ? index.byRoute.get(entry.data.parent) : undefined;
+const sidebarTitle = parentPage?.data.title || '全站栏目';
+const sidebarTitleHref = parentPage ? routeToHref(parentPage.data.route) : '/';
+const sidebarItems = siblings.length > 0 ? siblings : children;
+const displayTitle = (p: PageEntry) => (p.data.route === '法门类' ? '法门总览' : p.data.title);
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasToc = tocHeadings.length >= 3;
+const restricted = Boolean(entry.data.restricted);
+
+const pageTitle =
+  entry.data.section && entry.data.section !== entry.data.title
+    ? `${entry.data.title} · ${entry.data.section} · 显密学子`
+    : `${entry.data.title} · 显密学子`;
+---
+<Base
+  title={pageTitle}
+  description={entry.data.description}
+  noindex={restricted}
+  currentRoute={entry.data.route}
+>
+  <div class={`reader-shell${hasToc ? ' has-toc' : ''}`}>
+    <aside class="sidebar-rail" aria-label="栏目目录">
+      <h2 class="sidebar-heading">
+        <a href={sidebarTitleHref}>{sidebarTitle}</a>
+      </h2>
+      <ul class="dir-list">
+        {sidebarItems.map((item) => {
+          const isCurrent = item.data.route === entry.data.route;
+          return (
+            <li>
+              <a
+                href={routeToHref(item.data.route)}
+                class={isCurrent ? 'is-current' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {displayTitle(item)}
+              </a>
+              {isCurrent && children.length > 0 && (
+                <ul class="dir-sublist">
+                  {children.map((child) => (
+                    <li>
+                      <a href={routeToHref(child.data.route)}>{child.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+
+    <div class="article-col">
+      {sidebarItems.length > 0 && (
+        <details class="mobile-dir">
+          <summary>目录：{sidebarTitle}（{sidebarItems.length}）</summary>
+          <div class="mobile-dir-body">
+            <ul class="dir-list">
+              {sidebarItems.map((item) => {
+                const isCurrent = item.data.route === entry.data.route;
+                return (
+                  <li>
+                    <a
+                      href={routeToHref(item.data.route)}
+                      class={isCurrent ? 'is-current' : undefined}
+                    >
+                      {displayTitle(item)}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
+      )}
+
+      <article class="article-folio">
+        <div class="breadcrumb-bar">
+          <nav class="breadcrumbs" aria-label="面包屑导航">
+            {breadcrumbs.map((crumb, i) => (
+              <>
+                {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+                {crumb.href ? (
+                  <a href={crumb.href}>{crumb.label}</a>
+                ) : (
+                  <span>{crumb.label}</span>
+                )}
+              </>
+            ))}
+          </nav>
+
+          <div class="reader-tools" role="group" aria-label="阅读设置">
+            <button type="button" class="tool-chip" data-font-step="-1" title="缩小字号">A-</button>
+            <button type="button" class="tool-chip" data-font-step="1" title="放大字号">A+</button>
+            <button type="button" class="tool-chip" data-theme-set="light" aria-pressed="false">宣纸</button>
+            <button type="button" class="tool-chip" data-theme-set="sepia" aria-pressed="false">古卷</button>
+            <button type="button" class="tool-chip" data-theme-set="dark" aria-pressed="false">静夜</button>
+          </div>
+        </div>
+
+        <h1 class="article-title">{entry.data.title}</h1>
+
+        {restricted && (
+          <div class="restricted-banner" role="note">
+            <strong>密法敬告</strong>
+            本篇涉及金刚乘密法仪轨或教言，按传承规矩，未得相应清净灌顶及传承者请勿翻阅。
+          </div>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {children.length > 0 && (
+          <section class="subpages-block" aria-label="下级目录">
+            <h2>收录篇目（{children.length}）</h2>
+            <ul class="subpages-list">
+              {children.map((child) => (
+                <li>
+                  <a href={routeToHref(child.data.route)}>
+                    <span class="subpage-title">{child.data.title}</span>
+                    {child.data.description && (
+                      <span class="subpage-desc">{child.data.description}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {(prev || next) && (
+          <nav class="article-pager" aria-label="上下篇">
+            {prev ? (
+              <a class="pager-link" href={routeToHref(prev.data.route)}>
+                <span class="pager-label">上一篇</span>
+                <span class="pager-title">{prev.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <a class="pager-link is-next" href={routeToHref(next.data.route)}>
+                <span class="pager-label">下一篇</span>
+                <span class="pager-title">{next.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
+      </article>
+    </div>
+
+    {hasToc && (
+      <aside class="toc-rail" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class={h.depth === 3 ? 'toc-d3' : undefined}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const fonts = ['sm', 'md', 'lg', 'xl'];
+
+      const syncThemeButtons = () => {
+        const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === cur));
+        });
+      };
+
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.themeSet;
+          root.dataset.theme = val;
+          try { localStorage.setItem('xmwk-theme', val); } catch {}
+          syncThemeButtons();
+        });
+      });
+
+      document.querySelectorAll('[data-font-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = Number(btn.dataset.fontStep);
+          const cur = root.dataset.font || 'md';
+          const idx = Math.max(0, Math.min(fonts.length - 1, fonts.indexOf(cur) + step));
+          root.dataset.font = fonts[idx];
+          try { localStorage.setItem('xmwk-font', fonts[idx]); } catch {}
+        });
+      });
+
+      syncThemeButtons();
+    })();
+  </script>
+</Base>

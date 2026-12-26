@@ -1,8 +1,6 @@
 name: Sync xianmixuezi.com
 
 on:
-  # First push (and later sync-script changes) trigger a full sync immediately;
-  # the Action's own content commits do not match these paths, so no loop.
   push:
     branches: [main]
     paths:
@@ -60,12 +58,11 @@ jobs:
           case "$MAX_PAGES" in
             ''|*[!0-9]*) echo "max_pages must be a non-negative integer"; exit 1 ;;
           esac
-          ARGS=()
+          ARGS=(--workers 4)
           if [ "$INCLUDE_FAMEN" != "false" ]; then
             ARGS+=(--include-famen)
           fi
           if [ "$MAX_PAGES" != "0" ]; then
-            # A truncated crawl must never overwrite the full mirror.
             ARGS+=(--max-pages "$MAX_PAGES" --dry-run)
           fi
           python scripts/sync_xianmixuezi.py "${ARGS[@]}"
@@ -81,21 +78,18 @@ jobs:
             git status --short | head -n 50
           fi
 
-      # Never commit content that does not build.
       - uses: actions/setup-node@v4
         if: steps.changes.outputs.changed == 'true'
         with:
           node-version: "22"
           cache: npm
+
       - name: Validate build
         if: steps.changes.outputs.changed == 'true'
         run: |
           npm ci
           npm run build
 
-      # Refresh the D1 full-text search index (skipped until the secret is set;
-      # create a Cloudflare API token with D1 Edit permission and add it as
-      # the CLOUDFLARE_API_TOKEN repository secret).
       - name: Update D1 search index
         if: steps.changes.outputs.changed == 'true' && env.CF_TOKEN != ''
         env:

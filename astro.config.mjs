@@ -2,132 +2,148 @@ import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Map original-site URLs to mirror routes, built from synced content.
-// Any link that cannot be mapped stays on this site (search fallback),
-// and links to other external sites are unwrapped to plain text.
-// The only outbound links on the site are the per-article 原文链接.
-function buildSourceMap() {
-  const map = new Map();
-  const norm = (u) => {
-    try {
-      const url = new URL(u);
-      return url.hostname + decodeURIComponent(url.pathname).replace(/\/+$/, '');
-    } catch {
+function loadSyncedRoutes() {
+  const routes = new Set();
+  const dir = 'src/content/pages';
+  if (!fs.existsSync(dir)) return routes;
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.md')) continue;
+    const head = fs.readFileSync(path.join(dir, file), 'utf8').slice(0, 1200);
+    const m = head.match(/^route:\s*"([^"]*)"/m);
+    if (m) routes.add(m[1]);
+  }
+  return routes;
+}
+
+function encodeRoute(route) {
+  if (!route) return '/';
+  return '/' + route.split('/').map((s) => encodeURIComponent(s)).join('/') + '/';
+}
+
+function normalizeMirrorHref(href) {
+  try {
+    const u = new URL(href);
+    let host = u.hostname.toLowerCase();
+    let p = decodeURIComponent(u.pathname || '/');
+    if (host === 'sites.google.com') {
+      if (p === '/view/xianmixuezi-fm' || p.startsWith('/view/xianmixuezi-fm/')) {
+        host = 'famen.xianmixuezi.com';
+        p = p.slice('/view/xianmixuezi-fm'.length) || '/';
+      } else if (p === '/view/xianmixuezi' || p.startsWith('/view/xianmixuezi/')) {
+        host = 'www.xianmixuezi.com';
+        p = p.slice('/view/xianmixuezi'.length) || '/';
+      }
+    }
+    if (host !== 'www.xianmixuezi.com' && host !== 'xianmixuezi.com' && host !== 'famen.xianmixuezi.com') {
       return null;
     }
-  };
-  const booksDir = 'src/content/books';
-  if (fs.existsSync(booksDir)) {
-    for (const file of fs.readdirSync(booksDir)) {
-      if (!file.endsWith('.json')) continue;
-      const book = JSON.parse(fs.readFileSync(path.join(booksDir, file), 'utf8'));
-      const id = file.replace(/\.json$/, '');
-      if (book.sourceUrl) map.set(norm(book.sourceUrl), `/books/${id}/`);
-      if (book.title) map.set('title:' + book.title.replace(/[、，,.\s]/g, ''), `/books/${id}/`);
+    p = p.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+    if ((host === 'www.xianmixuezi.com' || host === 'xianmixuezi.com') && (p === '/' || p === '/显密学子首页')) {
+      return '';
     }
-  }
-  const chaptersDir = 'src/content/chapters';
-  if (fs.existsSync(chaptersDir)) {
-    for (const bookId of fs.readdirSync(chaptersDir)) {
-      const dir = path.join(chaptersDir, bookId);
-      if (!fs.statSync(dir).isDirectory()) continue;
-      for (const file of fs.readdirSync(dir)) {
-        if (!file.endsWith('.md')) continue;
-        const head = fs.readFileSync(path.join(dir, file), 'utf8').slice(0, 2000);
-        const source = head.match(/^sourceUrl:\s*"?([^"\n]+)"?/m)?.[1];
-        const order = head.match(/^order:\s*(\d+)/m)?.[1];
-        if (source && order) map.set(norm(source), `/books/${bookId}/${order}/`);
-        const title = head.match(/^title:\s*"?([^"\n]+)"?/m)?.[1];
-        if (title && order) map.set('title:' + title.replace(/[、，,.\s]/g, ''), `/books/${bookId}/${order}/`);
-      }
+    if (host === 'famen.xianmixuezi.com' && (p === '/' || p === '/法门类')) {
+      return '法门类';
     }
+    return p.replace(/^\/+/, '');
+  } catch {
+    return null;
   }
-  return { map, norm };
 }
 
-function rehypeInternalLinks() {
-  const { map, norm } = buildSourceMap();
+function extractText(node) {
+  if (!node) return '';
+  if (node.type === 'text') return node.value || '';
+  if (!node.children) return '';
+  return node.children.map(extractText).join('');
+}
+
+function rehypeMirrorEnhance() {
+  const syncedRoutes = loadSyncedRoutes();
+
   const walk = (node) => {
     if (!node.children) return;
     node.children = node.children.flatMap((child) => {
       walk(child);
-      if (child.type === 'text') {
-        child.value = child.value.replace(/\]\([^)]+\)/g, '');
-        if (!child.value.trim() && /^[\[\]\s]*$/.test(child.value)) return [];
-        return [child];
-      }
-      if (child.type === 'element' && child.tagName === 'a') {
-        const href = child.properties?.href || '';
-        if (/^https?:\/\//i.test(href)) {
-          const key = norm(href);
-          const host = key?.split('/')[0] || '';
-          if (host.endsWith('xianmixuezi.com')) {
-            const last = key.split('/').filter(Boolean).pop() || '';
-            const target =
-              map.get(key) || map.get('title:' + last.replace(/[、，,.\s]/g, ''));
-            // Link text that is a raw URL becomes the decoded Chinese title,
-            // or disappears when the link already carries an image/label.
-            const hasImg = JSON.stringify(child).includes('"tagName":"img"');
-            child.children = (child.children || []).filter(
-              (c) => !(c.type === 'text' && /^https?:\/\//i.test(c.value.trim())),
-            );
-            const hasText = child.children.some(
-              (c) => c.type === 'text' && c.value.trim(),
-            );
-            if (!hasText && !hasImg && last) {
-              child.children.push({ type: 'text', value: last });
-            }
-            if (target) {
-              child.properties.href = target;
-              return [child];
-            }
-            // Not synced yet: keep the label as plain text instead of
-            // sending readers to a search page.
-            return child.children.length
-              ? child.children
-              : [{ type: 'text', value: last }];
-          }
-          // Other external sites: keep the text, drop the link.
-          return child.children;
+
+      // Style resource-embed blockquotes (> **视频资源**：[...](url)) as cards
+      if (child.type === 'element' && child.tagName === 'blockquote') {
+        const text = extractText(child).trim();
+        const kindMap = [
+          ['视频资源', 'video'],
+          ['网盘资料', 'drive'],
+          ['在线文档', 'doc'],
+          ['外部资源', 'link'],
+        ];
+        const hit = kindMap.find(([prefix]) => text.startsWith(prefix + '：') || text.startsWith(prefix + ':'));
+        if (hit) {
+          child.properties = child.properties || {};
+          const existing = Array.isArray(child.properties.className)
+            ? child.properties.className
+            : child.properties.className
+              ? [child.properties.className]
+              : [];
+          child.properties.className = [...existing, 'resource-card', `resource-${hit[1]}`];
         }
       }
+
+      if (child.type === 'element' && child.tagName === 'a') {
+        const href = String(child.properties?.href || '');
+        if (/^https?:\/\//i.test(href)) {
+          const mirrorRoute = normalizeMirrorHref(href);
+          if (mirrorRoute !== null) {
+            if (syncedRoutes.has(mirrorRoute)) {
+              child.properties.href = encodeRoute(mirrorRoute);
+              return [child];
+            }
+            // Internal page not yet included in partial seed sync: show as plain subtle label
+            return [
+              {
+                type: 'element',
+                tagName: 'span',
+                properties: {
+                  className: ['unsynced-ref'],
+                  title: '该篇目将在全量同步后开放',
+                },
+                children: child.children?.length
+                  ? child.children
+                  : [{ type: 'text', value: mirrorRoute.split('/').pop() || '相关篇目' }],
+              },
+            ];
+          }
+          // External resource links (YouTube / Google Drive / Docs etc.): keep clickable in new tab
+          child.properties.target = '_blank';
+          child.properties.rel = 'noopener noreferrer';
+          const existing = Array.isArray(child.properties.className)
+            ? child.properties.className
+            : child.properties.className
+              ? [child.properties.className]
+              : [];
+          if (!existing.includes('ext-link')) {
+            child.properties.className = [...existing, 'ext-link'];
+          }
+          return [child];
+        }
+      }
+
+      // Never hotlink external images (blocked in mainland China)
       if (child.type === 'element' && child.tagName === 'img') {
-        const src = child.properties?.src || '';
+        const src = String(child.properties?.src || '');
         if (/^https?:\/\//i.test(src)) return [];
+        child.properties.loading = 'lazy';
+        child.properties.decoding = 'async';
       }
+
       return [child];
     });
   };
+
   return (tree) => walk(tree);
 }
 
-// Already-synced card links leak markdown syntax like "[图](url)" as text;
-// strip those leftovers so only the image/label remains.
-function remarkCleanCardLinks() {
-  const walk = (node) => {
-    if (!node.children) return;
-    node.children = node.children.flatMap((child) => {
-      walk(child);
-      if (child.type === 'text') {
-        child.value = child.value
-          .replace(/\]\([^)]+\)/g, '')
-          .replace(/^\s*\[\s*$/, '')
-          .replace(/^\s*\]\s*$/, '');
-        if (!child.value.trim()) return [];
-      }
-      return [child];
-    });
-  };
-  return (tree) => walk(tree);
-}
-
-// SITE_URL can be set in Cloudflare Pages once a custom domain is attached,
-// e.g. SITE_URL=https://mirror.example.com
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
   output: 'static',
   markdown: {
-    remarkPlugins: [remarkCleanCardLinks],
-    rehypePlugins: [rehypeInternalLinks],
+    rehypePlugins: [rehypeMirrorEnhance],
   },
 });

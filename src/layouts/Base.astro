@@ -1,30 +1,45 @@
 ---
 import '../styles/global.css';
-import { getCollection } from 'astro:content';
-interface Props { title: string; description?: string; noindex?: boolean; wide?: boolean }
-const { title, description = '显密学子网站内容镜像，便于阅读与检索。', noindex = false, wide = false } = Astro.props;
+import fs from 'node:fs';
+import path from 'node:path';
+import syncMeta from '../data/sync.json';
+import { FALLBACK_NAV, type NavNode } from '../utils/site';
 
-// Navigation mirrors the original site's menu (can add, never remove).
-const books = await getCollection('books');
-const clean = (s: string) => s.replace(/[、，,.\s]/g, '');
-const byTitle = new Map(books.map((b) => [clean(b.data.title), b.id]));
-const linkFor = (label: string) => {
-  const id = byTitle.get(clean(label)) || byTitle.get(clean(label.replace(/^[一二三四五六七八九十]+、/, '')));
-  return id ? `/books/${id}/` : '/';
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  currentRoute?: string;
+}
+
+const {
+  title,
+  description = '显密学子网站内容镜像，收录传承源流、八大宝库与修持法门。',
+  noindex = false,
+  currentRoute,
+} = Astro.props;
+
+let navItems: NavNode[] = FALLBACK_NAV;
+const navPath = path.join(process.cwd(), 'src/data/nav.json');
+if (fs.existsSync(navPath)) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(navPath, 'utf8'));
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      navItems = parsed.map((item: NavNode) =>
+        item.route === '' ? { ...item, label: '首页' } : item,
+      );
+    }
+  } catch {
+    navItems = FALLBACK_NAV;
+  }
+}
+
+const isNodeActive = (node: NavNode): boolean => {
+  if (currentRoute === undefined) return false;
+  if (node.route === '' && currentRoute === '') return true;
+  if (node.route !== '' && (currentRoute === node.route || currentRoute.startsWith(node.route + '/'))) return true;
+  return (node.children ?? []).some((c) => isNodeActive(c));
 };
-const nav: { label: string; children?: string[] }[] = [
-  { label: '显密学子首页' },
-  { label: '传承源流', children: ['传承祖师', '法脉传承', '显教源流', '密教源流'] },
-  {
-    label: '八大宝库',
-    children: ['道次第文库', '般若文库', '净土文库', '弥勒五论', '大圆满前行', '甘露妙法', '法王著作译传', '佛经宝典系列', '金刚乘'],
-  },
-  {
-    label: '修持法门',
-    children: ['一、莲师法门', '二、药师法门', '三、地藏法门', '四、忏悔法门', '五、观音法门', '六、文殊法门', '七、度母法门', '八、普贤行愿', '九、祈祷文', '十、传记', '念修法要'],
-  },
-  { label: '有声书' },
-];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -35,30 +50,183 @@ const nav: { label: string; children?: string[] }[] = [
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const t = localStorage.getItem('xmwk-theme');
+          if (t === 'light' || t === 'sepia' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+          }
+          const f = localStorage.getItem('xmwk-font');
+          if (f === 'sm' || f === 'md' || f === 'lg' || f === 'xl') {
+            document.documentElement.dataset.font = f;
+          }
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">显密学子 · 镜像文库</a>
-      <nav>
-        {nav.map((item) =>
-          item.children ? (
-            <details class="nav-menu">
-              <summary><a href={linkFor(item.label)}>{item.label}</a></summary>
-              <div class="nav-dropdown">
-                {item.children.map((child) => <a href={linkFor(child)}>{child}</a>)}
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-seal" aria-hidden="true">显</span>
+          <span>显密学子</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="主导航">
+          {navItems.map((item) => {
+            const active = isNodeActive(item);
+            const hasChildren = Boolean(item.children && item.children.length > 0);
+            if (!hasChildren) {
+              return (
+                <a class={`nav-link${active ? ' is-active' : ''}`} href={item.href}>
+                  {item.label}
+                </a>
+              );
+            }
+            const twoCol = (item.children?.length ?? 0) > 6;
+            return (
+              <div class={`nav-item${active ? ' is-active' : ''}`} data-dropdown>
+                <a
+                  href={item.href}
+                  class="nav-trigger"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                >
+                  <span>{item.label}</span>
+                  <svg class="nav-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <div class={`nav-panel${twoCol ? ' cols-2' : ''}`}>
+                  <a class="panel-overview" href={item.href}>进入{item.label}</a>
+                  {item.children!.map((child) => (
+                    <a href={child.href}>{child.label}</a>
+                  ))}
+                </div>
               </div>
-            </details>
-          ) : (
-            <a href={linkFor(item.label)}>{item.label}</a>
-          ),
-        )}
-        <a href="/">目录</a>
-        <a href="/search/">搜索</a>
-      </nav>
+            );
+          })}
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-btn" href="/search/" aria-label="全文搜索">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+              <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="search-btn-label">搜索</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="展开菜单"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
-    <main class={wide ? 'wide' : undefined}><slot /></main>
-    <footer>
-      本站为 xianmixuezi.com 与 famen.xianmixuezi.com 的内容镜像，版权归原站及原作者所有；每篇均附原文链接。
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      {navItems.map((item) => (
+        <div class="mobile-group">
+          <a class="mobile-group-title" href={item.href}>{item.label}</a>
+          {item.children && item.children.length > 0 && (
+            <div class="mobile-sublinks">
+              {item.children.map((child) => (
+                <a href={child.href}>{child.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          本站为 <a href="https://www.xianmixuezi.com" target="_blank" rel="noopener noreferrer">显密学子（xianmixuezi.com）</a> 主站镜像
+          {syncMeta?.syncedAt && <span> · 同步于 {syncMeta.syncedAt}</span>}
+        </div>
+        <div class="footer-motto">菩提心为前导　般若为心要　净土为归宿</div>
+      </div>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const dropdowns = [...document.querySelectorAll('[data-dropdown]')];
+        const closeAll = (except) => {
+          for (const d of dropdowns) {
+            if (d === except) continue;
+            d.dataset.open = 'false';
+            const btn = d.querySelector('.nav-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        };
+
+        for (const d of dropdowns) {
+          const trigger = d.querySelector('.nav-trigger');
+          if (!trigger) continue;
+          let closeTimer = null;
+
+          trigger.addEventListener('click', (e) => {
+            // On touch/pen devices, first tap opens the menu; second tap navigates
+            if (e.pointerType && e.pointerType !== 'mouse' && d.dataset.open !== 'true') {
+              e.preventDefault();
+              e.stopPropagation();
+              closeAll(d);
+              d.dataset.open = 'true';
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+
+          d.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            clearTimeout(closeTimer);
+            closeAll(d);
+            d.dataset.open = 'true';
+            trigger.setAttribute('aria-expanded', 'true');
+          });
+
+          d.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            closeTimer = setTimeout(() => {
+              d.dataset.open = 'false';
+              trigger.setAttribute('aria-expanded', 'false');
+            }, 130);
+          });
+        }
+
+        document.addEventListener('click', () => closeAll(null));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeAll(null);
+            if (drawer?.dataset.open === 'true') toggleDrawer(false);
+          }
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        const toggleDrawer = (open) => {
+          if (!drawer || !menuBtn) return;
+          drawer.dataset.open = String(open);
+          drawer.setAttribute('aria-hidden', String(!open));
+          menuBtn.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+        };
+        menuBtn?.addEventListener('click', () => {
+          toggleDrawer(drawer?.dataset.open !== 'true');
+        });
+      })();
+    </script>
   </body>
 </html>

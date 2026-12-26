@@ -1,0 +1,24 @@
+---
+title: "01 净土朝暮功课"
+route: "净土文库原/02-净土功课/01-净土朝暮功课"
+section: "净土文库原"
+parent: "净土文库原/02-净土功课"
+site: "xianmi"
+order: 1
+---
+
+## 净土朝暮功课
+
+[赞佛偈](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E8%B5%9E%E4%BD%9B%E5%81%88)
+
+[十念法等](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E5%8D%81%E5%BF%B5%E6%B3%95%E7%AD%89)
+
+[西方发愿文](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E8%A5%BF%E6%96%B9%E6%84%BF%E6%96%87%E8%A7%A3)
+
+[三归依](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E4%B8%89%E5%BD%92%E4%BE%9D)
+
+[大慈菩萨发愿偈](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E5%A4%A7%E6%85%88%E8%8F%A9%E8%90%A8%E5%8F%91%E6%84%BF%E5%81%88%E8%AE%B2%E8%AE%B0)
+
+[回向偈讲记](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E5%9B%9E%E5%90%91%E5%81%88%E8%AE%B2%E8%AE%B0)
+
+[净土朝暮功课](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/01-%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE/%E5%87%80%E5%9C%9F%E6%9C%9D%E6%9A%AE%E5%8A%9F%E8%AF%BE-%E5%8E%9F%E6%96%87)

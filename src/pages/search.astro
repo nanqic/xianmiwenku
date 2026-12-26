@@ -1,15 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="全文搜索 · 显密学子镜像文库">
-  <h1>全文搜索</h1>
-  <p class="muted">多个关键词以空格分隔，须在同一篇中都出现。搜索由 Cloudflare D1 在服务端完成。</p>
-  <form id="search-form">
-    <input class="search" id="q" type="search" placeholder="搜索经文、法门、祖师…" aria-label="搜索关键词" />
-  </form>
-  <p class="muted" id="status"></p>
-  <div id="results"></div>
-  <p><button id="more" hidden>加载更多</button></p>
+<Base title="全文搜索 · 显密学子" currentRoute="__search">
+  <section class="search-page">
+    <h1>全文搜索</h1>
+    <p class="search-hint">支持多个关键词以空格分隔（须在同一篇中同时出现），按词频排序并高亮上下文片段。</p>
+
+    <form class="search-bar" id="search-form">
+      <input
+        id="q"
+        type="search"
+        placeholder="输入关键词，例如：菩提心、因果、莲师、极乐愿文…"
+        aria-label="搜索关键词"
+        autofocus
+      />
+      <button type="submit">搜索</button>
+    </form>
+
+    <p class="search-status" id="status"></p>
+    <div id="results"></div>
+    <p><button type="button" class="load-more-btn" id="more" hidden>加载更多</button></p>
+  </section>
+
   <script is:inline>
     const form = document.getElementById('search-form');
     const input = document.getElementById('q');
@@ -17,47 +29,67 @@ import Base from '../layouts/Base.astro';
     const results = document.getElementById('results');
     const more = document.getElementById('more');
     let page = 1, total = 0, shown = 0, query = '';
-    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const esc = (s) =>
+      String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
     function render(items) {
       for (const r of items) {
-        const div = document.createElement('article');
-        div.className = 'book-card';
-        div.style.marginBottom = '1rem';
-        let html = `<h3><a href="${esc(r.url)}">${esc(r.title)}</a></h3>` +
-          `<p>${esc(r.series || '')} · ${esc(r.bookTitle)} · 命中 ${r.count} 次</p>`;
+        const el = document.createElement('article');
+        el.className = 'search-result';
+        const crumbs = [r.series, r.bookTitle && r.bookTitle !== r.series ? r.bookTitle : ''].filter(Boolean).join(' / ');
+        let html =
+          `<h3><a href="${esc(r.url)}">${esc(r.title)}</a></h3>` +
+          `<p class="search-result-meta">${esc(crumbs)}${crumbs ? ' · ' : ''}命中 ${r.count} 次</p>`;
         for (const s of r.snippets || []) {
           const [a, b] = s.mark;
-          html += `<p>${esc(s.text.slice(0, a))}<mark>${esc(s.text.slice(a, b))}</mark>${esc(s.text.slice(b))}</p>`;
+          html += `<p class="search-snippet">${esc(s.text.slice(0, a))}<mark>${esc(s.text.slice(a, b))}</mark>${esc(s.text.slice(b))}</p>`;
         }
-        div.innerHTML = html;
-        results.appendChild(div);
+        el.innerHTML = html;
+        results.appendChild(el);
       }
     }
+
     async function load() {
-      status.textContent = '搜索中…';
+      status.textContent = '正在检索…';
       try {
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&page=${page}&size=10`);
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || res.status);
-        total = data.total; shown += data.results.length;
+        total = data.total;
+        shown += data.results.length;
         render(data.results);
-        status.textContent = total ? `共 ${total} 篇命中「${data.terms.join(' ')}」` : '没有找到相关内容，换个关键词试试。';
+        status.textContent = total
+          ? `共找到 ${total} 篇包含「${data.terms.join(' ')}」的内容`
+          : `未找到包含「${query}」的内容，请尝试更换或精简关键词。`;
         more.hidden = shown >= total;
-      } catch (e) {
-        status.textContent = '搜索服务暂时不可用，请稍后再试。';
+      } catch {
+        status.textContent = '全文搜索服务当前未连接（需在 Cloudflare Pages + D1 环境下使用）。';
         more.hidden = true;
       }
     }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       query = input.value.trim();
       if (!query) return;
-      page = 1; shown = 0; results.innerHTML = '';
+      page = 1;
+      shown = 0;
+      results.innerHTML = '';
       history.replaceState(null, '', `?q=${encodeURIComponent(query)}`);
       load();
     });
-    more.addEventListener('click', () => { page++; load(); });
+
+    more.addEventListener('click', () => {
+      page++;
+      load();
+    });
+
     const initial = new URLSearchParams(location.search).get('q');
-    if (initial) { input.value = initial; query = initial; load(); }
+    if (initial) {
+      input.value = initial;
+      query = initial;
+      load();
+    }
   </script>
 </Base>

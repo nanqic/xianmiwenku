@@ -5,8 +5,8 @@
 ## 工作方式
 
 - `scripts/sync_xianmixuezi.py`：并发限速抓取主站与法门子站（自动归一 `sites.google.com/view/xianmixuezi-fm` 等别名），提取原站导航树（`src/data/nav.json`）与正文 Markdown（`src/content/pages/*.md`），保留原站多级语义路径；图片本地化并优化为 WebP（`public/images/`）；YouTube / Google Drive / Google Docs 嵌入清洗为外链卡片。
-- Astro 动态路由 `src/pages/[...slug].astro` 按原站路径生成静态页面，提供目录侧栏、面包屑、阅读主题（宣纸/古卷/静夜）与字号调节。
-- GitHub Actions（`.github/workflows/sync-xianmixuezi.yml`）每周一 03:00 UTC（北京时间 11:00）全量同步并校验构建，有变更时更新 Cloudflare D1 全文搜索索引并推送。
+- Astro 动态路由 `src/pages/[...slug].astro` 按原站路径生成静态页面，提供目录侧栏、面包屑、右侧阅读排版抽屉（素白/羊皮/护眼/夜间、字号、字体、行距）与一键返回顶部按钮。
+- GitHub Actions（`.github/workflows/sync-xianmixuezi.yml`）每周一 03:00 UTC（北京时间 11:00）全量同步，或在推送 Git Tag / 手动触发时运行；校验构建通过后更新 Cloudflare D1 全文搜索索引并推送。
 
 ## 本地运行
 

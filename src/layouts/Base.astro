@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import fs from 'node:fs';
 import path from 'node:path';
+import BackToTop from '../components/BackToTop.astro';
 import syncMeta from '../data/sync.json';
 import { FALLBACK_NAV, type NavNode } from '../utils/site';
 
@@ -53,13 +54,23 @@ const isNodeActive = (node: NavNode): boolean => {
     <script is:inline>
       (() => {
         try {
-          const t = localStorage.getItem('xmwk-theme');
-          if (t === 'light' || t === 'sepia' || t === 'dark') {
-            document.documentElement.dataset.theme = t;
-          }
-          const f = localStorage.getItem('xmwk-font');
-          if (f === 'sm' || f === 'md' || f === 'lg' || f === 'xl') {
-            document.documentElement.dataset.font = f;
+          const root = document.documentElement;
+          const raw = localStorage.getItem('xmwk-reader-prefs');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p.theme === 'light' || p.theme === 'sepia' || p.theme === 'green' || p.theme === 'dark') {
+              root.dataset.theme = p.theme;
+            }
+            if (typeof p.fontSize === 'number' && p.fontSize >= 14 && p.fontSize <= 28) {
+              root.style.setProperty('--prose-size', p.fontSize + 'px');
+            }
+            if (typeof p.lineHeight === 'number' && p.lineHeight >= 1.4 && p.lineHeight <= 2.4) {
+              root.style.setProperty('--prose-line-height', String(p.lineHeight));
+            }
+            const fontMap = { serif: 'var(--font-serif)', kai: 'var(--font-kai)', sans: 'var(--font-sans)' };
+            if (p.fontFamily && fontMap[p.fontFamily]) {
+              root.style.setProperty('--prose-font-family', fontMap[p.fontFamily]);
+            }
           }
         } catch {}
       })();
@@ -160,6 +171,8 @@ const isNodeActive = (node: NavNode): boolean => {
         <div class="footer-motto">菩提心为前导　般若为心要　净土为归宿</div>
       </div>
     </footer>
+
+    <BackToTop />
 
     <script is:inline>
       (() => {

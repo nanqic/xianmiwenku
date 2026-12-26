@@ -33,3 +33,22 @@ nav { flex-wrap:wrap; align-items:center; }
 .nav-dropdown a { padding:.35rem 1rem; white-space:nowrap; }
 .nav-dropdown a:hover { background:var(--bg); text-decoration:none; }
 @media (max-width:640px){ .nav-dropdown{ position:static; box-shadow:none; border:none; padding-left:1rem; } }
+main.wide { max-width:1120px; }
+.hero-banner { border-radius:1.1rem; overflow:hidden; background-size:cover; background-position:center 30%; background-color:#3a2418; margin-bottom:1.6rem; }
+.hero-overlay { padding:clamp(2.2rem,6vw,4.2rem) clamp(1.4rem,5vw,3.4rem); background:linear-gradient(100deg, rgba(26,16,8,.82) 30%, rgba(26,16,8,.45) 70%, rgba(26,16,8,.25)); color:#f7ecd9; }
+.hero-kicker { letter-spacing:.35em; font-size:.85rem; color:#e8c98a; margin:0 0 .8rem; }
+.hero-overlay h1 { font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.35; margin:0 0 1rem; font-weight:700; }
+.hero-meta { color:#e9dcc3; margin:0 0 1.6rem; }
+.hero-search { display:flex; max-width:560px; background:#fffdf8; border-radius:.7rem; overflow:hidden; }
+.hero-search input { flex:1; border:none; padding:.85rem 1rem; font:inherit; background:transparent; color:#26221c; min-width:0; }
+.hero-search input:focus { outline:none; }
+.hero-search button { border:none; background:#8a5a1e; color:#fff8ec; padding:0 1.5rem; font:inherit; cursor:pointer; }
+.series-title { display:flex; align-items:center; gap:1rem; margin:2.6rem 0 1.2rem; font-size:1.45rem; }
+.series-title::after { content:""; flex:1; border-top:1px solid var(--line); }
+.book-grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+a.book-card { display:block; padding:0; overflow:hidden; color:var(--fg); transition:transform .15s ease, box-shadow .15s ease; }
+a.book-card:hover { text-decoration:none; transform:translateY(-3px); box-shadow:0 .8rem 1.8rem rgba(60,40,10,.16); }
+.book-card img, .book-cover-fallback { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.book-cover-fallback { display:flex; align-items:center; justify-content:center; font-size:2.4rem; color:#e8c98a; background:linear-gradient(135deg,#4a2c14,#7a4a1e); }
+.book-card-body { padding:.9rem 1rem 1.05rem; }
+.book-card-body h3 { margin:0 0 .35rem; }

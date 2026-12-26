@@ -20,6 +20,10 @@ on:
         description: "Test crawl limit (0 = full sync). A limited run is dry-run only and never commits."
         type: string
         default: "0"
+      refresh_images:
+        description: "Force re-downloading images even for unchanged pages"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ jobs:
       GIT_DEFAULT_HASH: sha256
       INCLUDE_FAMEN: ${{ inputs.include_famen }}
       MAX_PAGES: ${{ inputs.max_pages }}
+      REFRESH_IMAGES: ${{ inputs.refresh_images }}
       EVENT_NAME: ${{ github.event_name }}
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +66,9 @@ jobs:
           ARGS=(--workers 4)
           if [ "$INCLUDE_FAMEN" != "false" ]; then
             ARGS+=(--include-famen)
+          fi
+          if [ "${REFRESH_IMAGES:-false}" = "true" ]; then
+            ARGS+=(--refresh-images)
           fi
           if [ "$MAX_PAGES" != "0" ]; then
             ARGS+=(--max-pages "$MAX_PAGES" --dry-run)

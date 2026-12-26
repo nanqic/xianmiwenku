@@ -18,12 +18,14 @@ import argparse
 import copy
 import hashlib
 import io
+import ipaddress
 import json
 import mimetypes
 import os
 import random
 import re
 import shutil
+import socket
 import threading
 import time
 from collections import Counter, deque
@@ -91,6 +93,55 @@ USER_AGENT = (
 )
 MAX_IMAGE_BYTES = 15 * 1024 * 1024
 ALLOWED_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif"}
+ALLOWED_IMAGE_DOMAINS = (
+    "googleusercontent.com",
+    "gstatic.com",
+    "google.com",
+    "xianmixuezi.com",
+)
+CONTROL_WS_RE = re.compile(r"[\x00-\x20\x7f]+")
+
+
+def is_safe_http_url(url: str) -> bool:
+    """Allow only explicit http/https URLs after stripping ASCII control chars."""
+    if not url:
+        return False
+    cleaned = CONTROL_WS_RE.sub("", url.strip())
+    parsed = urlparse(cleaned)
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
+
+
+def is_allowed_image_url(url: str, has_proxy: bool = False) -> bool:
+    """Prevent SSRF: enforce trusted image domain allowlist and public IP check."""
+    if not is_safe_http_url(url):
+        return False
+    parsed = urlparse(url)
+    if parsed.username or parsed.password:
+        return False
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    if not any(host == d or host.endswith("." + d) for d in ALLOWED_IMAGE_DOMAINS):
+        return False
+    # If an explicit IP literal is used, reject non-global addresses immediately
+    try:
+        ip = ipaddress.ip_address(host)
+        return ip.is_global
+    except ValueError:
+        pass
+    # Verify DNS resolution does not point to loopback / private / link-local IPs
+    if not has_proxy:
+        try:
+            infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+            if not infos:
+                return False
+            for info in infos:
+                ip = ipaddress.ip_address(info[4][0])
+                if not ip.is_global:
+                    return False
+        except OSError:
+            return False
+    return True
 
 SKIP_EXTENSIONS = (
     ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
@@ -412,8 +463,10 @@ def clean_container(
     body_internal_links: List[str] = []
 
     def add_embed_token(raw_url: str, label: str = "") -> Optional[str]:
+        if not is_safe_http_url(raw_url):
+            return None
         kind, clean_u, default_lbl = clean_external_resource_url(raw_url)
-        if clean_u in seen_embed_urls:
+        if not is_safe_http_url(clean_u) or clean_u in seen_embed_urls:
             return None
         seen_embed_urls.add(clean_u)
         token = f"XMWKEMBEDTOKEN{len(embeds_out)}END"
@@ -443,17 +496,22 @@ def clean_container(
             else:
                 el.decompose()
 
-    # 3) Clean links: unwrap Google redirects, drop duplicate folderview buttons
+    # 3) Clean links: strict protocol whitelist (blocks javascript:/data:/vbscript: in any casing)
     for a in list(container.find_all("a", href=True)):
         raw_href = unwrap_google_redirect(a["href"].strip())
-        if not raw_href or raw_href.startswith(("javascript:", "mailto:")):
+        cleaned_raw = CONTROL_WS_RE.sub("", raw_href)
+        if not cleaned_raw or cleaned_raw.startswith("#"):
             a.unwrap()
             continue
-        if raw_href.startswith("#"):
+        raw_scheme = urlparse(cleaned_raw).scheme.lower()
+        if raw_scheme and raw_scheme not in ("http", "https"):
             a.unwrap()
             continue
 
         full = urljoin(base_url, raw_href)
+        if not is_safe_http_url(full):
+            a.unwrap()
+            continue
         parsed = urlparse(full)
 
         # Drop Google Sites "folderview" helper link that duplicates the Drive iframe
@@ -618,7 +676,9 @@ def download_image(
         if dry_run or local.exists():
             return cached
 
-    if urlparse(img_url).scheme not in ("http", "https"):
+    has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
+    if not is_allowed_image_url(img_url, has_proxy=has_proxy):
+        print(f"  [SKIP] blocked untrusted image URL {img_url[:70]}")
         return None
 
     img_headers = {
@@ -630,27 +690,41 @@ def download_image(
     ct = ""
     last_err: Optional[Exception] = None
 
-    # Polite throttle + retry to avoid transient 403/429 causing image flapping
+    # Polite throttle + retry + manual redirect validation (no SSRF via 30x redirects)
     for attempt in range(3):
         try:
             with state.img_sem:
                 if attempt > 0:
                     time.sleep(0.6 * attempt)
-                with client.stream("GET", img_url, headers=img_headers, timeout=20.0) as resp:
-                    if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 2:
-                        last_err = RuntimeError(f"HTTP {resp.status_code}")
-                        continue
-                    resp.raise_for_status()
-                    ct = resp.headers.get("content-type", "").split(";")[0].strip().lower()
-                    if ct not in ALLOWED_IMAGE_TYPES:
+                cur_url = img_url
+                for _hop in range(4):
+                    if not is_allowed_image_url(cur_url, has_proxy=has_proxy):
                         return None
-                    chunks, total = [], 0
-                    for chunk in resp.iter_bytes():
-                        total += len(chunk)
-                        if total > MAX_IMAGE_BYTES:
+                    with client.stream(
+                        "GET", cur_url, headers=img_headers, follow_redirects=False, timeout=20.0
+                    ) as resp:
+                        if resp.status_code in (301, 302, 303, 307, 308):
+                            loc = resp.headers.get("location", "").strip()
+                            if not loc:
+                                return None
+                            cur_url = urljoin(cur_url, loc)
+                            continue
+                        if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 2:
+                            last_err = RuntimeError(f"HTTP {resp.status_code}")
+                            break
+                        resp.raise_for_status()
+                        ct = resp.headers.get("content-type", "").split(";")[0].strip().lower()
+                        if ct not in ALLOWED_IMAGE_TYPES:
                             return None
-                        chunks.append(chunk)
-                    content = b"".join(chunks)
+                        chunks, total = [], 0
+                        for chunk in resp.iter_bytes():
+                            total += len(chunk)
+                            if total > MAX_IMAGE_BYTES:
+                                return None
+                            chunks.append(chunk)
+                        content = b"".join(chunks)
+                        break
+                if content is not None:
                     break
         except Exception as exc:
             last_err = exc
@@ -1020,6 +1094,21 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
             "hash": rec.content_hash,
         }
 
+    # --- Preserve previously synced pages that transiently failed this run ---
+    failed_urls = set(errors)
+    preserved_imgs: Set[str] = set()
+    for err_u in failed_urls:
+        prev = prev_pages.get(err_u)
+        if not prev or not prev.get("file"):
+            continue
+        prev_file = PAGES_DIR / prev["file"]
+        if prev_file.exists():
+            live_files.add(prev["file"])
+            pages_manifest[err_u] = prev
+            text = prev_file.read_text(encoding="utf-8", errors="ignore")
+            for m in re.findall(r"/images/([A-Za-z0-9._-]+)", text):
+                preserved_imgs.add(m)
+
     # --- Cleanup stale pages/legacy directories ---
     if not args.dry_run:
         # Remove legacy books/chapters dirs from the old Muse AI layout
@@ -1029,24 +1118,26 @@ def crawl_and_sync(args: argparse.Namespace) -> int:
                 state.changed = True
                 print(f"  [CLEAN] removed legacy directory {legacy.relative_to(REPO_ROOT)}")
 
-        if complete or args.allow_partial:
-            if len(errors) <= max(5, 0.05 * len(visited)):
-                for f in PAGES_DIR.glob("*.md"):
-                    if f.name not in live_files:
-                        f.unlink()
-                        state.changed = True
-                        print(f"  [CLEAN] removed stale page {f.name}")
-
-        if (complete or args.allow_partial) and PUBLIC_IMAGES_DIR.exists():
-            referenced_names = {
-                Path(unquote(img)).name
-                for rec in records_by_url.values()
-                for img in rec.images
-            }
-            for f in PUBLIC_IMAGES_DIR.iterdir():
-                if f.is_file() and f.name not in referenced_names:
+        safe_to_clean = (complete or args.allow_partial) and (
+            len(errors) <= max(5, 0.05 * len(visited))
+        )
+        if safe_to_clean:
+            for f in PAGES_DIR.glob("*.md"):
+                if f.name not in live_files:
                     f.unlink()
                     state.changed = True
+                    print(f"  [CLEAN] removed stale page {f.name}")
+
+            if PUBLIC_IMAGES_DIR.exists():
+                referenced_names = {
+                    Path(unquote(img)).name
+                    for rec in records_by_url.values()
+                    for img in rec.images
+                } | preserved_imgs
+                for f in PUBLIC_IMAGES_DIR.iterdir():
+                    if f.is_file() and f.name not in referenced_names:
+                        f.unlink()
+                        state.changed = True
 
         # Save nav.json only if changed
         DATA_DIR.mkdir(parents=True, exist_ok=True)

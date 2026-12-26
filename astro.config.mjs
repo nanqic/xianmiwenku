@@ -87,8 +87,19 @@ function rehypeMirrorEnhance() {
       }
 
       if (child.type === 'element' && child.tagName === 'a') {
-        const href = String(child.properties?.href || '');
-        if (/^https?:\/\//i.test(href)) {
+        const rawHref = String(child.properties?.href || '').trim();
+        const sanitized = rawHref.replace(/[\x00-\x20\x7f]+/g, '');
+        const isSafeRelative =
+          (sanitized.startsWith('/') && !sanitized.startsWith('//')) || sanitized.startsWith('#');
+        const isHttp = /^https?:\/\//i.test(sanitized);
+
+        // Defense in depth: unwrap any dangerous scheme (javascript:, data:, vbscript:, etc.)
+        if (!isSafeRelative && !isHttp) {
+          return child.children?.length ? child.children : [];
+        }
+
+        if (isHttp) {
+          const href = rawHref;
           const mirrorRoute = normalizeMirrorHref(href);
           if (mirrorRoute !== null) {
             if (syncedRoutes.has(mirrorRoute)) {

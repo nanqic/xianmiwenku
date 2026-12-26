@@ -24,7 +24,7 @@ for (const [, items] of orderedGroups) {
 }
 ---
 <Base title="显密学子 · 镜像文库" wide>
-  <section class="hero-banner" style={hero?.data.cover ? `background-image:url(${hero.data.cover})` : undefined}>
+  <section class="hero-banner" style="background-image:url(/hero.webp)">
     <div class="hero-overlay">
       <p class="hero-kicker">显密学子 · 镜像文库</p>
       <h1>传承源流 · 八大宝库<br />修持法门</h1>
@@ -36,8 +36,6 @@ for (const [, items] of orderedGroups) {
     </div>
   </section>
 
-  <input class="search" id="search" type="search" placeholder="在本页过滤书名、栏目或简介…" aria-label="过滤目录" />
-
   {orderedGroups.map(([series, items]) => (
     <section class="series" data-series>
       <h2 class="series-title"><span>{series}</span></h2>
@@ -45,7 +43,7 @@ for (const [, items] of orderedGroups) {
         {items.map((book) => (
           <a class="book-card" href={`/books/${book.id}/`} data-search={`${book.data.title} ${series} ${book.data.description ?? ''}`}>
             {book.data.cover
-              ? <img src={book.data.cover} alt="" loading="lazy" />
+              ? <div class="cover-wrap" style={`--cover:url(${book.data.cover})`}><img src={book.data.cover} alt="" loading="lazy" /></div>
               : <div class="book-cover-fallback">{book.data.title.slice(0, 2)}</div>}
             <div class="book-card-body">
               <h3>{book.data.title}</h3>
@@ -56,19 +54,4 @@ for (const [, items] of orderedGroups) {
       </div>
     </section>
   ))}
-  <script>
-    const input = document.getElementById('search');
-    input?.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      document.querySelectorAll('[data-series]').forEach((section) => {
-        let visible = 0;
-        section.querySelectorAll('[data-search]').forEach((card) => {
-          const show = !q || card.dataset.search.toLowerCase().includes(q);
-          card.style.display = show ? '' : 'none';
-          if (show) visible++;
-        });
-        section.style.display = visible ? '' : 'none';
-      });
-    });
-  </script>
 </Base>

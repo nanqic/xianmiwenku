@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ReaderDrawer from '../components/ReaderDrawer.astro';
 import { getPageIndex, routeToHref, type PageEntry } from '../utils/site';
 
 export async function getStaticPaths() {
@@ -127,14 +128,6 @@ const pageTitle =
               </>
             ))}
           </nav>
-
-          <div class="reader-tools" role="group" aria-label="阅读设置">
-            <button type="button" class="tool-chip" data-font-step="-1" title="缩小字号">A-</button>
-            <button type="button" class="tool-chip" data-font-step="1" title="放大字号">A+</button>
-            <button type="button" class="tool-chip" data-theme-set="light" aria-pressed="false">宣纸</button>
-            <button type="button" class="tool-chip" data-theme-set="sepia" aria-pressed="false">古卷</button>
-            <button type="button" class="tool-chip" data-theme-set="dark" aria-pressed="false">静夜</button>
-          </div>
         </div>
 
         <h1 class="article-title">{entry.data.title}</h1>
@@ -205,38 +198,5 @@ const pageTitle =
     )}
   </div>
 
-  <script is:inline>
-    (() => {
-      const root = document.documentElement;
-      const fonts = ['sm', 'md', 'lg', 'xl'];
-
-      const syncThemeButtons = () => {
-        const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === cur));
-        });
-      };
-
-      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.themeSet;
-          root.dataset.theme = val;
-          try { localStorage.setItem('xmwk-theme', val); } catch {}
-          syncThemeButtons();
-        });
-      });
-
-      document.querySelectorAll('[data-font-step]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const step = Number(btn.dataset.fontStep);
-          const cur = root.dataset.font || 'md';
-          const idx = Math.max(0, Math.min(fonts.length - 1, fonts.indexOf(cur) + step));
-          root.dataset.font = fonts[idx];
-          try { localStorage.setItem('xmwk-font', fonts[idx]); } catch {}
-        });
-      });
-
-      syncThemeButtons();
-    })();
-  </script>
+  <ReaderDrawer />
 </Base>

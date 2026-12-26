@@ -1,12 +1,11 @@
 name: Sync xianmixuezi.com
 
 on:
+  # Trigger full sync only when pushing a Git tag (e.g. git tag sync-1 && git push --tags),
+  # weekly on Mondays, or manually via workflow_dispatch.
   push:
-    branches: [main]
-    paths:
-      - "scripts/sync_xianmixuezi.py"
-      - "scripts/requirements-sync.txt"
-      - ".github/workflows/sync-xianmixuezi.yml"
+    tags:
+      - "*"
   schedule:
     # Mondays 03:00 UTC (11:00 Asia/Shanghai)
     - cron: "0 3 * * 1"

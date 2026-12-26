@@ -96,12 +96,33 @@ function rehypeInternalLinks() {
   return (tree) => walk(tree);
 }
 
+// Already-synced card links leak markdown syntax like "[图](url)" as text;
+// strip those leftovers so only the image/label remains.
+function remarkCleanCardLinks() {
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child) => {
+      walk(child);
+      if (child.type === 'text') {
+        child.value = child.value
+          .replace(/\]\([^)]+\)/g, '')
+          .replace(/^\s*\[\s*$/, '')
+          .replace(/^\s*\]\s*$/, '');
+        if (!child.value.trim()) return [];
+      }
+      return [child];
+    });
+  };
+  return (tree) => walk(tree);
+}
+
 // SITE_URL can be set in Cloudflare Pages once a custom domain is attached,
 // e.g. SITE_URL=https://mirror.example.com
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
   output: 'static',
   markdown: {
+    remarkPlugins: [remarkCleanCardLinks],
     rehypePlugins: [rehypeInternalLinks],
   },
 });

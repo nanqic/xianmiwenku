@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// 把 src/content 的章节生成 D1 全文搜索导入 SQL（search-import.sql）。
+// 用法：node scripts/build-search-sql.mjs
+// 导入：npx wrangler d1 execute xianmiwenku-search --remote --file=search-import.sql --yes
+// 全量重建：先建齐表、清空、再 DROP 空表重建（避免 DROP 大表时写临时文件，参考 hdcx）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { normalize } from '../functions/_lib/normalize.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BLOCK_BYTES = 90_000;
+const PART_BYTES = 1_800_000;
+const sqlStr = (s) => (s == null ? 'NULL' : `'${String(s).replace(/'/g, "''")}'`);
+
+// Markdown → 纯文本段落
+function paragraphs(md) {
+  const body = md.replace(/^---[\s\S]*?---\n/, '');
+  return body
+    .split(/\n{2,}/)
+    .map((p) =>
+      p
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/<https?:\/\/[^>]+>/g, '')
+        .replace(/^[#>\-\*\d\.\s]+/gm, '')
+        .replace(/[*_`~]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+    .filter((p) => p.length >= 2);
+}
+
+function frontmatter(md) {
+  const m = md.match(/^---\n([\s\S]*?)\n---/);
+  const data = {};
+  if (m) {
+    for (const line of m[1].split('\n')) {
+      const kv = line.match(/^(\w+):\s*(.*)$/);
+      if (kv) data[kv[1]] = kv[2].replace(/^"|"$/g, '');
+    }
+  }
+  return data;
+}
+
+const booksDir = path.join(ROOT, 'src/content/books');
+const chaptersDir = path.join(ROOT, 'src/content/chapters');
+const books = new Map(
+  fs.readdirSync(booksDir).filter((f) => f.endsWith('.json')).map((f) => {
+    const data = JSON.parse(fs.readFileSync(path.join(booksDir, f), 'utf8'));
+    return [f.replace(/\.json$/, ''), data];
+  }),
+);
+
+const docs = [];
+for (const bookId of [...books.keys()].sort()) {
+  const dir = path.join(chaptersDir, bookId);
+  if (!fs.existsSync(dir)) continue;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
+    const md = fs.readFileSync(path.join(dir, file), 'utf8');
+    const fm = frontmatter(md);
+    const paras = paragraphs(md);
+    if (!paras.length) continue;
+    const book = books.get(bookId);
+    docs.push({
+      bookId,
+      bookTitle: book.title,
+      series: book.series ?? null,
+      title: fm.title || book.title,
+      url: `/books/${bookId}/${Number(fm.order) || parseInt(file, 10)}/`,
+      paras,
+    });
+  }
+}
+
+// 段落打包成块：原文与规范化文本各不超过约 90KB
+function toBlocks(paras) {
+  const blocks = [];
+  let cur = null;
+  for (const text of paras) {
+    const norm = normalize(text) + '\n';
+    const tb = Buffer.byteLength(text) + 1;
+    const nb = Buffer.byteLength(norm) + String(norm.length - 1).length + 1;
+    if (!cur || cur.tb + tb > BLOCK_BYTES || cur.nb + nb > BLOCK_BYTES) {
+      cur = { seq: blocks.length, texts: [], norms: [], tb: 0, nb: 0 };
+      blocks.push(cur);
+    }
+    cur.texts.push(text);
+    cur.norms.push(norm);
+    cur.tb += tb;
+    cur.nb += nb;
+  }
+  return blocks;
+}
+
+const schema = fs.readFileSync(path.join(ROOT, 'db/schema.sql'), 'utf8');
+const tables = ['doc_norms', 'block_norms', 'block_texts', 'docs'];
+const out = [schema, ...tables.map((t) => `DELETE FROM ${t};`), ...tables.map((t) => `DROP TABLE ${t};`), schema];
+
+let totalBlocks = 0;
+docs.forEach((d, i) => {
+  const id = i + 1;
+  const blocks = toBlocks(d.paras);
+  totalBlocks += blocks.length;
+  out.push(
+    `INSERT INTO docs (id, book_id, book_title, series, title, url, units) VALUES (${id}, ${sqlStr(d.bookId)}, ${sqlStr(d.bookTitle)}, ${sqlStr(d.series)}, ${sqlStr(d.title)}, ${sqlStr(d.url)}, ${d.paras.length});`,
+  );
+  for (const b of blocks) {
+    out.push(
+      `INSERT INTO block_norms (doc_id, seq, norm, norm_lens) VALUES (${id}, ${b.seq}, ${sqlStr(b.norms.join(''))}, ${sqlStr(b.norms.map((n) => n.length - 1).join(','))});`,
+      `INSERT INTO block_texts (doc_id, seq, first_unit, texts) VALUES (${id}, ${b.seq}, 0, ${sqlStr(b.texts.join('\n'))});`,
+    );
+  }
+  // doc_norms 在库内由块拼接，不必重复上传
+  let part = 0;
+  let first = 0;
+  let bytes = 0;
+  blocks.forEach((b, idx) => {
+    if (idx > first && bytes + b.nb > PART_BYTES) {
+      out.push(`INSERT INTO doc_norms (doc_id, part, norm) VALUES (${id}, ${part++}, (SELECT group_concat(norm, '') FROM block_norms WHERE doc_id = ${id} AND seq BETWEEN ${first} AND ${idx - 1}));`);
+      first = idx;
+      bytes = 0;
+    }
+    bytes += b.nb;
+  });
+  out.push(`INSERT INTO doc_norms (doc_id, part, norm) VALUES (${id}, ${part}, (SELECT group_concat(norm, '') FROM block_norms WHERE doc_id = ${id} AND seq BETWEEN ${first} AND ${blocks.length - 1}));`);
+});
+
+const version = createHash('sha1').update(docs.map((d) => d.url + d.paras.join('')).join('\n')).digest('hex').slice(0, 12);
+out.push(
+  `INSERT OR REPLACE INTO meta (name, value) VALUES ('version', ${sqlStr(version)}), ('updated_at', ${sqlStr(new Date().toISOString())});`,
+  'DELETE FROM rank_cache;',
+);
+
+const sql = out.join('\n') + '\n';
+fs.writeFileSync(path.join(ROOT, 'search-import.sql'), sql);
+console.log(`docs=${docs.length} blocks=${totalBlocks} version=${version} sql=${(Buffer.byteLength(sql) / 1048576).toFixed(1)}MB`);

@@ -1,0 +1,115 @@
+name: Sync xianmixuezi.com
+
+on:
+  # First push (and later sync-script changes) trigger a full sync immediately;
+  # the Action's own content commits do not match these paths, so no loop.
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_xianmixuezi.py"
+      - "scripts/requirements-sync.txt"
+      - ".github/workflows/sync-xianmixuezi.yml"
+  schedule:
+    # Mondays & Thursdays 03:00 UTC (11:00 Asia/Shanghai)
+    - cron: "0 3 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      include_famen:
+        description: "Also crawl famen.xianmixuezi.com"
+        type: boolean
+        default: true
+      max_pages:
+        description: "Test crawl limit (0 = full sync). A limited run is dry-run only and never commits."
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-xianmixuezi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      INCLUDE_FAMEN: ${{ inputs.include_famen }}
+      MAX_PAGES: ${{ inputs.max_pages }}
+      EVENT_NAME: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements-sync.txt
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements-sync.txt
+
+      - name: Crawl / sync
+        run: |
+          set -euo pipefail
+          MAX_PAGES="${MAX_PAGES:-0}"
+          case "$MAX_PAGES" in
+            ''|*[!0-9]*) echo "max_pages must be a non-negative integer"; exit 1 ;;
+          esac
+          ARGS=()
+          if [ "$INCLUDE_FAMEN" != "false" ]; then
+            ARGS+=(--include-famen)
+          fi
+          if [ "$MAX_PAGES" != "0" ]; then
+            # A truncated crawl must never overwrite the full mirror.
+            ARGS+=(--max-pages "$MAX_PAGES" --dry-run)
+          fi
+          python scripts/sync_xianmixuezi.py "${ARGS[@]}"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No content changes."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short | head -n 50
+          fi
+
+      # Never commit content that does not build.
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Validate build
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      # Refresh the D1 full-text search index (skipped until the secret is set;
+      # create a Cloudflare API token with D1 Edit permission and add it as
+      # the CLOUDFLARE_API_TOKEN repository secret).
+      - name: Update D1 search index
+        if: steps.changes.outputs.changed == 'true' && env.CF_TOKEN != ''
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0a0f37a88c0fddd98b2c93a260081941
+        run: |
+          node scripts/build-search-sql.mjs
+          npx --yes wrangler@4 d1 execute xianmiwenku-search --remote --file=search-import.sql --yes
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/content src/data public scripts/.sync_manifest.json
+          git commit -m "chore(sync): mirror updates from xianmixuezi.com ($(date -u +'%Y-%m-%d'))"
+          git push origin main

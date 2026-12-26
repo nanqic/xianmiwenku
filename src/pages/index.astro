@@ -3,31 +3,55 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import syncMeta from '../data/sync.json';
 
-const books = (await getCollection('books')).sort((a, b) =>
-  (a.data.series ?? '').localeCompare(b.data.series ?? '', 'zh') ||
-  a.data.title.localeCompare(b.data.title, 'zh'));
+const books = await getCollection('books');
+const totalChapters = books.reduce((n, b) => n + (b.data.chapterCount ?? 0), 0);
+const hero = books.find((b) => b.data.title === '显密学子首页');
+
+// Section order follows the original site's navigation.
+const sectionOrder = ['传承源流', '八大宝库', '修持法门', '法门类', '显密学子'];
 const groups = new Map<string, typeof books>();
 for (const book of books) {
   const key = book.data.series || '未分类';
   groups.set(key, [...(groups.get(key) ?? []), book]);
 }
-const totalChapters = books.reduce((n, b) => n + (b.data.chapterCount ?? 0), 0);
+const orderedGroups = [...groups.entries()].sort(([a], [b]) => {
+  const ia = sectionOrder.indexOf(a);
+  const ib = sectionOrder.indexOf(b);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b, 'zh');
+});
+for (const [, items] of orderedGroups) {
+  items.sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh'));
+}
 ---
-<Base title="显密学子 · 镜像文库">
-  <section class="hero">
-    <h1>显密学子 · 镜像文库</h1>
-    <p class="muted">共 {books.length} 个栏目 / 书目，{totalChapters} 篇。内容由 GitHub Actions 定期从原站同步，最近同步：{syncMeta.syncedAt}。<a href="/search/">全文搜索 →</a></p>
-    <input class="search" id="search" type="search" placeholder="搜索书名、栏目或简介…" aria-label="搜索" />
+<Base title="显密学子 · 镜像文库" wide>
+  <section class="hero-banner" style={hero?.data.cover ? `background-image:url(${hero.data.cover})` : undefined}>
+    <div class="hero-overlay">
+      <p class="hero-kicker">显密学子 · 镜像文库</p>
+      <h1>传承源流 · 八大宝库<br />修持法门</h1>
+      <p class="hero-meta">共 {books.length} 个栏目 / 书目，{totalChapters} 篇 · 最近同步 {syncMeta.syncedAt}</p>
+      <form class="hero-search" action="/search/" method="get">
+        <input type="search" name="q" placeholder="全文搜索，如：菩提心、莲师、极乐愿文…" aria-label="全文搜索" />
+        <button type="submit">搜索</button>
+      </form>
+    </div>
   </section>
-  {[...groups.entries()].map(([series, items]) => (
+
+  <input class="search" id="search" type="search" placeholder="在本页过滤书名、栏目或简介…" aria-label="过滤目录" />
+
+  {orderedGroups.map(([series, items]) => (
     <section class="series" data-series>
-      <h2>{series}</h2>
+      <h2 class="series-title"><span>{series}</span></h2>
       <div class="book-grid">
         {items.map((book) => (
-          <article class="book-card" data-search={`${book.data.title} ${series} ${book.data.description ?? ''}`}>
-            <h3><a href={`/books/${book.id}/`}>{book.data.title}</a></h3>
-            <p>{book.data.chapterCount ?? 0} 篇{book.data.description ? ` · ${book.data.description}` : ''}</p>
-          </article>
+          <a class="book-card" href={`/books/${book.id}/`} data-search={`${book.data.title} ${series} ${book.data.description ?? ''}`}>
+            {book.data.cover
+              ? <img src={book.data.cover} alt="" loading="lazy" />
+              : <div class="book-cover-fallback">{book.data.title.slice(0, 2)}</div>}
+            <div class="book-card-body">
+              <h3>{book.data.title}</h3>
+              <p>{book.data.chapterCount ?? 0} 篇{book.data.description ? ` · ${book.data.description}` : ''}</p>
+            </div>
+          </a>
         ))}
       </div>
     </section>

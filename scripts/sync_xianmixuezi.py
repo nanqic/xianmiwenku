@@ -443,7 +443,7 @@ def extract_fallback_doc_text(
             with state.img_sem:
                 resp = client.get(export_url, follow_redirects=True, timeout=15.0)
             if resp.status_code == 200 and "text/plain" in resp.headers.get("content-type", ""):
-                txt = resp.text.lstrip("\ufeff").strip()
+                txt = resp.text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip()
                 if len(txt) >= 30:
                     return txt[:MAX_EXTRACTED_TEXT_CHARS]
         except Exception:
@@ -497,7 +497,7 @@ def extract_fallback_doc_text(
                         t = (page.extract_text() or "").strip()
                         if t:
                             parts.append(t)
-                    joined = "\n\n".join(parts).strip()
+                    joined = "\n\n".join(parts).replace("\r\n", "\n").replace("\r", "\n").strip()
                     if len(joined) >= 40:
                         return joined[:MAX_EXTRACTED_TEXT_CHARS]
             except Exception as exc:

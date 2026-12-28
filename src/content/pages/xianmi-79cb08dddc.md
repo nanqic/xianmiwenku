@@ -12,7 +12,10 @@ description: "噶玛恰美仁波切 著 | 益西彭措堪布 译"
 
 噶玛恰美仁波切  著 | 益西彭措堪布 译
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1GyFxQqEIvFHuaUeNStA-AIA18pbFJQ7T)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1GyFxQqEIvFHuaUeNStA-AIA18pbFJQ7T)
+>
+> - [山法窍诀·选择刹土文.pdf](https://drive.google.com/file/d/1o-R9ck2JVllWGt2qj4wppPklzUHXZ1o5/view)
+> - [选择刹土文 人生归宿的抉择 科判 6稿4.pdf](https://drive.google.com/file/d/1uWMc9x5y-mKT_8R35akD8R6feTHQbiXN/view)
 
 稀奇哉！
 

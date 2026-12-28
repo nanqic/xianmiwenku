@@ -1,0 +1,32 @@
+---
+title: "药师经王极略仪轨·甘露妙滴"
+route: "法门类/二药师法门/药师经王极略仪轨甘露妙滴"
+section: "法门类"
+parent: "法门类/二药师法门"
+site: "famen"
+order: 3
+description: "法王如意宝.著 ︱ 益西彭措堪布.译讲"
+---
+
+法王如意宝.著 ︱ 益西彭措堪布.译讲
+
+[药师经王极略仪轨·甘露妙滴 （原文）](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/)
+
+[药师经王极略仪轨·甘露妙滴 1](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-1/)
+
+[药师经王极略仪轨·甘露妙滴 2](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-2/)
+
+ [药师经王极略仪轨·甘露妙滴 3](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-3/)
+
+[药师经王极略仪轨·甘露妙滴 4](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-4/)
+
+[药师经王极略仪轨·甘露妙滴 5](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-5/)
+
+[药师经王极略仪轨·甘露妙滴 6](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%BA%8C%E8%8D%AF%E5%B8%88%E6%B3%95%E9%97%A8/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4/%E8%8D%AF%E5%B8%88%E7%BB%8F%E7%8E%8B%E6%9E%81%E7%95%A5%E4%BB%AA%E8%BD%A8%E7%94%98%E9%9C%B2%E5%A6%99%E6%BB%B4-6/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/14EYLlhHa6AacFFckQhndPHoyvnUk3_Hs)
+>
+> - [药师经王极略仪轨•甘露妙滴讲记  【音频】](https://drive.google.com/drive/folders/1RMoQ9sgD-3YkT0G-SLpPabm3d0UCqyGB)
+> - [药师经王极略仪轨•甘露妙滴讲记（未定稿）](https://drive.google.com/drive/folders/1F_JX13-UUFeUkQD22t2ecpafwQSjxOmL)
+> - [药师经王极略仪轨•甘露妙滴.pdf](https://drive.google.com/file/d/1gsZBDgQReJNQXZT1B1QznIpzUF8-yv9u/view)
+> - [药师经王极略仪轨•甘露妙滴.ppt](https://drive.google.com/file/d/1f1tuiSwdND31-1N9qNwwznqgjWAQpga8/view)

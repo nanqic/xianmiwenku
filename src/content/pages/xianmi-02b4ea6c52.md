@@ -14,7 +14,10 @@ description: "明天就要开极乐法会了，大家参加这次法会都是希
 
 > **视频资源**：[信愿•往生正因](https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7nqz4oTy5kFVqPq9em4mNB)
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1mMkkQrjxITsLf7bdqm8M2QrwKbC7ZR4R)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1mMkkQrjxITsLf7bdqm8M2QrwKbC7ZR4R)
+>
+> - [信愿——往生正因 【音频】](https://drive.google.com/drive/folders/1HGsBD_lCbFoS5HI36ZbMTFJ9KY66SVt2)
+> - [信愿——往生正因.pdf](https://drive.google.com/file/d/1xYrie_1g_249PWKU4GDOHhDYlqTmal-I/view)
 
 明天就要开极乐法会了，大家参加这次法会都是希望自己今生能往生极乐世界，了脱生死，获得殊胜成就。能参加这样殊胜的极乐法会，确实有很重要的意义。从发心角度讲，不是为寻求人天福报，不是为寻求世间名利，不是为获得小乘阿罗汉的果位。小乘的果我们不求，世间福报更不是我们追求的目标。所以应当放下一切世间希求，以清净的出离心来修持净土法门，而且要发愿生到净土，尽快成就大乘殊胜功德，在净土成就之后，很快回入娑婆，利益有情。这样发出离心和菩提心作摄持，就能使我们在法会中所作的一切修行，包括念心咒、念佛号、顶礼、回向等等，都成为大乘成佛的善根。
 

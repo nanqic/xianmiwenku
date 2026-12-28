@@ -1,0 +1,42 @@
+---
+title: "18 往生之路"
+route: "净土文库原/08-生活净土/18-往生之路"
+section: "净土文库原"
+parent: "净土文库原/08-生活净土"
+site: "xianmi"
+order: 3
+description: "往生之路 2 （共修百万念佛开示）"
+---
+
+## 往生之路
+
+[往生之路 1](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-1/)
+
+[往生之路 2 （共修百万念佛开示）](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-2/)
+
+[往生之路 3](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-3/)
+
+[往生之路 4](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-4/)
+
+[往生之路 5](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-5/)
+
+[往生之路 6](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-6/)
+
+[往生之路 7](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-7/)
+
+[往生之路 8](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-8/)
+
+[往生之路 9](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-9/)
+
+[往生之路 10](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF-10/)
+
+[往生之路（二）01](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF%E4%BA%8C01/)
+
+[往生之路（二）02](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/08-%E7%94%9F%E6%B4%BB%E5%87%80%E5%9C%9F/18-%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF/%E5%BE%80%E7%94%9F%E4%B9%8B%E8%B7%AF%E4%BA%8C02/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1n12_ItKSjKO6-Wpm7XzNHsnL0tQLct1O)
+>
+> - [往生之路（一） 【音频】](https://drive.google.com/drive/folders/19uqoN0dwUooIwgkEt5sZjD5iYxPjLUN7)
+> - [往生之路（一）文本](https://drive.google.com/drive/folders/1szSs5FWFfo2lLqmrRG4U4hy1rrzmSEAR)
+> - [往生之路（二）【音频】](https://drive.google.com/drive/folders/1ZwHD4NZ1owzb9PxTXb5-rIcOx3KugxhA)
+> - [往生之路（二）文本（未定稿）](https://drive.google.com/drive/folders/1DWv6u1sMxN2Uiy_90TC065_E9yWOjsaU)

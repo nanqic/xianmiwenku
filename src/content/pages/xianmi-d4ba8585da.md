@@ -14,7 +14,10 @@ description: "此处按道绰禅师《安乐集》中的一段文字，讲解“
 
 > **视频资源**：[前往 YouTube 观看视频](https://www.youtube.com/watch?v=4VO-X1otJsI)
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1z4QgMPTwJld0g3_1K2vzs8ouFs7jjF3K)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1z4QgMPTwJld0g3_1K2vzs8ouFs7jjF3K)
+>
+> - [劝修易行道往生净土.mp3](https://drive.google.com/file/d/1geaPVFcOd86hWuqoqZG0dmrhLwFCvJQo/view)
+> - [劝修易行道往生净土.pdf](https://drive.google.com/file/d/1L8aOo4AouD7uqgPtVlBCAyLDT6vwvdSj/view)
 
 此处按道绰禅师《安乐集》中的一段文字，讲解“劝修易行道”这一专题。这与我们修净土有密切关系。因为往生的关键是发起真信切愿，而发起信愿的方便是认识往生净土的殊胜利益，其中关键要认识“往生净土是得不退转的易行道”。如果能认识到这是一条简易、快捷的成佛之道，就会自觉地趣入修持。就像司机知道走某条近道很容易到达目的地后，就会自然选择此路。
 

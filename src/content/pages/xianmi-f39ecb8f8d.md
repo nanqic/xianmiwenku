@@ -1,0 +1,40 @@
+---
+title: "05 教诲甘露明点"
+route: "八大宝库/法王著作译传/05-教诲甘露明点"
+section: "八大宝库"
+parent: "八大宝库/法王著作译传"
+site: "xianmi"
+order: 11
+description: "法王如意宝晋美彭措.著 ︱ 益西彭措堪布.译讲"
+---
+
+## 教诲甘露明点
+
+法王如意宝晋美彭措.著 ︱ 益西彭措堪布.译讲
+
+[教诲甘露明点原文](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9%E5%8E%9F%E6%96%87/)
+
+[教诲甘露明点科判](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9%E7%A7%91%E5%88%A4/)
+
+[教诲甘露明点 1](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-1/)
+
+[教诲甘露明点 2](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-2/)
+
+[教诲甘露明点 3](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-3/)
+
+[教诲甘露明点 4](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-4/)
+
+[教诲甘露明点 5](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-5/)
+
+[教诲甘露明点 6](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-6/)
+
+[教诲甘露明点 7](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-7/)
+
+[教诲甘露明点 8](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E6%B3%95%E7%8E%8B%E8%91%97%E4%BD%9C%E8%AF%91%E4%BC%A0/05-%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9/%E6%95%99%E8%AF%B2%E7%94%98%E9%9C%B2%E6%98%8E%E7%82%B9-8/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1BHaO3CHKJGVSdl1Xl847YofsEFZ6N1XL)
+>
+> - [教诲甘露明点讲记 【音频】](https://drive.google.com/drive/folders/1qIEsSA-69o68nn0GtQcmoec4RZEHk0B_)
+> - [教诲甘露明点讲记【音频】](https://drive.google.com/drive/folders/1ydFOWNGAYnFfP1gq3iaiZDFqRfLtPT_t)
+> - [教诲甘露明点（提纲）.pdf](https://drive.google.com/file/d/1r0bLVWa_jMlQNPGdvIwVxKimlvltY8dl/view)
+> - [教诲甘露明点（讲记）.pdf](https://drive.google.com/file/d/16jz3qs1ab8Ny3DUK7C5iMv_f0Ce7QLJd/view)

@@ -4,9 +4,9 @@ route: "法门类/九祈祷文/法王祈祷文/大宝上师祈请颂"
 section: "法门类"
 parent: "法门类/九祈祷文/法王祈祷文"
 site: "famen"
-order: 1
+order: 7
 description: "慈诚罗珠大堪布 著 | 益西彭措堪布 译/释"
-cover: "/images/img-6d368f1e6e07.webp"
+cover: "/images/img-c774a81fa451.webp"
 ---
 
 慈诚罗珠大堪布　著 | 益西彭措堪布　译/释
@@ -15,7 +15,10 @@ cover: "/images/img-6d368f1e6e07.webp"
 
 ![](/images/img-6d368f1e6e07.webp)大宝上师祈请颂.mp3
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1k69igiWVnx6CWPzzCo8tzywMh5W74fqR)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1k69igiWVnx6CWPzzCo8tzywMh5W74fqR)
+>
+> - [大宝上师祈请颂.mp3](https://drive.google.com/file/d/1_V3EAj_XQ19aQBKCgCfIbvNTZtpd8kFr/view)
+> - [大宝上师祈请颂.pdf](https://drive.google.com/file/d/1qmSy_mIzHrDvV-rAksJ7N-VjiVS2r_Fi/view)
 
 ![](/images/img-c774a81fa451.webp)
 

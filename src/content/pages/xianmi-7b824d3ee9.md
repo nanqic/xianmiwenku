@@ -1,0 +1,67 @@
+---
+title: "正法念处经"
+route: "八大宝库/佛经宝典系列/正法念处经"
+section: "八大宝库"
+parent: "八大宝库/佛经宝典系列"
+site: "xianmi"
+order: 3
+description: "元魏婆罗门瞿昙般若流支 译丨智圆法师 讲解 ︱"
+---
+
+## 正法念处经讲记
+
+元魏婆罗门瞿昙般若流支 译丨智圆法师 讲解 ︱
+
+[推动宣讲《正法念处经》](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E6%8E%A8%E5%8A%A8%E5%AE%A3%E8%AE%B2%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/)
+
+[力倡修学《正法念处经》](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%8A%9B%E5%80%A1%E4%BF%AE%E5%AD%A6%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/)
+
+正法念处经讲记(一)
+
+[十善业道品之一](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E5%93%81%E4%B9%8B%E4%B8%80/)
+
+[十善业道品之二](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E5%93%81%E4%B9%8B%E4%BA%8C/)
+
+正法念处经讲记(二)
+
+[生死品之二](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E7%94%9F%E6%AD%BB%E5%93%81%E4%B9%8B%E4%BA%8C/)
+
+[生死品之三](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E7%94%9F%E6%AD%BB%E5%93%81%E4%B9%8B%E4%B8%89/)
+
+[地狱品之一](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%B8%80/)
+
+[地狱品之二](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%BA%8C/)
+
+正法念处经讲记(三)
+
+[地狱品之三](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%B8%89/)
+
+[地狱品之四](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E5%9B%9B/)
+
+正法念处经讲记(四)
+
+[地狱品之五](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%BA%94/)
+
+[地狱品之六](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E5%85%AD/)
+
+[地狱品之七](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%B8%83/)
+
+正法念处经讲记(五)
+
+[地狱品之八](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E5%85%AB/)
+
+[地狱品之九](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E4%B9%9D/)
+
+[地狱品之十](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E5%8D%81/)
+
+[地狱品之十一](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E6%AD%A3%E6%B3%95%E5%BF%B5%E5%A4%84%E7%BB%8F/%E5%9C%B0%E7%8B%B1%E5%93%81%E4%B9%8B%E5%8D%81%E4%B8%80/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1d-UXOTuDc60gypWS_LLAlCd1uqoCq3HG)
+>
+> - [参考资料](https://drive.google.com/drive/folders/1pRyobd2xiHMd46XPVu-RA3usZodTaXyG)
+> - [正法念处经讲记  【音频】](https://drive.google.com/drive/folders/1aYYPAzo8yCddTVsLB-_OSGc8rP9t0eM2)
+> - [正法念处经讲记1·十善业道品.pdf](https://drive.google.com/file/d/1U9GnH_BkA5GgB-q5VkBXpGcUz-699cNO/view)
+> - [正法念处经讲记2·生死品&地狱品.pdf](https://drive.google.com/file/d/1bXgD3v3kpkvpno6oq6YwfsLuERyu42YM/view)
+> - [正法念处经讲记3·地狱品.pdf](https://drive.google.com/file/d/1u3lMbJmF_aG5dm0rV2unLmqGZhivVOJQ/view)
+> - [正法念处经讲记4·地狱品.pdf](https://drive.google.com/file/d/19h8aM4fO-satyJbzO9zZnLttH6ZO-Y1k/view)
+> - [正法念处经讲记5·地狱品.pdf](https://drive.google.com/file/d/1l0w0AIunrIhsb7uSKePwUubKAs2pSsaB/view)

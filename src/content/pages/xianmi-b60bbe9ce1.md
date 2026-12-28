@@ -17,7 +17,22 @@ order: 8
 
 法海奇珍
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1afXylENBmLt9igX2INQZVY7LWSiXL1zI)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1afXylENBmLt9igX2INQZVY7LWSiXL1zI)
+>
+> - [佛经宝典](https://drive.google.com/drive/folders/1mO1N1utJqWjyYBpMIxGBpFnd-d-qNu5e)
+> - [公案传记](https://drive.google.com/drive/folders/1HpLIV7s8rRbWYl_eJw5HM1sb7zu3y4jm)
+> - [净土法门](https://drive.google.com/drive/folders/1lmVs90ZhTBSgIv0YbdI4iKKLd2pXCJ3T)
+> - [地藏法门](https://drive.google.com/drive/folders/1yBZYESsx2nyTP8TGQoZV3Vze_EQlU-6f)
+> - [大圆满前行](https://drive.google.com/drive/folders/1Ly76CC5_gW_aKo0Qf6e6SX5PSOLL0_ya)
+> - [忏悔法门](https://drive.google.com/drive/folders/1V7qlf7sQ94tQB24G15Nhoqb35Y6qg0aS)
+> - [文殊法门](https://drive.google.com/drive/folders/1vqFCcymiOJHtHmj4GSDL1-WOe67E3ysY)
+> - [普贤行愿](https://drive.google.com/drive/folders/1FzKFc3oqgxZDMQOCrjZd74T_E4LMyY8U)
+> - [法王著作](https://drive.google.com/drive/folders/1ac9peE8pGOZvF-PhCA3CSH-zl_C_Ca8A)
+> - [甘露妙法](https://drive.google.com/drive/folders/1GogxoJULJbdSQ4X3bOTJtJATOaziBqMP)
+> - [经文读诵](https://drive.google.com/drive/folders/1EqKbNyMRqW1Tv0BhcwEUo44BUvEMIEUN)
+> - [药师佛法门](https://drive.google.com/drive/folders/16Wo1FI6Wo2wuXVQ8e7CJBrB4UfD6j7Ep)
+> - [观音法门](https://drive.google.com/drive/folders/1mFyeHHj80DTGsvEpB6cIH9k6rDHWnNQA)
+> - [门措上师法类](https://drive.google.com/drive/folders/1rLYQKFf_dQR5V4u4x_Ffu0aVmeQYm669)
 
 ## 忏悔法门
 

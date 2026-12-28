@@ -8,7 +8,9 @@ order: 2
 description: "将糌粑或炒面粉、酥油、血、肉等食物（掺入少许尝解脱圣物更好）混合而烧，洒少许水。自身观为观世音，于所缘诸有情生起强烈悲心。"
 ---
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/19PdVPWESfTa_7EehqKeM_r2SbtX05N2B)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/19PdVPWESfTa_7EehqKeM_r2SbtX05N2B)
+>
+> - [烧施仪轨·解脱一切恶缘.pdf](https://drive.google.com/file/d/1ltKrbScxCyOyCar7ILNAyfi4rgYvW5L4/view)
 
 烧施仪轨·解脱一切恶缘
 

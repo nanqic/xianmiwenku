@@ -1,0 +1,33 @@
+---
+title: "04 晋美朗巴大师极乐愿文"
+route: "净土文库原/02-净土功课/04-晋美朗巴大师极乐愿文"
+section: "净土文库原"
+parent: "净土文库原/02-净土功课"
+site: "xianmi"
+order: 3
+description: "晋美朗巴尊者极乐愿文讲记01 (未定稿）"
+---
+
+## 晋美朗巴大师极乐愿文
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/14nhzJHXgAJPQaZcb_V1u5LUgTJnea7fF)
+>
+> - [晋美朗巴尊者极乐愿文 【音频】](https://drive.google.com/drive/folders/1d3-eqWnJu6UUTlqNZJggbIbDkVUwcl4F)
+> - [晋美朗巴大师极乐愿文.pdf](https://drive.google.com/file/d/1TyPKKFVPWn29pDW7Cl9efJKD9RjTTlOC/view)
+> - [晋美朗巴大师极乐愿文提纲.pdf](https://drive.google.com/file/d/16Pqkm7iXixD2fo0wVZnOGIdWkkGwh9Qw/view)
+> - [晋美朗巴大师极乐愿文科判.pdf](https://drive.google.com/file/d/1kQ_Uc_vfLw4HAE6RLrGaq9FManxkMw00/view)
+> - [晋美朗巴大师极乐愿文讲记.pdf](https://drive.google.com/file/d/17K4WTQ6pnBdqc9vp05LZA3757JIcGO_y/view)
+
+[晋美朗巴大师极乐愿文](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87-%E5%8E%9F%E6%96%87/)
+
+[晋美朗巴尊者极乐愿文讲记01 (未定稿）](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B001/)
+
+[晋美朗巴尊者极乐愿文讲记02 (未定稿)](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B002-%E6%9C%AA%E5%AE%9A%E7%A8%BF/)
+
+[晋美朗巴尊者极乐愿文讲记03 (未定稿)](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B003-%E6%9C%AA%E5%AE%9A%E7%A8%BF/)
+
+[晋美朗巴尊者极乐愿文讲记04 (未定稿)](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B004-%E6%9C%AA%E5%AE%9A%E7%A8%BF/)
+
+[晋美朗巴尊者极乐愿文讲记05 (未定稿)](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B005-%E6%9C%AA%E5%AE%9A%E7%A8%BF/)
+
+[晋美朗巴尊者极乐愿文讲记06 (未定稿)](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/02-%E5%87%80%E5%9C%9F%E5%8A%9F%E8%AF%BE/04-%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%A4%A7%E5%B8%88%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87/%E6%99%8B%E7%BE%8E%E6%9C%97%E5%B7%B4%E5%B0%8A%E8%80%85%E6%9E%81%E4%B9%90%E6%84%BF%E6%96%87%E8%AE%B2%E8%AE%B006-%E6%9C%AA%E5%AE%9A%E7%A8%BF/)

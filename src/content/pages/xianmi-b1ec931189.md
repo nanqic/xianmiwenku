@@ -1,0 +1,50 @@
+---
+title: "佛说十善业道经"
+route: "八大宝库/佛经宝典系列/佛说十善业道经"
+section: "八大宝库"
+parent: "八大宝库/佛经宝典系列"
+site: "xianmi"
+order: 7
+description: "凡是有心就一定有造业，而业就一定有作用，对于自己和他人能免去苦果、引生利益安乐的业，就是善业。对自己和他人不能引生利益安乐，反而遭致苦果的业，就是不善业。"
+---
+
+凡是有心就一定有造业，而业就一定有作用，对于自己和他人能免去苦果、引生利益安乐的业，就是善业。对自己和他人不能引生利益安乐，反而遭致苦果的业，就是不善业。
+
+业唯一由身口意三门而发起的，在三门所造的罪业里归纳出最关键、最主要的十条：身三——杀、盗、淫；口四——妄语、两舌、恶口、绮语；意三——贪、嗔、邪见。远离这十种恶业的善行就成为出生广大义利的根本。因此，称为十善。
+
+唯一用自己的心行善，才可能在心上显现安乐的妙果，除了心自作自感之外，再没有通向乐果的妙道，因此这是唯一的正道。当因缘成熟时，佛畅所欲言为众生演说这一正道。
+
+[佛说十善业道经](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/)
+
+[佛说十善业道经科判](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F%E7%A7%91%E5%88%A4/)
+
+[佛说十善业道经 1](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-1/)
+
+[佛说十善业道经 2](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-2/)
+
+[佛说十善业道经 3](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-3/)
+
+[佛说十善业道经 4](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-4/)
+
+[佛说十善业道经 5](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-5/)
+
+[佛说十善业道经 6](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-6/)
+
+[佛说十善业道经 7](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-7/)
+
+[佛说十善业道经 8](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-8/)
+
+[佛说十善业道经 9](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-9/)
+
+[佛说十善业道经 10](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F-10/)
+
+[诫吾乡初发心学佛者书讲记 1](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E8%AF%AB%E5%90%BE%E4%B9%A1%E5%88%9D%E5%8F%91%E5%BF%83%E5%AD%A6%E4%BD%9B%E8%80%85%E4%B9%A6%E8%AE%B2%E8%AE%B0-1/)
+
+[诫吾乡初发心学佛者书讲记 2](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E4%BD%9B%E7%BB%8F%E5%AE%9D%E5%85%B8%E7%B3%BB%E5%88%97/%E4%BD%9B%E8%AF%B4%E5%8D%81%E5%96%84%E4%B8%9A%E9%81%93%E7%BB%8F/%E8%AF%AB%E5%90%BE%E4%B9%A1%E5%88%9D%E5%8F%91%E5%BF%83%E5%AD%A6%E4%BD%9B%E8%80%85%E4%B9%A6%E8%AE%B2%E8%AE%B0-2/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1OmvkmuySzWpe7_3csrsYf2-Lk2zhxlk9)
+>
+> - [佛说十善业道经演义(1-10) 视频](https://drive.google.com/drive/folders/1hf8aQD7wXDzn30Uf_QHyjNmGaW8XT7OR)
+> - [佛说十善业道经演义+诫吾乡初发心学佛者书 【音频】](https://drive.google.com/drive/folders/11ujhv6ZhkTfJld0HNAXUXRCIg5VujAUO)
+> - [参考资料](https://drive.google.com/drive/folders/1XC2i-blLzPE75t8gDgjV1QJtbCZck43i)
+> - [净土文库12  佛说十善业道经演义.pdf](https://drive.google.com/file/d/104TQRRpmF0dXhAMn1btrUXBu-3S73mr9/view)

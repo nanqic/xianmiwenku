@@ -1,0 +1,26 @@
+---
+title: "因果明镜论"
+route: "八大宝库/甘露妙法/因果明镜论"
+section: "八大宝库"
+parent: "八大宝库/甘露妙法"
+site: "xianmi"
+order: 26
+---
+
+智圆法师 著
+
+[缘起(明镜论)](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%BC%98%E8%B5%B7%E6%98%8E%E9%95%9C%E8%AE%BA/)
+
+[第一章　总说业因果](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%AC%AC%E4%B8%80%E7%AB%A0%E6%80%BB%E8%AF%B4%E4%B8%9A%E5%9B%A0%E6%9E%9C/)
+
+[第二章 世间业](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E4%B8%96%E9%97%B4%E4%B8%9A/)
+
+[第三章 世间果报](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E4%B8%96%E9%97%B4%E6%9E%9C%E6%8A%A5/)
+
+[第四章 苦集灭道](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E8%8B%A6%E9%9B%86%E7%81%AD%E9%81%93/)
+
+[第五章 大乘因果](/%E5%85%AB%E5%A4%A7%E5%AE%9D%E5%BA%93/%E7%94%98%E9%9C%B2%E5%A6%99%E6%B3%95/%E5%9B%A0%E6%9E%9C%E6%98%8E%E9%95%9C%E8%AE%BA/%E7%AC%AC%E4%BA%94%E7%AB%A0-%E5%A4%A7%E4%B9%98%E5%9B%A0%E6%9E%9C/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1Rcyc0YSgyCEwVppxIkELOo7Dy7b1XlsR)
+>
+> - [因果明镜论.pdf](https://drive.google.com/file/d/1MQ27iSdQLkfbS58hWhTpe4K9zrvl6RJK/view)

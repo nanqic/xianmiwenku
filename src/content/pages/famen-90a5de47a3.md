@@ -13,7 +13,12 @@ restricted: true
 
 （ 未得灌顶，严禁阅读 ）
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/10yseTuqrB7dZgWfkQAqiI2UY_eR0QG_Z)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/10yseTuqrB7dZgWfkQAqiI2UY_eR0QG_Z)
+>
+> - [诸佛喜宴-未得灌顶不得听受 音频](https://drive.google.com/drive/folders/1gIiXqXiUgmr_ksEAFps47CTXMK5Hg6eG)
+> - [念诵--益西措嘉荟供+供护法--未得灌顶不得听受 .mp3](https://drive.google.com/file/d/134rZ-oHbjdPJYpZrTsBQbqD-5qilUdBh/view)
+> - [诸佛喜宴讲记--未得灌顶，禁止翻阅.epub](https://drive.google.com/file/d/1JM6NicTMZGeyXq16VBlMhmXhJKOsgYr-/view)
+> - [诸佛喜宴讲记--未得灌顶，禁止翻阅.pdf](https://drive.google.com/file/d/1t6OI7HnjSz5jBQojZEwAAV7sL_bnS05O/view)
 
 遍知龙钦巴在《秘密藏续广释》里讲到受用大会的坛城，解释了会轮的体相。
 

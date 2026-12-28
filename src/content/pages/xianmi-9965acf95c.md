@@ -4,7 +4,7 @@ route: "八大宝库/甘露妙法/甘露妙法2-正法明灯/放生开示"
 section: "八大宝库"
 parent: "八大宝库/甘露妙法/甘露妙法2-正法明灯"
 site: "xianmi"
-order: 1
+order: 7
 description: "放生是一项我们应该长期从事的事业。我们对放生的道理、放生的方法是否清楚知道，会直接影响到放生的效果。很多高僧大德已经对放生作了很多有益的开示，我们今天再从三个方面对放生进行一下探讨…"
 ---
 
@@ -14,7 +14,11 @@ description: "放生是一项我们应该长期从事的事业。我们对放生
 
 三、应当如何放生
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1NWSZCD3V7at3gtdb0fwvNskBzjfq8Qu4)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1NWSZCD3V7at3gtdb0fwvNskBzjfq8Qu4)
+>
+> - [放生开示.pdf](https://drive.google.com/file/d/1mOZRe8eHTL6mQ5Xr7URrswn02vRn5FqY/view)
+> - [放生开示（上）.mp3](https://drive.google.com/file/d/1M7msvswtOP6d0AJELn2SDgz7tjOAfcpV/view)
+> - [放生开示（下）.mp3](https://drive.google.com/file/d/12Da-fte0vy0bgEo6wiEs2uHyDquMQHHm/view)
 
 放生是一项我们应该长期从事的事业。我们对放生的道理、放生的方法是否清楚知道，会直接影响到放生的效果。很多高僧大德已经对放生作了很多有益的开示，我们今天再从三个方面对放生进行一下探讨:一、为什么要放生;二、放生有什么利益;三、应当如何放生。
 

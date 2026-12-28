@@ -1,0 +1,17 @@
+---
+title: "教诫所有佛教宗派无违一致"
+route: "净土文库原/10-其他/教诫所有佛教宗派无违一致"
+section: "净土文库原"
+parent: "净土文库原/10-其他"
+site: "xianmi"
+order: 2
+description: "教诫所有佛教宗派无违一致 原文"
+---
+
+[教诫所有佛教宗派无违一致 原文](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/10-%E5%85%B6%E4%BB%96/%E6%95%99%E8%AF%AB%E6%89%80%E6%9C%89%E4%BD%9B%E6%95%99%E5%AE%97%E6%B4%BE%E6%97%A0%E8%BF%9D%E4%B8%80%E8%87%B4/%E6%95%99%E8%AF%AB%E6%89%80%E6%9C%89%E4%BD%9B%E6%95%99%E5%AE%97%E6%B4%BE%E6%97%A0%E8%BF%9D%E4%B8%80%E8%87%B4-%E5%8E%9F%E6%96%87/)
+
+[教诫所有佛教宗派无违一致 讲记](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/10-%E5%85%B6%E4%BB%96/%E6%95%99%E8%AF%AB%E6%89%80%E6%9C%89%E4%BD%9B%E6%95%99%E5%AE%97%E6%B4%BE%E6%97%A0%E8%BF%9D%E4%B8%80%E8%87%B4/%E6%95%99%E8%AF%AB%E6%89%80%E6%9C%89%E4%BD%9B%E6%95%99%E5%AE%97%E6%B4%BE%E6%97%A0%E8%BF%9D%E4%B8%80%E8%87%B4-%E8%AE%B2%E8%AE%B0/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/10_a2CASEB64Zv14DyRTl2hd3NquSSswq)
+>
+> - [弥陀速道.pdf](https://drive.google.com/file/d/1YJrQDE4hzHuvDkD4ZLuMlK2w5AtbnqS-/view)

@@ -1,0 +1,27 @@
+---
+title: "01 法王谈地藏法会缘起"
+route: "法门类/三地藏法门/01-法王谈地藏法会缘起"
+section: "法门类"
+parent: "法门类/三地藏法门"
+site: "famen"
+order: 1
+---
+
+# 法王谈地藏法会缘起
+
+[法王谈地藏法会缘起](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/)
+
+[法王谈地藏法会缘起讲记](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7%E8%AE%B2%E8%AE%B0/)
+
+[三大根本祈愿](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E4%B8%89%E5%A4%A7%E6%A0%B9%E6%9C%AC%E7%A5%88%E6%84%BF/)
+
+[三大根本祈愿讲记](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E4%B8%89%E5%A4%A7%E6%A0%B9%E6%9C%AC%E7%A5%88%E6%84%BF%E8%AE%B2%E8%AE%B0/)
+
+[六月初四吉日开示](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E5%85%AD%E6%9C%88%E5%88%9D%E5%9B%9B%E5%90%89%E6%97%A5%E5%BC%80%E7%A4%BA/)
+
+[推行一代时教中的地藏法门](/%E6%B3%95%E9%97%A8%E7%B1%BB/%E4%B8%89%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/01-%E6%B3%95%E7%8E%8B%E8%B0%88%E5%9C%B0%E8%97%8F%E6%B3%95%E4%BC%9A%E7%BC%98%E8%B5%B7/%E6%8E%A8%E8%A1%8C%E4%B8%80%E4%BB%A3%E6%97%B6%E6%95%99%E4%B8%AD%E7%9A%84%E5%9C%B0%E8%97%8F%E6%B3%95%E9%97%A8/)
+
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1cB_7qRHCVZfb1swcAMz9TBJyHieHz-Cm)
+>
+> - [法王谈地藏法会缘起  【音频】](https://drive.google.com/drive/folders/1V_UutDLzb44hzrTclZtRNUDJe4txHwWP)
+> - [法王著作译传系列15 法王谈地藏法会缘起.pdf](https://drive.google.com/file/d/1gBfkqkcaMgpzmyHUxC1jzgOPcBX6-8eX/view)

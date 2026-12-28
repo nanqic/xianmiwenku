@@ -4,17 +4,19 @@ route: "净土文库原/07-百万佛号/第十四届百万佛号共修开示"
 section: "净土文库原"
 parent: "净土文库原/07-百万佛号"
 site: "xianmi"
-order: 1
+order: 12
 description: "一年一期的百万佛号共修，到今天已经迈进了第十四个年头。看到无论是跟了十多年的老同参，还是今年刚加入的新道友，大家都能为了自利利他共同发愿，我从心底为大家感到欢喜。"
 ---
 
 第十四届百万佛号共修开示
 
-[易修成则义大法](https://www.xianmixuezi.com/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/10-%E5%85%B6%E4%BB%96/%E6%98%93%E4%BF%AE%E6%88%90%E5%88%99%E4%B9%89%E5%A4%A7%E6%B3%95)
+[易修成则义大法](/%E5%87%80%E5%9C%9F%E6%96%87%E5%BA%93%E5%8E%9F/10-%E5%85%B6%E4%BB%96/%E6%98%93%E4%BF%AE%E6%88%90%E5%88%99%E4%B9%89%E5%A4%A7%E6%B3%95/)
 
 [共修报名](https://forms.gle/mqt5RaAZMgTiW8FD8)
 
-> **网盘资料**：[前往 Google Drive 查看或下载资料](https://drive.google.com/drive/folders/1fVr6TElIz34BscxcSczFKMZofSeTD__D)
+> **网盘资料**：[前往 Google Drive 查看全部资料](https://drive.google.com/drive/folders/1fVr6TElIz34BscxcSczFKMZofSeTD__D)
+>
+> - [第十四届百万佛号开示&易修成则义大法.pdf](https://drive.google.com/file/d/1jHAtHlWF9yr8PGQy4Tx7kLAAjh3kFf21/view)
 
 ## 第十四届百万佛号共修开示
 

@@ -62,6 +62,8 @@
       if (item.mediaType === 'video') el.playsInline = true;
       el.src = item.proxyUrl;
       el.setAttribute('data-drive-name', item.name || '');
+      if (item.downloadUrl) el.setAttribute('data-drive-download', item.downloadUrl);
+      el.setAttribute('data-drive-dynamic', 'true');
       box.appendChild(el);
       return { box, el };
     };
@@ -160,9 +162,27 @@
               }
               const { box, el } = createInlinePlayer(item);
               li._playerBox = box;
-              li.appendChild(box);
-              playBtn.textContent = '收起';
-              el.play().catch(() => {});
+              if (item.mediaType === 'video') {
+                el.addEventListener(
+                  'loadedmetadata',
+                  () => {
+                    if (el.dataset.driveUnsupported === '1') return;
+                    if (el.videoWidth === 0 && el.videoHeight === 0) {
+                      downgradeUnsupportedVideo(el);
+                      return;
+                    }
+                    el.play().catch(() => {});
+                  },
+                  { once: true },
+                );
+                li.appendChild(box);
+                playBtn.textContent = '收起';
+                el.load();
+              } else {
+                li.appendChild(box);
+                playBtn.textContent = '收起';
+                el.play().catch(() => {});
+              }
             });
             actions.appendChild(playBtn);
           }
@@ -255,15 +275,154 @@
       }
     });
 
+    const resolveDownloadUrl = (video, container, origSrc) => {
+      const attrUrl = video.getAttribute('data-drive-download');
+      if (attrUrl) return attrUrl;
+      const chipHref = container
+        ?.querySelector?.(
+          ':scope > .drive-inline-actions a[download], :scope > .drive-media-head .drive-inline-actions a[download], :scope > .drive-folder-row .drive-inline-actions a[download], :scope > p .drive-inline-actions a[download]',
+        )
+        ?.getAttribute('href');
+      if (chipHref) return chipHref;
+      if (origSrc) {
+        try {
+          const u = new URL(origSrc, window.location.origin);
+          u.searchParams.set('download', '1');
+          return u.pathname + u.search;
+        } catch {}
+      }
+      return '';
+    };
+
+    const downgradeUnsupportedVideo = (video) => {
+      if (!(video instanceof HTMLVideoElement) || video.dataset.driveUnsupported === '1') return;
+      // Set flag before clearing src so the synthetic error event is ignored
+      video.dataset.driveUnsupported = '1';
+
+      const origSrc = video.getAttribute('src') || '';
+      const name = video.getAttribute('data-drive-name') || '';
+      const box = video.closest('.drive-player-box');
+      const container = box?.parentElement || null;
+      const wasInteracted =
+        video.dataset.driveDynamic === 'true' || !video.paused || video.currentTime > 0;
+
+      try {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      } catch {}
+
+      const downloadUrl = resolveDownloadUrl(video, container, origSrc);
+      const mainLink = container?.querySelector?.(
+        ':scope > a.drive-link, :scope > .drive-media-head > a.drive-link, :scope > .drive-folder-row > a.drive-link, :scope > p > a.drive-link',
+      );
+      if (mainLink && downloadUrl) {
+        mainLink.href = downloadUrl;
+        mainLink.setAttribute('download', name || mainLink.textContent || '');
+        mainLink.removeAttribute('target');
+        mainLink.removeAttribute('rel');
+        mainLink.classList.remove('drive-link-video');
+        mainLink.classList.add('drive-link-doc');
+        mainLink.setAttribute('data-drive-media', 'doc');
+      }
+
+      const playBtn = container?.querySelector?.(':scope > .drive-folder-row .drive-play-btn');
+      if (playBtn) playBtn.remove();
+      if (container && '_playerBox' in container) container._playerBox = null;
+
+      if (!box) {
+        video.remove();
+        return;
+      }
+
+      if (!wasInteracted) {
+        box.remove();
+        return;
+      }
+
+      box.textContent = '';
+      const fallback = document.createElement('p');
+      fallback.className = 'drive-player-fallback';
+      fallback.appendChild(document.createTextNode('当前浏览器不支持直接播放此视频，请下载后观看'));
+      if (downloadUrl) {
+        fallback.appendChild(createChipLink('下载', downloadUrl, { download: name || '' }));
+      }
+      box.appendChild(fallback);
+    };
+
+    const checkVideoTrack = (video) => {
+      if (!(video instanceof HTMLVideoElement)) return false;
+      if (video.dataset.driveUnsupported === '1') return true;
+      if (video.readyState >= 1 && video.videoWidth === 0 && video.videoHeight === 0) {
+        downgradeUnsupportedVideo(video);
+        return true;
+      }
+      return false;
+    };
+
+    const showMediaErrorHint = (target) => {
+      if (!(target instanceof HTMLMediaElement) || target.dataset.driveUnsupported === '1') return;
+      const box = target.closest('.drive-player-box');
+      if (!box || box.querySelector('.drive-player-error')) return;
+      const hint = document.createElement('p');
+      hint.className = 'drive-player-error';
+      hint.textContent = '在线播放加载失败（可能受 Google 网盘临时限流影响），请尝试点击「下载」或「原链」。';
+      box.appendChild(hint);
+    };
+
+    const handleVideoError = (video) => {
+      if (video.dataset.driveUnsupported === '1') return;
+      const code = video.error?.code;
+      if (code === 3) {
+        downgradeUnsupportedVideo(video);
+        return;
+      }
+      if (code === 4) {
+        const origSrc = video.getAttribute('src') || '';
+        if (!origSrc) {
+          showMediaErrorHint(video);
+          return;
+        }
+        if (video.dataset.driveProbing === '1') return;
+        video.dataset.driveProbing = '1';
+        fetch(origSrc, { method: 'HEAD' })
+          .then((resp) => {
+            if (!video.isConnected || video.dataset.driveUnsupported === '1') return;
+            const ct = (resp.headers.get('content-type') || '').toLowerCase().split(';')[0].trim();
+            if (resp.ok && (ct.startsWith('video/') || ct === 'application/octet-stream')) {
+              downgradeUnsupportedVideo(video);
+            } else {
+              showMediaErrorHint(video);
+            }
+          })
+          .catch(() => {
+            if (video.isConnected && video.dataset.driveUnsupported !== '1') {
+              showMediaErrorHint(video);
+            }
+          });
+        return;
+      }
+      showMediaErrorHint(video);
+    };
+
     // Ensure only one audio/video element plays at a time
     scope.addEventListener(
       'play',
       (event) => {
         const target = event.target;
         if (!(target instanceof HTMLMediaElement)) return;
+        if (checkVideoTrack(target)) return;
         for (const el of scope.querySelectorAll('audio, video')) {
           if (el !== target && !el.paused) el.pause();
         }
+      },
+      true,
+    );
+
+    scope.addEventListener(
+      'loadedmetadata',
+      (event) => {
+        checkVideoTrack(event.target);
       },
       true,
     );
@@ -274,12 +433,12 @@
       (event) => {
         const target = event.target;
         if (!(target instanceof HTMLMediaElement)) return;
-        const box = target.closest('.drive-player-box');
-        if (!box || box.querySelector('.drive-player-error')) return;
-        const hint = document.createElement('p');
-        hint.className = 'drive-player-error';
-        hint.textContent = '在线播放加载失败（可能受 Google 网盘临时限流影响），请尝试点击「下载」或「原链」。';
-        box.appendChild(hint);
+        if (target.dataset.driveUnsupported === '1') return;
+        if (target instanceof HTMLVideoElement) {
+          handleVideoError(target);
+          return;
+        }
+        showMediaErrorHint(target);
       },
       true,
     );
@@ -290,7 +449,27 @@
       const hint = target.closest('.drive-player-box')?.querySelector('.drive-player-error');
       if (hint) hint.remove();
     };
-    scope.addEventListener('playing', clearError, true);
-    scope.addEventListener('loadeddata', clearError, true);
+    scope.addEventListener(
+      'playing',
+      (event) => {
+        if (checkVideoTrack(event.target)) return;
+        clearError(event);
+      },
+      true,
+    );
+    scope.addEventListener(
+      'loadeddata',
+      (event) => {
+        if (checkVideoTrack(event.target)) return;
+        clearError(event);
+      },
+      true,
+    );
+
+    // Handle cached video elements whose metadata or error events fired before script execution
+    for (const video of scope.querySelectorAll('video')) {
+      if (checkVideoTrack(video)) continue;
+      if (video.error) handleVideoError(video);
+    }
   })();
 </script>

@@ -121,6 +121,7 @@ function createPlayerBox(mediaLink) {
   const media = mediaLink.properties['data-drive-media'];
   const src = String(mediaLink.properties.href || '');
   const name = String(mediaLink.properties['data-drive-name'] || '');
+  const downloadUrl = String(mediaLink.properties['data-drive-download'] || '');
   const playerNode =
     media === 'video'
       ? {
@@ -128,11 +129,12 @@ function createPlayerBox(mediaLink) {
           tagName: 'video',
           properties: {
             controls: true,
-            preload: 'none',
+            preload: 'metadata',
             playsInline: true,
             className: ['drive-video-player'],
             src,
             'data-drive-name': name,
+            ...(downloadUrl ? { 'data-drive-download': downloadUrl } : {}),
           },
           children: [],
         }
@@ -399,6 +401,9 @@ function rehypeMirrorEnhance() {
             child.properties['data-drive-id'] = parsedDrive.id;
             child.properties['data-drive-media'] = urls.mediaType;
             child.properties['data-drive-name'] = cleanLabel;
+            if (urls.downloadUrl) {
+              child.properties['data-drive-download'] = urls.downloadUrl;
+            }
 
             return [
               child,

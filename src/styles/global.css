@@ -1875,6 +1875,22 @@ button:active {
   border-radius: 6px;
 }
 
+.prose .drive-player-fallback {
+  margin: 0.45rem 0 0;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .prose .drive-folder-toggle {
   display: inline-flex;
   align-items: center;

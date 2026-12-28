@@ -27,7 +27,7 @@
 
 ## 2. 已排除清单说明
 
-排除规则保存在 `scripts/youtube_archive_exclusions.json`，并在 `scripts/archive_youtube_to_gdrive.py --build-inventory` 及运行时自动生效（包括播放列表内嵌的已排除 `video_id`，如《显密课诵》中的 `a4Ae8kMY_7s`）：
+排除规则直接内嵌在 `scripts/youtube_inventory.json` 的 `exclusions` 字段中，并在 `scripts/archive_youtube_to_gdrive.py --build-inventory` 及运行时自动生效（包括播放列表内嵌的已排除 `video_id`，如《显密课诵》中的 `a4Ae8kMY_7s`）：
 
 - **排除栏目（有声书）**：15 个有声书播放列表（0 条独立单条视频）。
 - **已核对存在于 `f.hdcxb.net` 的内容**（来源：`https://f.hdcxb.net/jmy/菩提道次第广论/` 与 `https://f.hdcxb.net/jmy/xmfw/` 及其子目录，已按实际文件名与时长核对）：
@@ -70,11 +70,10 @@
 | 文件 | 用途 |
 | --- | --- |
 | `scripts/archive_youtube_to_gdrive.py` | 断点续传归档主脚本（Python 3.10+ 纯标准库，调用 `yt-dlp`、`ffmpeg`/`ffprobe`、`rclone`） |
-| `scripts/youtube_archive_exclusions.json` | 排除规则（有声书栏目 + `f.hdcxb.net` 已核对存在的 15 个列表与 57 条单条视频） |
-| `scripts/youtube_inventory.json` | 已应用排除规则生成的 44 个播放列表 + 492 条单条视频清单（含 `excluded_video_ids`） |
+| `scripts/youtube_inventory.json` | 唯一清单文件：已应用排除规则生成的 44 个播放列表 + 492 条单条视频（内嵌 `exclusions` 与 `excluded_video_ids`） |
 | `docs/youtube-archive-handoff.md` | 本交接手册 |
 
-> 如站点后续每周自动同步新增了 YouTube 链接，可在仓库根目录重新执行 `python3 scripts/archive_youtube_to_gdrive.py --build-inventory` 刷新清单（会自动继续应用 `scripts/youtube_archive_exclusions.json`）。
+> 如站点后续每周自动同步新增了 YouTube 链接，可在仓库根目录重新执行 `python3 scripts/archive_youtube_to_gdrive.py --build-inventory` 刷新清单（会自动读取并保留 `scripts/youtube_inventory.json` 内嵌的 `exclusions` 规则）。
 
 ## 5. 目标服务器执行 SOP
 

@@ -34,7 +34,6 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PAGES_DIR = REPO_ROOT / "src" / "content" / "pages"
 DEFAULT_INVENTORY = REPO_ROOT / "scripts" / "youtube_inventory.json"
-DEFAULT_EXCLUSIONS = REPO_ROOT / "scripts" / "youtube_archive_exclusions.json"
 DEFAULT_WORK_DIR = REPO_ROOT / "yt-archive-work"
 
 FORMAT_SELECTOR = (
@@ -164,25 +163,41 @@ def base_route_segments(route: str, section: str) -> list[str]:
     return [sec] if sec else ["未分类"]
 
 
-def load_exclusions(exclusions_path: Path | None) -> dict[str, Any]:
-    if not exclusions_path or not exclusions_path.is_file():
-        return {
-            "exclude_sections": set(),
-            "excluded_playlists": {},
-            "excluded_videos": {},
-        }
-    data = json.loads(exclusions_path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        return {
-            "exclude_sections": set(),
-            "excluded_playlists": {},
-            "excluded_videos": {},
-        }
-    return {
-        "exclude_sections": set(data.get("exclude_sections") or []),
-        "excluded_playlists": dict(data.get("excluded_playlists") or {}),
-        "excluded_videos": dict(data.get("excluded_videos") or {}),
+def load_exclusions(inventory_path: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
+    empty_raw: dict[str, Any] = {
+        "sources": [],
+        "exclude_sections": [],
+        "excluded_playlists": {},
+        "excluded_videos": {},
+        "kept_borderline_notes": [],
     }
+    if not inventory_path or not inventory_path.is_file():
+        return (
+            {"exclude_sections": set(), "excluded_playlists": {}, "excluded_videos": {}},
+            empty_raw,
+        )
+    data = json.loads(inventory_path.read_text(encoding="utf-8"))
+    raw = data.get("exclusions") if isinstance(data, dict) else None
+    if not isinstance(raw, dict):
+        return (
+            {"exclude_sections": set(), "excluded_playlists": {}, "excluded_videos": {}},
+            empty_raw,
+        )
+    normalized_raw = {
+        "sources": list(raw.get("sources") or []),
+        "exclude_sections": list(raw.get("exclude_sections") or []),
+        "excluded_playlists": dict(raw.get("excluded_playlists") or {}),
+        "excluded_videos": dict(raw.get("excluded_videos") or {}),
+        "kept_borderline_notes": list(raw.get("kept_borderline_notes") or []),
+    }
+    return (
+        {
+            "exclude_sections": set(normalized_raw["exclude_sections"]),
+            "excluded_playlists": normalized_raw["excluded_playlists"],
+            "excluded_videos": normalized_raw["excluded_videos"],
+        },
+        normalized_raw,
+    )
 
 
 def _is_audiobook_match(exclude_sections: set[str], section: str, route: str, label: str) -> bool:
@@ -196,12 +211,11 @@ def _is_audiobook_match(exclude_sections: set[str], section: str, route: str, la
 def build_inventory(
     pages_dir: Path = DEFAULT_PAGES_DIR,
     output_path: Path = DEFAULT_INVENTORY,
-    exclusions_path: Path | None = DEFAULT_EXCLUSIONS,
 ) -> dict[str, Any]:
     if not pages_dir.is_dir():
         raise FileNotFoundError(f"Pages directory not found: {pages_dir}")
 
-    exclusions = load_exclusions(exclusions_path)
+    exclusions, raw_exclusions = load_exclusions(output_path)
     exclude_sections: set[str] = exclusions["exclude_sections"]
     excluded_playlists_cfg: dict[str, Any] = exclusions["excluded_playlists"]
     excluded_videos_cfg: dict[str, Any] = exclusions["excluded_videos"]
@@ -343,6 +357,7 @@ def build_inventory(
             "excluded_standalone_videos_total": len(excluded_vid_ids),
         },
         "excluded_video_ids": all_excluded_video_ids,
+        "exclusions": raw_exclusions,
         "playlists": dict(sorted(playlists.items())),
         "videos": dict(sorted(videos.items())),
     }
@@ -821,7 +836,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--build-inventory", action="store_true", help="Rebuild scripts/youtube_inventory.json from src/content/pages/*.md")
     p.add_argument("--status", action="store_true", help="Show current archive progress from state.json")
     p.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY, help="Path to youtube_inventory.json")
-    p.add_argument("--exclusions", type=Path, default=DEFAULT_EXCLUSIONS, help="Path to youtube_archive_exclusions.json")
     p.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR, help="Working directory for state.json and temp downloads")
     p.add_argument("--rclone-remote", default="gdrive", help="rclone remote name (default: gdrive)")
     p.add_argument("--drive-root", default="显密文库-YouTube视频归档", help="Root folder name in Google Drive")
@@ -863,7 +877,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.build_inventory:
-        inv = build_inventory(DEFAULT_PAGES_DIR, args.inventory, args.exclusions)
+        inv = build_inventory(DEFAULT_PAGES_DIR, args.inventory)
         s = inv["summary"]
         es = inv.get("excluded_summary") or {}
         print(

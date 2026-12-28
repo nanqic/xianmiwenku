@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:51:08+00:00",
+  "generated_at": "2026-12-28T11:12:23+00:00",
   "source_pages_count": 2319,
   "summary": {
     "unique_playlists": 44,
@@ -85,6 +85,387 @@
     "zsYTWwI7pgM",
     "zz_Vf2Y6dSo"
   ],
+  "exclusions": {
+    "sources": [
+      "https://f.hdcxb.net/jmy/%E8%8F%A9%E6%8F%90%E9%81%93%E6%AC%A1%E7%AC%AC%E5%B9%BF%E8%AE%BA/index.html",
+      "https://f.hdcxb.net/jmy/xmfw/index.html"
+    ],
+    "exclude_sections": [
+      "有声书"
+    ],
+    "excluded_playlists": {
+      "PLLFRYpO3Y0n4hcVR1C-VFf8ksqjtuFZZG": {
+        "title": "广论道前基础（总44讲）",
+        "mirror_dir": "jmy/菩提道次第广论/ (0001-0044) & xmfw/ptdcdgl/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n744EmweiuE8EgsZz1d2But": {
+        "title": "广论下士道（总58讲）",
+        "mirror_dir": "jmy/菩提道次第广论/ (0045-0102) & xmfw/ptdcdgl/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n5WbeRQdAAgecci-VRxWR41": {
+        "title": "广论中士道（总31讲）",
+        "mirror_dir": "jmy/菩提道次第广论/ (0103-0133) & xmfw/ptdcdgl/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n7dwYLY6Va513cuX6KF0zM1": {
+        "title": "广论上士道（总80讲）",
+        "mirror_dir": "jmy/菩提道次第广论/ (0134-0213) & xmfw/ptdcdgl/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n5uBOit5crkCZceOOqTBue7": {
+        "title": "《前行引导文-听闻轨理》（总15讲）",
+        "mirror_dir": "xmfw/s3/01/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n6-6xvGtRki638qPaWB8i3Q": {
+        "title": "《前行引导文 暇满难得》（17讲）",
+        "mirror_dir": "xmfw/s3/02/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n7T683Iq4cHkBXc2JtG7WaW": {
+        "title": "《前行备忘录 • 三殊胜》（闻法意乐，10讲）",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n54VjvR5sZiemFnqU2cl6kq": {
+        "title": "《前行备忘录 暇满难得》（11讲）",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n5vxhJs67-GSnP6kfc6dv4s": {
+        "title": "《前行备忘录 • 闻法行为》（6讲）",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n4rJMygPMBgQiQUJFFQlLOq": {
+        "title": "《前行备忘录•闻法行为》 四依（2讲）",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n7adIDEiD4n8zUPRtoduBOp": {
+        "title": "净心法要（19讲）",
+        "mirror_dir": "xmfw/04甘露系列/09 净心法要/",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n6BFjHhs7wq7wfD4N-Zrof7": {
+        "title": "《因果的奥秘》（30讲）",
+        "mirror_dir": "xmfw/misc/ (4DVD 1-30讲)",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n6V3gpo2XWBG3zcd1E6M9kV": {
+        "title": "《修心手册•珍惜暇满》（总3讲）",
+        "mirror_dir": "xmfw/misc/益西彭措堪布_珍惜暇满，念死无常（1DVD）.mp4",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n5fOvkVTr8Ohnxu_DsU_tGy": {
+        "title": "《修心手册•念死无常》（总2讲）",
+        "mirror_dir": "xmfw/misc/益西彭措堪布_珍惜暇满，念死无常（1DVD）.mp4",
+        "reason": "already_mirrored"
+      },
+      "PLLFRYpO3Y0n4FRZVdxN6dSLDj2sRex3S5": {
+        "title": "《金刚萨埵如意修法宝珠讲记》（3讲）",
+        "mirror_dir": "xmfw/misc/益西彭措堪布_金刚萨埵修法--如意宝珠(1DVD).mp4",
+        "reason": "already_mirrored"
+      }
+    },
+    "excluded_videos": {
+      "vlVn_afX0OI": {
+        "title": "《劝发菩提心文》第1讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "r0u5zPfrLK0": {
+        "title": "《劝发菩提心文》第2讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "_VKNAdu_HPk": {
+        "title": "《劝发菩提心文》第3讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "AI9xG5WHb2g": {
+        "title": "《劝发菩提心文》第4讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "SAoJwAv0dCY": {
+        "title": "《劝发菩提心文》第5讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "FDhDWYpltH0": {
+        "title": "《劝发菩提心文》第6讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "aC_jGzubC24": {
+        "title": "《劝发菩提心文》第7讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "_IsibZVsMjA": {
+        "title": "《劝发菩提心文》第8讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "RqmzV6a8i5M": {
+        "title": "《劝发菩提心文》第9讲",
+        "mirror_dir": "xmfw/03净土课程/劝发菩提心/",
+        "reason": "already_mirrored"
+      },
+      "gB6mmRfUFTo": {
+        "title": "大乘百法明门论直解01",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "ygwmvaHNoDc": {
+        "title": "大乘百法明门论直解02",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "Lo8gHX_5Qgk": {
+        "title": "大乘百法明门论直解03",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "oQ3MpLjrHFc": {
+        "title": "大乘百法明门论直解05",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "4h-WcT1U-JU": {
+        "title": "大乘百法明门论直解06",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "zz_Vf2Y6dSo": {
+        "title": "大乘百法明门论直解07",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "U3CxoMTci54": {
+        "title": "大乘百法明门论直解08",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "p4uqsZJ6OHQ": {
+        "title": "大乘百法明门论直解09",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "lkJ74gAW-j0": {
+        "title": "大乘百法明门论直解10",
+        "mirror_dir": "xmfw/05弥勒课程/08百法明门论/",
+        "reason": "already_mirrored"
+      },
+      "TrLMiOrVPWI": {
+        "title": "大圆满前行引导文 四法印·诸行无常01 (第144讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "VxbDGJ1EUtk": {
+        "title": "大圆满前行引导文 四法印·诸行无常02 (第145讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "zsYTWwI7pgM": {
+        "title": "大圆满前行引导文 四法印·有漏皆苦01 (第146讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "YLmgLtU_Ao0": {
+        "title": "大圆满前行引导文 四法印·有漏皆苦02 (第147讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "GC5G1bvGJCc": {
+        "title": "大圆满前行引导文 四法印·有漏皆苦03 (第148讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "uXcShmprA0g": {
+        "title": "大圆满前行引导文 四法印·有漏皆苦04 (第149讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "5WJ_dPuAhFo": {
+        "title": "大圆满前行引导文 四法印·诸法无我01 (第150讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "7more0q20Kc": {
+        "title": "大圆满前行引导文 四法印·诸法无我02 (第151讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "57Iakvgc4PE": {
+        "title": "大圆满前行引导文 四法印·涅槃寂静01 (第152讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "_HRl3qLT9cQ": {
+        "title": "大圆满前行引导文 四法印·涅槃寂静02 (第153讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "GWw3rAgzzis": {
+        "title": "大圆满前行引导文 四法印·涅槃寂静03 (第157讲)",
+        "mirror_dir": "xmfw/s3/03/",
+        "reason": "already_mirrored"
+      },
+      "bwtMwliNCVU": {
+        "title": "法海奇珍01",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "RWBaXvB1NMM": {
+        "title": "法海奇珍02",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "e3RHG1IFR88": {
+        "title": "法海奇珍03",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "hG9M8jNVUbM": {
+        "title": "法海奇珍04",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "GOwlLAVkqIA": {
+        "title": "法海奇珍05",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "693XVwPa-U0": {
+        "title": "无常要诀01 (第154讲)",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "Gc_I9fip8ho": {
+        "title": "无常要诀02 (第155讲)",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "SeS77FZ2Ui4": {
+        "title": "无常要诀03 (第156讲)",
+        "mirror_dir": "xmfw/s4/",
+        "reason": "already_mirrored"
+      },
+      "OIH6G_FqyVo": {
+        "title": "《佛说十善业道经》第1讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "0wjLSp5g364": {
+        "title": "《佛说十善业道经》第2讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "hB1zLIxB8A8": {
+        "title": "《佛说十善业道经》第3讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "uTJf3jv5CLI": {
+        "title": "《佛说十善业道经》第4讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "ss4d63Zhqxw": {
+        "title": "《佛说十善业道经》第5讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "0XX-qTXAP14": {
+        "title": "《佛说十善业道经》第6讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "yLMmRd5gjx8": {
+        "title": "《佛说十善业道经》第7讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "vmhg0OO-42s": {
+        "title": "《佛说十善业道经》第8讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "g6mJTyjWO4g": {
+        "title": "《佛说十善业道经》第9讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "ihCl-Q4PJX4": {
+        "title": "《佛说十善业道经》第10讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-10讲)",
+        "reason": "already_mirrored"
+      },
+      "swW0THU8yMY": {
+        "title": "《中观纲要》第1讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "5RDf0xlQ9Cc": {
+        "title": "《中观纲要》第2讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "WHNn9sFNt7k": {
+        "title": "《中观纲要》第3讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "xbeijlYfVuk": {
+        "title": "《中观纲要》第4讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "C5rLvXX-3G4": {
+        "title": "《中观纲要》第5讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "JgXb0tlBOhc": {
+        "title": "《中观纲要》第6讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "fxITDjyPIHs": {
+        "title": "《中观纲要》第7讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "5fF3EoiCavw": {
+        "title": "《中观纲要》第8讲",
+        "mirror_dir": "xmfw/misc/ (2DVD 1-8讲)",
+        "reason": "already_mirrored"
+      },
+      "a4Ae8kMY_7s": {
+        "title": "【念诵】《佛说盂兰盆经》",
+        "mirror_dir": "xmfw/misc/《佛说盂兰盆经》念诵视频.mp4",
+        "reason": "already_mirrored"
+      },
+      "CmG0LdJL4sM": {
+        "title": "《珍惜暇满·问答》",
+        "mirror_dir": "xmfw/misc/益西彭措堪布_珍惜暇满，念死无常（1DVD）.mp4",
+        "reason": "already_mirrored"
+      }
+    },
+    "kept_borderline_notes": [
+      "广论 3 个单行本播放列表（《如何讲闻修习》16讲、《来世的忧患》6讲、《安乐的依处》14讲）及《菩提道次第广论修心法 • 道前基础》（21讲）：f.hdcxb.net 中无独立单行本文件且为独立分讲/修心法系列，暂保留。",
+      "八大宝库/般若文库 独立版四法印（《诸行无常》15条、《有漏皆苦》25讲）：与 xmfw/s3/03/ 的前行正文11讲四法印颂讲记不同，保留。",
+      "PLLFRYpO3Y0n4HPGeEFOixKV8N8nVMD5-A（《随念三宝经》10讲）：xmfw/04随念三宝经释/ 仅有音频和文档、无视频，保留。",
+      "PLLFRYpO3Y0n4Q5yVOnO6dOup4gcKLhky8（《佛说盂兰盆经》讲记3条）：xmfw/misc/ 仅有念诵视频，无讲记视频，保留。",
+      "佛说十善业道经目录下的 2 条《诫吾乡初发心学佛者书》（6B56Lr5AXls、T0Xqt4f36aA）：xmfw/misc/ 只有十善业道经 1-10 讲，保留。",
+      "AQCwddVBKOM（纪念法王圆寂20周年｜如何得法王意传加持）：xmfw/法王如意宝广传/ 为正文第 1-44 讲，不包含此纪念视频，保留。"
+    ]
+  },
   "playlists": {
     "PLAUMPPxb6_ks": {
       "list_id": "PLAUMPPxb6_ks",

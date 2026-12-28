@@ -34,6 +34,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PAGES_DIR = REPO_ROOT / "src" / "content" / "pages"
 DEFAULT_INVENTORY = REPO_ROOT / "scripts" / "youtube_inventory.json"
+DEFAULT_EXCLUSIONS = REPO_ROOT / "scripts" / "youtube_archive_exclusions.json"
 DEFAULT_WORK_DIR = REPO_ROOT / "yt-archive-work"
 
 FORMAT_SELECTOR = (
@@ -163,12 +164,52 @@ def base_route_segments(route: str, section: str) -> list[str]:
     return [sec] if sec else ["未分类"]
 
 
-def build_inventory(pages_dir: Path = DEFAULT_PAGES_DIR, output_path: Path = DEFAULT_INVENTORY) -> dict[str, Any]:
+def load_exclusions(exclusions_path: Path | None) -> dict[str, Any]:
+    if not exclusions_path or not exclusions_path.is_file():
+        return {
+            "exclude_sections": set(),
+            "excluded_playlists": {},
+            "excluded_videos": {},
+        }
+    data = json.loads(exclusions_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        return {
+            "exclude_sections": set(),
+            "excluded_playlists": {},
+            "excluded_videos": {},
+        }
+    return {
+        "exclude_sections": set(data.get("exclude_sections") or []),
+        "excluded_playlists": dict(data.get("excluded_playlists") or {}),
+        "excluded_videos": dict(data.get("excluded_videos") or {}),
+    }
+
+
+def _is_audiobook_match(exclude_sections: set[str], section: str, route: str, label: str) -> bool:
+    if section in exclude_sections:
+        return True
+    if "有声书" in exclude_sections and ("有声书" in route or "有声书" in label):
+        return True
+    return False
+
+
+def build_inventory(
+    pages_dir: Path = DEFAULT_PAGES_DIR,
+    output_path: Path = DEFAULT_INVENTORY,
+    exclusions_path: Path | None = DEFAULT_EXCLUSIONS,
+) -> dict[str, Any]:
     if not pages_dir.is_dir():
         raise FileNotFoundError(f"Pages directory not found: {pages_dir}")
 
+    exclusions = load_exclusions(exclusions_path)
+    exclude_sections: set[str] = exclusions["exclude_sections"]
+    excluded_playlists_cfg: dict[str, Any] = exclusions["excluded_playlists"]
+    excluded_videos_cfg: dict[str, Any] = exclusions["excluded_videos"]
+
     playlists: dict[str, dict[str, Any]] = {}
     videos: dict[str, dict[str, Any]] = {}
+    excluded_pl_reasons: dict[str, str] = {}
+    excluded_vid_ids: set[str] = set()
 
     md_files = sorted(p for p in pages_dir.iterdir() if p.is_file() and p.suffix == ".md")
     for md_path in md_files:
@@ -192,6 +233,18 @@ def build_inventory(pages_dir: Path = DEFAULT_PAGES_DIR, output_path: Path = DEF
             }
 
             if list_id:
+                if list_id in excluded_playlists_cfg:
+                    excluded_pl_reasons[list_id] = str(
+                        (excluded_playlists_cfg[list_id] or {}).get("reason") or "already_mirrored"
+                    )
+                    continue
+                if _is_audiobook_match(exclude_sections, section, route, label):
+                    excluded_pl_reasons.setdefault(
+                        list_id,
+                        "audiobook" if ("有声书" in (section + route + label)) else "section_excluded",
+                    )
+                    continue
+
                 if list_id not in playlists:
                     base_segs = base_route_segments(route, section)
                     use_playlist_title = False
@@ -228,6 +281,10 @@ def build_inventory(pages_dir: Path = DEFAULT_PAGES_DIR, output_path: Path = DEF
                         existing["label"] = label
                         existing["use_playlist_title"] = False
             elif video_id:
+                if video_id in excluded_videos_cfg or _is_audiobook_match(exclude_sections, section, route, label):
+                    excluded_vid_ids.add(video_id)
+                    continue
+
                 if video_id not in videos:
                     base_segs = base_route_segments(route, section)
                     videos[video_id] = {
@@ -265,6 +322,12 @@ def build_inventory(pages_dir: Path = DEFAULT_PAGES_DIR, output_path: Path = DEF
         sec = item["section"] or "未分类"
         by_section_videos[sec] = by_section_videos.get(sec, 0) + 1
 
+    excluded_pl_by_reason: dict[str, int] = {}
+    for reason in excluded_pl_reasons.values():
+        excluded_pl_by_reason[reason] = excluded_pl_by_reason.get(reason, 0) + 1
+
+    all_excluded_video_ids = sorted(set(excluded_videos_cfg.keys()) | excluded_vid_ids)
+
     inventory = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "source_pages_count": len(md_files),
@@ -274,6 +337,12 @@ def build_inventory(pages_dir: Path = DEFAULT_PAGES_DIR, output_path: Path = DEF
             "playlists_by_section": dict(sorted(by_section_playlists.items())),
             "standalone_videos_by_section": dict(sorted(by_section_videos.items())),
         },
+        "excluded_summary": {
+            "excluded_playlists_total": len(excluded_pl_reasons),
+            "excluded_playlists_by_reason": dict(sorted(excluded_pl_by_reason.items())),
+            "excluded_standalone_videos_total": len(excluded_vid_ids),
+        },
+        "excluded_video_ids": all_excluded_video_ids,
         "playlists": dict(sorted(playlists.items())),
         "videos": dict(sorted(videos.items())),
     }
@@ -702,11 +771,18 @@ def print_status(inventory: dict[str, Any], state: dict[str, Any], work_dir: Pat
     today_gb = state.get("daily_bytes", {}).get(today, 0) / (1024**3)
     total_gb = sum(state.get("daily_bytes", {}).values()) / (1024**3)
 
+    exc_sum = inventory.get("excluded_summary") or {}
     print(f"Work dir: {work_dir}")
     print(
         f"Inventory: {inv_sum.get('unique_playlists', 0)} playlists, "
         f"{inv_sum.get('unique_standalone_videos', 0)} standalone videos"
     )
+    if exc_sum:
+        print(
+            f"Excluded: {exc_sum.get('excluded_playlists_total', 0)} playlists "
+            f"({exc_sum.get('excluded_playlists_by_reason', {})}), "
+            f"{exc_sum.get('excluded_standalone_videos_total', 0)} standalone videos"
+        )
     print(f"Uploaded videos: {uploaded} (transcoded: {transcoded})")
     print(f"Failed: {failed_perm} permanent, {failed_tmp} retryable")
     print(f"Uploaded bytes today ({today} UTC): {today_gb:.2f} GB | Total tracked: {total_gb:.2f} GB")
@@ -745,6 +821,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--build-inventory", action="store_true", help="Rebuild scripts/youtube_inventory.json from src/content/pages/*.md")
     p.add_argument("--status", action="store_true", help="Show current archive progress from state.json")
     p.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY, help="Path to youtube_inventory.json")
+    p.add_argument("--exclusions", type=Path, default=DEFAULT_EXCLUSIONS, help="Path to youtube_archive_exclusions.json")
     p.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR, help="Working directory for state.json and temp downloads")
     p.add_argument("--rclone-remote", default="gdrive", help="rclone remote name (default: gdrive)")
     p.add_argument("--drive-root", default="显密文库-YouTube视频归档", help="Root folder name in Google Drive")
@@ -786,12 +863,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.build_inventory:
-        inv = build_inventory(DEFAULT_PAGES_DIR, args.inventory)
+        inv = build_inventory(DEFAULT_PAGES_DIR, args.inventory, args.exclusions)
         s = inv["summary"]
+        es = inv.get("excluded_summary") or {}
         print(
             f"[inventory] Built {args.inventory}: "
             f"{s['unique_playlists']} playlists, {s['unique_standalone_videos']} standalone videos "
-            f"(from {inv['source_pages_count']} pages)"
+            f"(from {inv['source_pages_count']} pages; excluded {es.get('excluded_playlists_total', 0)} playlists, "
+            f"{es.get('excluded_standalone_videos_total', 0)} standalone videos)"
         )
         if not args.status and not has_run_mode:
             return 0
@@ -937,6 +1016,7 @@ def main(argv: list[str] | None = None) -> int:
         f"(js_runtime={js_runtime or 'none'}, limit={args.limit or 'unlimited'}, dry_run={args.dry_run})"
     )
 
+    excluded_video_ids = set(inventory.get("excluded_video_ids") or [])
     remote_folder_listings: dict[str, dict[str, dict[str, Any]]] = {}
     processed = 0
     uploaded_count = 0
@@ -957,6 +1037,11 @@ def main(argv: list[str] | None = None) -> int:
             "route": task["route"],
             "section": task["section"],
         }
+
+        if vid in excluded_video_ids:
+            skipped_count += 1
+            print(f"[skip] Excluded (already available on mirror): {vid} | {task['title']}")
+            continue
 
         existing = state["videos"].get(vid)
         if existing and existing.get("status") == "uploaded":

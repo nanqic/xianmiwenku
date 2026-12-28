@@ -1,6 +1,6 @@
 # 显密文库 YouTube 视频归档至 Google Drive 交接手册
 
-> 本文档供接手的本地/服务器 Agent 或运维人员直接阅读执行。所有代码与视频清单已提交在仓库 `https://github.com/nanqic/xianmiwenku` 中，拉取最新代码即可开始。
+> 本文档供接手的本地/服务器 Agent 或运维人员直接阅读执行。所有代码、排除规则与已筛选清单均已提交在仓库 `https://github.com/nanqic/xianmiwenku` 中，拉取最新代码即可开始。
 
 ## 1. 任务背景与目标
 
@@ -8,25 +8,50 @@
 - **为什么不在原云端沙箱执行**：原云端沙箱访问 `youtube.com` 与 `googlevideo.com` 媒体 CDN 出口 IP 不一致（IPv6 vs 云机房 IPv4），导致拉取视频数据固定返回 `HTTP 403 Forbidden`。需要在可正常通过 `yt-dlp` 下载 YouTube 的用户自有电脑或海外 VPS 上执行。
 - **目标存储**：用户自有的 5 TB Google Drive（当前已用约 2,201.2 GB，剩余约 **2.9 TB**）
 - **目标根目录**：`显密文库-YouTube视频归档`（在 `My Drive` 根目录下自动创建，按站点栏目路径分层）
-- **待归档总量统计**（以 `scripts/youtube_inventory.json` 为准）：
-  - **去重播放列表：74 个**（实际包含视频数在数千条量级）
+- **待归档总量统计**（已剔除「有声书」与 `f.hdcxb.net` 已有视频，以 `scripts/youtube_inventory.json` 为准）：
+  - **去重播放列表：44 个**（原 74 个，已排除 30 个）
     | 栏目 | 播放列表数 |
     | --- | ---: |
-    | 八大宝库 | 31 |
-    | 法门类 | 16 |
-    | 有声书 | 15 |
+    | 八大宝库 | 17 |
+    | 法门类 | 15 |
     | 净土文库原 | 8 |
     | 念修法要 | 3 |
     | 传承源流 | 1 |
-  - **去重单条视频：549 条**（不含带 `list=` 的播放列表链接）
+  - **去重单条视频：492 条**（原 549 条，已排除 57 条；不含带 `list=` 的播放列表链接）
     | 栏目 | 单条视频数 |
     | --- | ---: |
-    | 八大宝库 | 337 |
-    | 净土文库原 | 151 |
+    | 八大宝库 | 289 |
+    | 净土文库原 | 142 |
     | 法门类 | 57 |
     | 传承源流 | 4 |
 
-## 2. 必须遵守的硬性规则
+## 2. 已排除清单说明
+
+排除规则保存在 `scripts/youtube_archive_exclusions.json`，并在 `scripts/archive_youtube_to_gdrive.py --build-inventory` 及运行时自动生效（包括播放列表内嵌的已排除 `video_id`，如《显密课诵》中的 `a4Ae8kMY_7s`）：
+
+- **排除栏目（有声书）**：15 个有声书播放列表（0 条独立单条视频）。
+- **已核对存在于 `f.hdcxb.net` 的内容**（来源：`https://f.hdcxb.net/jmy/菩提道次第广论/` 与 `https://f.hdcxb.net/jmy/xmfw/` 及其子目录，已按实际文件名与时长核对）：
+  - **15 个播放列表**（约省下 331 条视频）：
+    - 广论四部曲（道前基础 44、下士道 58、中士道 31、上士道 80）→ `jmy/菩提道次第广论/` & `xmfw/ptdcdgl/`
+    - 前行系列二（注意 `f.hdcxb.net` 目录编号与本站偏移一位：**`s2` → 系列一，`s3` → 系列二，`s4` → 系列三**）：《听闻轨理》（15讲）→ `xmfw/s3/01/`；《暇满难得》（17讲）→ `xmfw/s3/02/`
+    - 前行系列三：《三殊胜》（10讲）、《备忘录·暇满难得》（11讲）、《备忘录·闻法行为》（6讲）、《四依法》（2讲）→ `xmfw/s4/`
+    - 《净心法要》（19讲）→ `xmfw/04甘露系列/09 净心法要/`
+    - 《因果的奥秘》（30讲）、《珍惜暇满》（3讲）、《念死无常》（2讲）、《金刚萨埵如意修法宝珠讲记》（3讲）→ `xmfw/misc/`（合并 DVD 版，已用 `ffprobe` 核验时长）
+  - **57 条单条视频**：
+    - `xmfw/03净土课程/劝发菩提心/`：《劝发菩提心文》第 1–9 讲（9 条）
+    - `xmfw/05弥勒课程/08百法明门论/`：《大乘百法明门论直解》（9 条，YouTube ID 精确匹配）
+    - `xmfw/s3/03/`：系列二·普贤上师言教《四法印颂讲记》第 144–153、157 讲（11 条）
+    - `xmfw/s4/`：系列三·祖师心髓《法海奇珍》01–05 + 《无常要诀》第 154–156 讲（8 条）
+    - `xmfw/misc/`：《佛说十善业道经》第 1–10 讲（10 条）、《中观纲要》第 1–8 讲（8 条）、《佛说盂兰盆经》念诵视频 `a4Ae8kMY_7s`（1 条）、《珍惜暇满·问答》`CmG0LdJL4sM`（1 条）
+- **刻意保留的边界项**（避免误删不同版本或未收录视频）：
+  - 广论 3 个单行本播放列表（《如何讲闻修习》16 讲、《来世的忧患》6 讲、《安乐的依处》14 讲）及《菩提道次第广论修心法·道前基础》（21 讲）：镜像站无独立单行本/修心法文件。
+  - 八大宝库/般若文库独立版四法印（《诸行无常》15 条、《有漏皆苦》25 讲）：与 `xmfw/s3/03/` 的前行正文 11 讲四法印颂不同。
+  - 《随念三宝经》（10 讲）：`xmfw/04随念三宝经释/` 仅有音频和文档、无视频。
+  - 《佛说盂兰盆经》讲记（3 条）：`xmfw/misc/` 仅有念诵视频、无讲记视频。
+  - 《诫吾乡初发心学佛者书》（2 条，`6B56Lr5AXls`、`T0Xqt4f36aA`）：`xmfw/misc/` 仅有十善业道经 1–10 讲。
+  - 《纪念法王圆寂20周年｜如何得法王意传加持》（`AQCwddVBKOM`）：`xmfw/法王如意宝广传/` 为正文第 1–44 讲，不含此纪念视频。
+
+## 3. 必须遵守的硬性规则
 
 1. **零转码优先，仅在必要时转码**
    - 下载优先选择浏览器原生支持的 `H.264 (avc1) + AAC .mp4` 或 `VP9 + Opus .webm`。
@@ -40,21 +65,22 @@
 5. **妥善保管 `state.json`**：它同时是**断点续传状态文件**和 **`youtube_id -> gdrive_file_id` 映射表**，后续把这些视频接入站点 Cloudflare 代理时直接依赖它。
 6. **遇风控立即停机，不要硬绕**：脚本检测到 `confirm you're not a bot` / `Sign in to confirm` / `CAPTCHA` 会以退出码 `2` 中止；遇到后请通知用户调整网络、降低并发/增大 `--sleep`，或由用户自行提供 `--cookies`。
 
-## 3. 仓库内交付文件
+## 4. 仓库内交付文件
 
 | 文件 | 用途 |
 | --- | --- |
 | `scripts/archive_youtube_to_gdrive.py` | 断点续传归档主脚本（Python 3.10+ 纯标准库，调用 `yt-dlp`、`ffmpeg`/`ffprobe`、`rclone`） |
-| `scripts/youtube_inventory.json` | 已从 2,319 个页面预提取并去重的 74 个播放列表 + 549 条单条视频清单 |
+| `scripts/youtube_archive_exclusions.json` | 排除规则（有声书栏目 + `f.hdcxb.net` 已核对存在的 15 个列表与 57 条单条视频） |
+| `scripts/youtube_inventory.json` | 已应用排除规则生成的 44 个播放列表 + 492 条单条视频清单（含 `excluded_video_ids`） |
 | `docs/youtube-archive-handoff.md` | 本交接手册 |
 
-> 如站点后续每周自动同步新增了 YouTube 链接，可在仓库根目录重新执行 `python3 scripts/archive_youtube_to_gdrive.py --build-inventory` 刷新清单。
+> 如站点后续每周自动同步新增了 YouTube 链接，可在仓库根目录重新执行 `python3 scripts/archive_youtube_to_gdrive.py --build-inventory` 刷新清单（会自动继续应用 `scripts/youtube_archive_exclusions.json`）。
 
-## 4. 目标服务器执行 SOP
+## 5. 目标服务器执行 SOP
 
 以下假设目标服务器为 Ubuntu / Debian Linux，且建议把工作目录 `yt-archive-work` 放在仓库外（例如 `~/yt-archive-work`），避免污染 Git 工作区。
 
-### 4.1 拉取仓库与安装依赖
+### 5.1 拉取仓库与安装依赖
 
 ```bash
 # 1. 拉取或更新仓库
@@ -79,7 +105,7 @@ node --version
 
 > 若服务器上 `yt-dlp` 不在默认 `PATH`，后续命令统一通过 `--yt-dlp-bin ~/yt-archive-venv/bin/yt-dlp` 指定（脚本会自动检测 `node`/`deno` 并传入 `--js-runtimes`）。
 
-### 4.2 配置 `rclone` 连接 Google Drive
+### 5.2 配置 `rclone` 连接 Google Drive
 
 ```bash
 rclone config
@@ -100,7 +126,7 @@ rclone about gdrive:
 
 确认输出总空间约 5 TB、剩余空间约 2.9 TB 即可继续。
 
-### 4.3 先做 5 条试跑验证（必做）
+### 5.3 先做 5 条试跑验证（必做）
 
 使用包含 5 条短视频的播放列表 `PLLFRYpO3Y0n4zScZOjnGCBwi0TBrEYGAt`（`上师祈祷文` / `益西上师祈祷文`）进行端到端验证：
 
@@ -131,7 +157,7 @@ python3 scripts/archive_youtube_to_gdrive.py \
 4. 确认临时目录已清空：`ls -la ~/yt-archive-work/` 不再残留视频文件（`tmp/` 应已删除或为空）。
 5. 请用户抽查 Google Drive 中的 1–2 个视频确认画质与在线播放正常。
 
-### 4.4 在 `tmux` 中按栏目或全量断点续传
+### 5.4 在 `tmux` 中按栏目或全量断点续传
 
 全量任务耗时较长（且可能跨天触发 650 GB/天限额），**务必在 `tmux` 会话中运行**，并把日志落盘：
 
@@ -139,14 +165,14 @@ python3 scripts/archive_youtube_to_gdrive.py \
 tmux new -s yt-archive
 ```
 
-推荐先按栏目分批推进（随时可用 `Ctrl+C` 中断，重跑同一命令会自动跳过已上传视频）：
+推荐先按栏目分批推进（随时可用 `Ctrl+C` 中断，重跑同一命令会自动跳过已上传视频及已排除视频）：
 
 ```bash
-# 查看当前总进度与今日已上传流量
+# 查看当前总进度、排除统计与今日已上传流量
 python3 scripts/archive_youtube_to_gdrive.py --status --work-dir ~/yt-archive-work
 
-# 示例 1：按栏目依次归档（推荐顺序：先小后大）
-for sec in "传承源流" "念修法要" "有声书" "法门类" "净土文库原" "八大宝库"; do
+# 示例 1：按栏目依次归档（推荐顺序：先小后大；已排除有声书）
+for sec in "传承源流" "念修法要" "法门类" "净土文库原" "八大宝库"; do
   python3 scripts/archive_youtube_to_gdrive.py \
     --section "$sec" \
     --yt-dlp-bin ~/yt-archive-venv/bin/yt-dlp \
@@ -156,7 +182,7 @@ for sec in "传承源流" "念修法要" "有声书" "法门类" "净土文库�
     2>&1 | tee -a ~/yt-archive-work/archive.log
 done
 
-# 示例 2：一键全量续跑（自动跳过 state.json 和目标目录中已存在的文件）
+# 示例 2：一键全量续跑（自动跳过 state.json、目标目录已存在文件及 excluded_video_ids）
 python3 scripts/archive_youtube_to_gdrive.py \
   --all \
   --yt-dlp-bin ~/yt-archive-venv/bin/yt-dlp \
@@ -180,7 +206,7 @@ python3 scripts/archive_youtube_to_gdrive.py \
 - `2`：触发 YouTube 人机验证/登录门禁（`BotCheckError`），已保存 `state.json` 并立即中止。
 - `3`：连续失败次数达到 `--max-consecutive-errors`（默认 `5`），已保存 `state.json` 并安全退出。
 
-### 4.5 归档完成后的下一步（接入本站代理）
+### 5.5 归档完成后的下一步（接入本站代理）
 
 1. **定期备份 `~/yt-archive-work/state.json`**（不要提交含私人信息的日志；`state.json` 可单独备份到用户的私人网盘或本地安全位置）。
 2. **`state.json` 结构要点**（供后续站点接入脚本使用）：
@@ -195,7 +221,7 @@ python3 scripts/archive_youtube_to_gdrive.py \
    - 建议在构建期（`astro.config.mjs` / `scripts/build-drive-allowlist.mjs`）读取一份独立的 `youtube_id -> gdrive_file_id` 映射表做改写和加白，**避免直接修改 `src/content/pages/*.md`**，防止被每周一自动运行的 `scripts/sync_xianmixuezi.py` 覆盖。
    - 另外请留意：Google Drive 对高热度单文件存在日下载配额限制，因此原 YouTube 链接仍建议保留作为「原链」备用。
 
-## 5. 备注：站点播放器兼容性修复已同步推送
+## 6. 备注：站点播放器兼容性修复已同步推送
 
 此前发现老旧 `mpeg4 (mp4v)` 编码的 `.mp4` 在浏览器 `<video>` 中会出现「无画面、只有声音」的问题，已在仓库 `main` 分支完成修复并推送：
 - `astro.config.mjs`：静态 `<video>` 改为 `preload="metadata"` 并携带 `data-drive-download`。

@@ -1,24 +1,90 @@
 {
-  "generated_at": "2026-12-28T10:29:59+00:00",
+  "generated_at": "2026-12-28T10:51:08+00:00",
   "source_pages_count": 2319,
   "summary": {
-    "unique_playlists": 74,
-    "unique_standalone_videos": 549,
+    "unique_playlists": 44,
+    "unique_standalone_videos": 492,
     "playlists_by_section": {
       "传承源流": 1,
-      "八大宝库": 31,
+      "八大宝库": 17,
       "净土文库原": 8,
       "念修法要": 3,
-      "有声书": 15,
-      "法门类": 16
+      "法门类": 15
     },
     "standalone_videos_by_section": {
       "传承源流": 4,
-      "八大宝库": 337,
-      "净土文库原": 151,
+      "八大宝库": 289,
+      "净土文库原": 142,
       "法门类": 57
     }
   },
+  "excluded_summary": {
+    "excluded_playlists_total": 30,
+    "excluded_playlists_by_reason": {
+      "already_mirrored": 15,
+      "audiobook": 15
+    },
+    "excluded_standalone_videos_total": 57
+  },
+  "excluded_video_ids": [
+    "0XX-qTXAP14",
+    "0wjLSp5g364",
+    "4h-WcT1U-JU",
+    "57Iakvgc4PE",
+    "5RDf0xlQ9Cc",
+    "5WJ_dPuAhFo",
+    "5fF3EoiCavw",
+    "693XVwPa-U0",
+    "7more0q20Kc",
+    "AI9xG5WHb2g",
+    "C5rLvXX-3G4",
+    "CmG0LdJL4sM",
+    "FDhDWYpltH0",
+    "GC5G1bvGJCc",
+    "GOwlLAVkqIA",
+    "GWw3rAgzzis",
+    "Gc_I9fip8ho",
+    "JgXb0tlBOhc",
+    "Lo8gHX_5Qgk",
+    "OIH6G_FqyVo",
+    "RWBaXvB1NMM",
+    "RqmzV6a8i5M",
+    "SAoJwAv0dCY",
+    "SeS77FZ2Ui4",
+    "TrLMiOrVPWI",
+    "U3CxoMTci54",
+    "VxbDGJ1EUtk",
+    "WHNn9sFNt7k",
+    "YLmgLtU_Ao0",
+    "_HRl3qLT9cQ",
+    "_IsibZVsMjA",
+    "_VKNAdu_HPk",
+    "a4Ae8kMY_7s",
+    "aC_jGzubC24",
+    "bwtMwliNCVU",
+    "e3RHG1IFR88",
+    "fxITDjyPIHs",
+    "g6mJTyjWO4g",
+    "gB6mmRfUFTo",
+    "hB1zLIxB8A8",
+    "hG9M8jNVUbM",
+    "ihCl-Q4PJX4",
+    "lkJ74gAW-j0",
+    "oQ3MpLjrHFc",
+    "p4uqsZJ6OHQ",
+    "r0u5zPfrLK0",
+    "ss4d63Zhqxw",
+    "swW0THU8yMY",
+    "uTJf3jv5CLI",
+    "uXcShmprA0g",
+    "vlVn_afX0OI",
+    "vmhg0OO-42s",
+    "xbeijlYfVuk",
+    "yLMmRd5gjx8",
+    "ygwmvaHNoDc",
+    "zsYTWwI7pgM",
+    "zz_Vf2Y6dSo"
+  ],
   "playlists": {
     "PLAUMPPxb6_ks": {
       "list_id": "PLAUMPPxb6_ks",
@@ -128,24 +194,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n4DZ3YKriNO_3bFANNQ1nQa": {
-      "list_id": "PLLFRYpO3Y0n4DZ3YKriNO_3bFANNQ1nQa",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4DZ3YKriNO_3bFANNQ1nQa",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n4E04gxM4Iar9AkVQM6LAks": {
       "list_id": "PLLFRYpO3Y0n4E04gxM4Iar9AkVQM6LAks",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4E04gxM4Iar9AkVQM6LAks",
@@ -164,24 +212,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n4FRZVdxN6dSLDj2sRex3S5": {
-      "list_id": "PLLFRYpO3Y0n4FRZVdxN6dSLDj2sRex3S5",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4FRZVdxN6dSLDj2sRex3S5",
-      "section": "法门类",
-      "route": "法门类/四忏悔法门/06-金刚萨埵修法如意宝珠仪轨讲记",
-      "page_title": "06 金刚萨埵修法如意宝珠仪轨讲记",
-      "label": "《金刚萨埵如意修法宝珠讲记》",
-      "drive_subpath": "法门类/四忏悔法门/06-金刚萨埵修法如意宝珠仪轨讲记/《金刚萨埵如意修法宝珠讲记》",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "famen-cad5c937d5.md",
-          "route": "法门类/四忏悔法门/06-金刚萨埵修法如意宝珠仪轨讲记",
-          "title": "06 金刚萨埵修法如意宝珠仪轨讲记",
-          "label": "《金刚萨埵如意修法宝珠讲记》"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n4HPGeEFOixKV8N8nVMD5-A": {
       "list_id": "PLLFRYpO3Y0n4HPGeEFOixKV8N8nVMD5-A",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4HPGeEFOixKV8N8nVMD5-A",
@@ -197,24 +227,6 @@
           "route": "八大宝库/佛经宝典系列/随念三宝经释-无尽吉祥妙音讲记/随念三宝经释讲记",
           "title": "随念三宝经释讲记",
           "label": "随念三宝经"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n4JiP5A1sLsokgLUfBMqEU3": {
-      "list_id": "PLLFRYpO3Y0n4JiP5A1sLsokgLUfBMqEU3",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4JiP5A1sLsokgLUfBMqEU3",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
         }
       ]
     },
@@ -326,24 +338,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n4_ulfPKeuefccLKAOPsajP": {
-      "list_id": "PLLFRYpO3Y0n4_ulfPKeuefccLKAOPsajP",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4_ulfPKeuefccLKAOPsajP",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n4aoRHeH8WQBprAQX04anmY": {
       "list_id": "PLLFRYpO3Y0n4aoRHeH8WQBprAQX04anmY",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4aoRHeH8WQBprAQX04anmY",
@@ -359,30 +353,6 @@
           "route": "净土文库原/06-念佛方法/22-念佛的修法",
           "title": "22 念佛的修法",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n4hcVR1C-VFf8ksqjtuFZZG": {
-      "list_id": "PLLFRYpO3Y0n4hcVR1C-VFf8ksqjtuFZZG",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4hcVR1C-VFf8ksqjtuFZZG",
-      "section": "八大宝库",
-      "route": "八大宝库/道次第文库/菩提道次第广论/二菩提道次第广论讲记一",
-      "page_title": "二、菩提道次第广论讲记一",
-      "label": "菩提道广论道前基础（总44讲）",
-      "drive_subpath": "八大宝库/道次第文库/菩提道次第广论/菩提道广论道前基础（总44讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-935b52fc4b.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论/二菩提道次第广论讲记一",
-          "title": "二、菩提道次第广论讲记一",
-          "label": "菩提道广论道前基础（总44讲）"
-        },
-        {
-          "file": "xianmi-eae9ba5363.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论",
-          "title": "菩提道次第广论",
-          "label": "菩提道广论道前基础（总44讲）"
         }
       ]
     },
@@ -425,24 +395,6 @@
           "route": "八大宝库/甘露妙法/再谈闻思修",
           "title": "再谈闻思修",
           "label": "再谈闻思修"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n4rJMygPMBgQiQUJFFQlLOq": {
-      "list_id": "PLLFRYpO3Y0n4rJMygPMBgQiQUJFFQlLOq",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n4rJMygPMBgQiQUJFFQlLOq",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为",
-      "page_title": "大圆满龙钦宁体前行备忘录. 闻法行为",
-      "label": "《前行备忘录•闻法行为》 四依",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为/《前行备忘录•闻法行为》 四依",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-a7e085f842.md",
-          "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为",
-          "title": "大圆满龙钦宁体前行备忘录. 闻法行为",
-          "label": "《前行备忘录•闻法行为》 四依"
         }
       ]
     },
@@ -500,24 +452,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n50XqTgnvbveiEBnJ2L73sB": {
-      "list_id": "PLLFRYpO3Y0n50XqTgnvbveiEBnJ2L73sB",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n50XqTgnvbveiEBnJ2L73sB",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "【有声书】佛为阿难说人处胎会讲记",
-      "drive_subpath": "有声书/【有声书】佛为阿难说人处胎会讲记",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "【有声书】佛为阿难说人处胎会讲记"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n543BATHC6tZQ0YcJx9CvLZ": {
       "list_id": "PLLFRYpO3Y0n543BATHC6tZQ0YcJx9CvLZ",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n543BATHC6tZQ0YcJx9CvLZ",
@@ -533,42 +467,6 @@
           "route": "法门类/四忏悔法门/03-金刚萨埵法门开示",
           "title": "03 金刚萨埵法门开示",
           "label": "金刚萨埵法会开示"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n54VjvR5sZiemFnqU2cl6kq": {
-      "list_id": "PLLFRYpO3Y0n54VjvR5sZiemFnqU2cl6kq",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n54VjvR5sZiemFnqU2cl6kq",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行引导文备忘录-暇满难得",
-      "page_title": "大圆满龙钦宁体前行引导文备忘录.暇满难得",
-      "label": "《前行备忘录 暇满难得》｜益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行引导文备忘录-暇满难得/《前行备忘录 暇满难得》｜益西彭措堪布",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-97d02d0706.md",
-          "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行引导文备忘录-暇满难得",
-          "title": "大圆满龙钦宁体前行引导文备忘录.暇满难得",
-          "label": "《前行备忘录 暇满难得》｜益西彭措堪布"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n5AjsXZV2V0QsbqxRauzPSQ": {
-      "list_id": "PLLFRYpO3Y0n5AjsXZV2V0QsbqxRauzPSQ",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5AjsXZV2V0QsbqxRauzPSQ",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
         }
       ]
     },
@@ -590,24 +488,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n5LNBVeEHYxcB7Y9RCIxs3M": {
-      "list_id": "PLLFRYpO3Y0n5LNBVeEHYxcB7Y9RCIxs3M",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5LNBVeEHYxcB7Y9RCIxs3M",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "【有声书】六度集经",
-      "drive_subpath": "有声书/【有声书】六度集经",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "【有声书】六度集经"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n5NP40eJMHgDSiDe-YhP8xu": {
       "list_id": "PLLFRYpO3Y0n5NP40eJMHgDSiDe-YhP8xu",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5NP40eJMHgDSiDe-YhP8xu",
@@ -623,24 +503,6 @@
           "route": "法门类/五观音法门/普门品/共修观世音法会缘起",
           "title": "共修观世音法会缘起",
           "label": "《千处祈求千处应》"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n5OUlr4gseREkHiPlXtzCE1": {
-      "list_id": "PLLFRYpO3Y0n5OUlr4gseREkHiPlXtzCE1",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5OUlr4gseREkHiPlXtzCE1",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "【有声书】佛遗教经",
-      "drive_subpath": "有声书/【有声书】佛遗教经",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "【有声书】佛遗教经"
         }
       ]
     },
@@ -662,48 +524,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n5WbeRQdAAgecci-VRxWR41": {
-      "list_id": "PLLFRYpO3Y0n5WbeRQdAAgecci-VRxWR41",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5WbeRQdAAgecci-VRxWR41",
-      "section": "八大宝库",
-      "route": "八大宝库/道次第文库/菩提道次第广论/七菩提道次第广论讲记六/中士道-希求解脱",
-      "page_title": "中士道-希求解脱",
-      "label": "广论中士道（总31讲）",
-      "drive_subpath": "八大宝库/道次第文库/菩提道次第广论/广论中士道（总31讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-a0031415a7.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论/七菩提道次第广论讲记六/中士道-希求解脱",
-          "title": "中士道-希求解脱",
-          "label": "广论中士道（总31讲）"
-        },
-        {
-          "file": "xianmi-eae9ba5363.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论",
-          "title": "菩提道次第广论",
-          "label": "广论中士道（总31讲）"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n5fOvkVTr8Ohnxu_DsU_tGy": {
-      "list_id": "PLLFRYpO3Y0n5fOvkVTr8Ohnxu_DsU_tGy",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5fOvkVTr8Ohnxu_DsU_tGy",
-      "section": "八大宝库",
-      "route": "八大宝库/甘露妙法/甘露妙法2-修心手册-念死无常",
-      "page_title": "甘露妙法2.修心手册-念死无常",
-      "label": "《修心手册•念死无常》（总2讲）",
-      "drive_subpath": "八大宝库/甘露妙法/甘露妙法2-修心手册-念死无常/《修心手册•念死无常》（总2讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-f6d943f6eb.md",
-          "route": "八大宝库/甘露妙法/甘露妙法2-修心手册-念死无常",
-          "title": "甘露妙法2.修心手册-念死无常",
-          "label": "《修心手册•念死无常》（总2讲）"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n5n0qvfiqhxjCyOrIAecuFf": {
       "list_id": "PLLFRYpO3Y0n5n0qvfiqhxjCyOrIAecuFf",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5n0qvfiqhxjCyOrIAecuFf",
@@ -719,60 +539,6 @@
           "route": "八大宝库/道次第文库/菩提道次第广论",
           "title": "菩提道次第广论",
           "label": "《如何讲闻修习》"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n5uBOit5crkCZceOOqTBue7": {
-      "list_id": "PLLFRYpO3Y0n5uBOit5crkCZceOOqTBue7",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5uBOit5crkCZceOOqTBue7",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-听闻轨理",
-      "page_title": "普贤上师言教 听闻轨理",
-      "label": "《前行引导文-听闻轨理》（总15讲）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教/《前行引导文-听闻轨理》（总15讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-89ef9b1702.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-听闻轨理",
-          "title": "普贤上师言教 听闻轨理",
-          "label": "《前行引导文-听闻轨理》（总15讲）"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n5vxhJs67-GSnP6kfc6dv4s": {
-      "list_id": "PLLFRYpO3Y0n5vxhJs67-GSnP6kfc6dv4s",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n5vxhJs67-GSnP6kfc6dv4s",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为",
-      "page_title": "大圆满龙钦宁体前行备忘录. 闻法行为",
-      "label": "《前行备忘录 • 闻法行为》",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为/《前行备忘录 • 闻法行为》",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-a7e085f842.md",
-          "route": "八大宝库/系列三-祖师心髓原/大圆满龙钦宁体前行备忘录-闻法行为",
-          "title": "大圆满龙钦宁体前行备忘录. 闻法行为",
-          "label": "《前行备忘录 • 闻法行为》"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n6-6xvGtRki638qPaWB8i3Q": {
-      "list_id": "PLLFRYpO3Y0n6-6xvGtRki638qPaWB8i3Q",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6-6xvGtRki638qPaWB8i3Q",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-暇满难得",
-      "page_title": "普贤上师言教 暇满难得",
-      "label": "《前行引导文 暇满难得》",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教/《前行引导文 暇满难得》",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-8283b4d11c.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-暇满难得",
-          "title": "普贤上师言教 暇满难得",
-          "label": "《前行引导文 暇满难得》"
         }
       ]
     },
@@ -800,24 +566,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n6A5iygVcrPXBo7s0mzzZM1": {
-      "list_id": "PLLFRYpO3Y0n6A5iygVcrPXBo7s0mzzZM1",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6A5iygVcrPXBo7s0mzzZM1",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n6Aweg2Vqs2-DBJFb2HN313": {
       "list_id": "PLLFRYpO3Y0n6Aweg2Vqs2-DBJFb2HN313",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6Aweg2Vqs2-DBJFb2HN313",
@@ -836,24 +584,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n6BFjHhs7wq7wfD4N-Zrof7": {
-      "list_id": "PLLFRYpO3Y0n6BFjHhs7wq7wfD4N-Zrof7",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6BFjHhs7wq7wfD4N-Zrof7",
-      "section": "八大宝库",
-      "route": "八大宝库/道次第文库/因果的奥秘",
-      "page_title": "因果的奥秘",
-      "label": "因果的奥秘",
-      "drive_subpath": "八大宝库/道次第文库/因果的奥秘",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-755bfb3a77.md",
-          "route": "八大宝库/道次第文库/因果的奥秘",
-          "title": "因果的奥秘",
-          "label": "因果的奥秘"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n6C7LF5U-cnFc4WHgzr0lbj": {
       "list_id": "PLLFRYpO3Y0n6C7LF5U-cnFc4WHgzr0lbj",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6C7LF5U-cnFc4WHgzr0lbj",
@@ -869,60 +599,6 @@
           "route": "八大宝库/法王著作译传/12-此世现相厌患歌/此世现相厌患歌讲记",
           "title": "此世现相厌患歌讲记",
           "label": "此世现相厌患歌（2015）"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n6DQrkcwd2unRwRhqdLn5ql": {
-      "list_id": "PLLFRYpO3Y0n6DQrkcwd2unRwRhqdLn5ql",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6DQrkcwd2unRwRhqdLn5ql",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n6I39O9vTJ_8UOAoCevbymT": {
-      "list_id": "PLLFRYpO3Y0n6I39O9vTJ_8UOAoCevbymT",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6I39O9vTJ_8UOAoCevbymT",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n6V3gpo2XWBG3zcd1E6M9kV": {
-      "list_id": "PLLFRYpO3Y0n6V3gpo2XWBG3zcd1E6M9kV",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n6V3gpo2XWBG3zcd1E6M9kV",
-      "section": "八大宝库",
-      "route": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满/珍惜暇满",
-      "page_title": "珍惜暇满",
-      "label": "《修心手册•珍惜暇满》（总3讲）",
-      "drive_subpath": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满/《修心手册•珍惜暇满》（总3讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-29280572e3.md",
-          "route": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满/珍惜暇满",
-          "title": "珍惜暇满",
-          "label": "《修心手册•珍惜暇满》（总3讲）"
         }
       ]
     },
@@ -1142,30 +818,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n744EmweiuE8EgsZz1d2But": {
-      "list_id": "PLLFRYpO3Y0n744EmweiuE8EgsZz1d2But",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n744EmweiuE8EgsZz1d2But",
-      "section": "八大宝库",
-      "route": "八大宝库/道次第文库/菩提道次第广论/四菩提道次第广论讲记三/下士道",
-      "page_title": "下士道",
-      "label": "广论下士道",
-      "drive_subpath": "八大宝库/道次第文库/菩提道次第广论/广论下士道",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-2964ecd739.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论/四菩提道次第广论讲记三/下士道",
-          "title": "下士道",
-          "label": "广论下士道"
-        },
-        {
-          "file": "xianmi-eae9ba5363.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论",
-          "title": "菩提道次第广论",
-          "label": "广论下士道"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n77AQkRnsghs8rGWghb4B6T": {
       "list_id": "PLLFRYpO3Y0n77AQkRnsghs8rGWghb4B6T",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n77AQkRnsghs8rGWghb4B6T",
@@ -1190,24 +842,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n77Lbtn1BN4aaZqf3Kx0AUy": {
-      "list_id": "PLLFRYpO3Y0n77Lbtn1BN4aaZqf3Kx0AUy",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n77Lbtn1BN4aaZqf3Kx0AUy",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n7QjUGKnwmEXrgjgfsrpnpL": {
       "list_id": "PLLFRYpO3Y0n7QjUGKnwmEXrgjgfsrpnpL",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7QjUGKnwmEXrgjgfsrpnpL",
@@ -1223,24 +857,6 @@
           "route": "法门类/四忏悔法门/01-关要摄略",
           "title": "01 关要摄略",
           "label": "关要摄略"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n7T683Iq4cHkBXc2JtG7WaW": {
-      "list_id": "PLLFRYpO3Y0n7T683Iq4cHkBXc2JtG7WaW",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7T683Iq4cHkBXc2JtG7WaW",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/三殊胜实修引导",
-      "page_title": "三殊胜实修引导",
-      "label": "《前行备忘录 • 三殊胜》（闻法意乐）",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/三殊胜实修引导/《前行备忘录 • 三殊胜》（闻法意乐）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-2cc268d007.md",
-          "route": "八大宝库/系列三-祖师心髓原/三殊胜实修引导",
-          "title": "三殊胜实修引导",
-          "label": "《前行备忘录 • 三殊胜》（闻法意乐）"
         }
       ]
     },
@@ -1280,66 +896,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n7adIDEiD4n8zUPRtoduBOp": {
-      "list_id": "PLLFRYpO3Y0n7adIDEiD4n8zUPRtoduBOp",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7adIDEiD4n8zUPRtoduBOp",
-      "section": "八大宝库",
-      "route": "八大宝库/甘露妙法/甘露妙法7-净心法要/净心法要讲记",
-      "page_title": "净心法要讲记",
-      "label": "净心法要",
-      "drive_subpath": "八大宝库/甘露妙法/甘露妙法7-净心法要/净心法要",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-9c1e45b43f.md",
-          "route": "八大宝库/甘露妙法/甘露妙法7-净心法要/净心法要讲记",
-          "title": "净心法要讲记",
-          "label": "净心法要"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n7dwYLY6Va513cuX6KF0zM1": {
-      "list_id": "PLLFRYpO3Y0n7dwYLY6Va513cuX6KF0zM1",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7dwYLY6Va513cuX6KF0zM1",
-      "section": "八大宝库",
-      "route": "八大宝库/道次第文库/菩提道次第广论/八菩提道次第广论讲记七/上士道含视频",
-      "page_title": "上士道（含视频）",
-      "label": "广论上士道（总80讲）",
-      "drive_subpath": "八大宝库/道次第文库/菩提道次第广论/广论上士道（总80讲）",
-      "use_playlist_title": false,
-      "pages": [
-        {
-          "file": "xianmi-53d2d05c19.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论/八菩提道次第广论讲记七/上士道含视频",
-          "title": "上士道（含视频）",
-          "label": "广论上士道（总80讲）"
-        },
-        {
-          "file": "xianmi-eae9ba5363.md",
-          "route": "八大宝库/道次第文库/菩提道次第广论",
-          "title": "菩提道次第广论",
-          "label": "广论上士道（总80讲）"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n7nQyq08N3tOXC24mnHNxiU": {
-      "list_id": "PLLFRYpO3Y0n7nQyq08N3tOXC24mnHNxiU",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7nQyq08N3tOXC24mnHNxiU",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n7nqz4oTy5kFVqPq9em4mNB": {
       "list_id": "PLLFRYpO3Y0n7nqz4oTy5kFVqPq9em4mNB",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7nqz4oTy5kFVqPq9em4mNB",
@@ -1358,24 +914,6 @@
         }
       ]
     },
-    "PLLFRYpO3Y0n7oGyZeTjWCOxka8NUAo8zp": {
-      "list_id": "PLLFRYpO3Y0n7oGyZeTjWCOxka8NUAo8zp",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7oGyZeTjWCOxka8NUAo8zp",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
     "PLLFRYpO3Y0n7s-JsTtNJWjl4drojGqZd5": {
       "list_id": "PLLFRYpO3Y0n7s-JsTtNJWjl4drojGqZd5",
       "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7s-JsTtNJWjl4drojGqZd5",
@@ -1391,42 +929,6 @@
           "route": "八大宝库/甘露妙法/甘露妙法5-自我教言/自我教言讲记",
           "title": "自我教言讲记",
           "label": "自我教言"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n7veFCC07RwFvxrjjnC-Cb1": {
-      "list_id": "PLLFRYpO3Y0n7veFCC07RwFvxrjjnC-Cb1",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7veFCC07RwFvxrjjnC-Cb1",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "PLLFRYpO3Y0n7xxOqN_bKV8Wv0k95BeFOS": {
-      "list_id": "PLLFRYpO3Y0n7xxOqN_bKV8Wv0k95BeFOS",
-      "url": "https://www.youtube.com/playlist?list=PLLFRYpO3Y0n7xxOqN_bKV8Wv0k95BeFOS",
-      "section": "有声书",
-      "route": "有声书",
-      "page_title": "有声书",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "有声书",
-      "use_playlist_title": true,
-      "pages": [
-        {
-          "file": "xianmi-b60bbe9ce1.md",
-          "route": "有声书",
-          "title": "有声书",
-          "label": "前往 YouTube 观看视频"
         }
       ]
     },
@@ -1610,23 +1112,6 @@
         }
       ]
     },
-    "0XX-qTXAP14": {
-      "video_id": "0XX-qTXAP14",
-      "url": "https://www.youtube.com/watch?v=0XX-qTXAP14",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-6",
-      "page_title": "佛说十善业道经 6",
-      "label": "《佛说十善业道经》 第6讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-5358acab41.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-6",
-          "title": "佛说十善业道经 6",
-          "label": "《佛说十善业道经》 第6讲 智圆法师讲授"
-        }
-      ]
-    },
     "0crkdcFpHs0": {
       "video_id": "0crkdcFpHs0",
       "url": "https://www.youtube.com/watch?v=0crkdcFpHs0",
@@ -1658,23 +1143,6 @@
           "route": "八大宝库/般若文库/四法印第一法印诸行无常/四法印-诸行无常-15",
           "title": "四法印 诸行无常 15",
           "label": "四法印 诸行无常15 益西彭措上师"
-        }
-      ]
-    },
-    "0wjLSp5g364": {
-      "video_id": "0wjLSp5g364",
-      "url": "https://www.youtube.com/watch?v=0wjLSp5g364",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-2",
-      "page_title": "佛说十善业道经 2",
-      "label": "《佛说十善业道经》 第2讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-63a0ab1678.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-2",
-          "title": "佛说十善业道经 2",
-          "label": "《佛说十善业道经》 第2讲 智圆法师讲授"
         }
       ]
     },
@@ -2143,23 +1611,6 @@
         }
       ]
     },
-    "4h-WcT1U-JU": {
-      "video_id": "4h-WcT1U-JU",
-      "url": "https://www.youtube.com/watch?v=4h-WcT1U-JU",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解6",
-      "page_title": "百法明门论直解6",
-      "label": "大乘百法明门论直解06 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-5710f7c89d.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解6",
-          "title": "百法明门论直解6",
-          "label": "大乘百法明门论直解06 | 益西彭措堪布"
-        }
-      ]
-    },
     "4jAF788KQw8": {
       "video_id": "4jAF788KQw8",
       "url": "https://www.youtube.com/watch?v=4jAF788KQw8",
@@ -2225,74 +1676,6 @@
           "route": "八大宝库/般若文库/般若文库9-中观四百论/中观四百论-36",
           "title": "中观四百论 36",
           "label": "《中观四百论》第36讲 智圆法师讲授"
-        }
-      ]
-    },
-    "57Iakvgc4PE": {
-      "video_id": "57Iakvgc4PE",
-      "url": "https://www.youtube.com/watch?v=57Iakvgc4PE",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静1",
-      "page_title": "四法印-涅槃寂静(1)",
-      "label": "《大圆满前行引导文》讲记第152讲（前行正文第127讲）（益西彭措上师）（2017 07 08周六上午）（四法印•涅槃寂静01）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-017574ce1f.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静1",
-          "title": "四法印-涅槃寂静(1)",
-          "label": "《大圆满前行引导文》讲记第152讲（前行正文第127讲）（益西彭措上师）（2017 07 08周六上午）（四法印•涅槃寂静01）"
-        }
-      ]
-    },
-    "5RDf0xlQ9Cc": {
-      "video_id": "5RDf0xlQ9Cc",
-      "url": "https://www.youtube.com/watch?v=5RDf0xlQ9Cc",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-2",
-      "page_title": "中观纲要 2",
-      "label": "《中观纲要》第2讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-b66213c7df.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-2",
-          "title": "中观纲要 2",
-          "label": "《中观纲要》第2讲 智圆法师讲授"
-        }
-      ]
-    },
-    "5WJ_dPuAhFo": {
-      "video_id": "5WJ_dPuAhFo",
-      "url": "https://www.youtube.com/watch?v=5WJ_dPuAhFo",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸法无我-1",
-      "page_title": "四法印-诸法无我 (1)",
-      "label": "《大圆满前行引导文》讲记第150讲（前行正文第125讲）（益西彭措上师）（2017 07 01周六上午）（四法印•有漏皆苦05）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-cb0250c6d1.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸法无我-1",
-          "title": "四法印-诸法无我 (1)",
-          "label": "《大圆满前行引导文》讲记第150讲（前行正文第125讲）（益西彭措上师）（2017 07 01周六上午）（四法印•有漏皆苦05）"
-        }
-      ]
-    },
-    "5fF3EoiCavw": {
-      "video_id": "5fF3EoiCavw",
-      "url": "https://www.youtube.com/watch?v=5fF3EoiCavw",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-8",
-      "page_title": "中观纲要 8",
-      "label": "《中观纲要》第8讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-0ffc23fd3d.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-8",
-          "title": "中观纲要 8",
-          "label": "《中观纲要》第8讲 智圆法师讲授"
         }
       ]
     },
@@ -2378,23 +1761,6 @@
           "route": "八大宝库/般若文库/般若文库9-中观四百论/中观四百论-18",
           "title": "中观四百论 18",
           "label": "《中观四百论》第18讲 智圆法师讲授"
-        }
-      ]
-    },
-    "693XVwPa-U0": {
-      "video_id": "693XVwPa-U0",
-      "url": "https://www.youtube.com/watch?v=693XVwPa-U0",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-1",
-      "page_title": "无常要诀 1",
-      "label": "《大圆满前行引导文》讲记第154讲（无常要诀•01）（前行正文第129讲）（益西彭措上师）（2017 07 22周六上午）",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/震醒常执迷梦",
-      "pages": [
-        {
-          "file": "xianmi-aede4254ff.md",
-          "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-1",
-          "title": "无常要诀 1",
-          "label": "《大圆满前行引导文》讲记第154讲（无常要诀•01）（前行正文第129讲）（益西彭措上师）（2017 07 22周六上午）"
         }
       ]
     },
@@ -2582,23 +1948,6 @@
           "route": "八大宝库/般若文库/般若文库5-般若品释净水如意宝/般若品易解句释-净水如意宝-5",
           "title": "般若品易解句释.净水如意宝 5",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "7more0q20Kc": {
-      "video_id": "7more0q20Kc",
-      "url": "https://www.youtube.com/watch?v=7more0q20Kc",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸法无我-2",
-      "page_title": "四法印-诸法无我 (2)",
-      "label": "《大圆满前行引导文》讲记第151讲（前行正文第126讲）（益西彭措上师）（2017 07 02周日上午）（四法印•诸法无我02）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-e0adec9d6d.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸法无我-2",
-          "title": "四法印-诸法无我 (2)",
-          "label": "《大圆满前行引导文》讲记第151讲（前行正文第126讲）（益西彭措上师）（2017 07 02周日上午）（四法印•诸法无我02）"
         }
       ]
     },
@@ -2803,23 +2152,6 @@
           "route": "净土文库原/09-往生传记/15-历代净土圣贤传/历代净土圣贤传-10",
           "title": "历代净土圣贤传 10",
           "label": "《净土圣贤录》第10讲 智圆法师讲授"
-        }
-      ]
-    },
-    "AI9xG5WHb2g": {
-      "video_id": "AI9xG5WHb2g",
-      "url": "https://www.youtube.com/watch?v=AI9xG5WHb2g",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-4",
-      "page_title": "劝发菩提心文 4",
-      "label": "《劝发菩提心文》第4讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-2caa17145b.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-4",
-          "title": "劝发菩提心文 4",
-          "label": "《劝发菩提心文》第4讲 智圆法师讲授"
         }
       ]
     },
@@ -3169,23 +2501,6 @@
         }
       ]
     },
-    "C5rLvXX-3G4": {
-      "video_id": "C5rLvXX-3G4",
-      "url": "https://www.youtube.com/watch?v=C5rLvXX-3G4",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-5",
-      "page_title": "中观纲要 5",
-      "label": "《中观纲要》第5讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-888275b1f5.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-5",
-          "title": "中观纲要 5",
-          "label": "《中观纲要》第5讲 智圆法师讲授"
-        }
-      ]
-    },
     "C7DdiOozew0": {
       "video_id": "C7DdiOozew0",
       "url": "https://www.youtube.com/watch?v=C7DdiOozew0",
@@ -3301,23 +2616,6 @@
           "file": "xianmi-2f50a82e0f.md",
           "route": "八大宝库/般若文库/般若文库5-般若品释净水如意宝/般若品易解句释-净水如意宝-33",
           "title": "般若品易解句释.净水如意宝 33",
-          "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "CmG0LdJL4sM": {
-      "video_id": "CmG0LdJL4sM",
-      "url": "https://www.youtube.com/watch?v=CmG0LdJL4sM",
-      "section": "八大宝库",
-      "route": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满/珍惜暇满问答录",
-      "page_title": "珍惜暇满问答录",
-      "label": "前往 YouTube 观看视频",
-      "drive_subpath": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满",
-      "pages": [
-        {
-          "file": "xianmi-3ad625ae35.md",
-          "route": "八大宝库/甘露妙法/甘露妙法1-修心手册珍惜暇满/珍惜暇满问答录",
-          "title": "珍惜暇满问答录",
           "label": "前往 YouTube 观看视频"
         }
       ]
@@ -3798,23 +3096,6 @@
         }
       ]
     },
-    "FDhDWYpltH0": {
-      "video_id": "FDhDWYpltH0",
-      "url": "https://www.youtube.com/watch?v=FDhDWYpltH0",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-6",
-      "page_title": "劝发菩提心文 6",
-      "label": "《劝发菩提心文》第6讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-6b28c7ce00.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-6",
-          "title": "劝发菩提心文 6",
-          "label": "《劝发菩提心文》第6讲 智圆法师讲授"
-        }
-      ]
-    },
     "FN8VXuY35BE": {
       "video_id": "FN8VXuY35BE",
       "url": "https://www.youtube.com/watch?v=FN8VXuY35BE",
@@ -3883,23 +3164,6 @@
         }
       ]
     },
-    "GC5G1bvGJCc": {
-      "video_id": "GC5G1bvGJCc",
-      "url": "https://www.youtube.com/watch?v=GC5G1bvGJCc",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-3",
-      "page_title": "四法印-有漏皆苦 (3)",
-      "label": "《大圆满前行引导文》讲记第148讲（前行正文第123讲）（益西彭措上师）（2017 06 24 ）（四法印•有漏皆苦03）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-7f528f9e20.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-3",
-          "title": "四法印-有漏皆苦 (3)",
-          "label": "《大圆满前行引导文》讲记第148讲（前行正文第123讲）（益西彭措上师）（2017 06 24 ）（四法印•有漏皆苦03）"
-        }
-      ]
-    },
     "GCpfISLRN48": {
       "video_id": "GCpfISLRN48",
       "url": "https://www.youtube.com/watch?v=GCpfISLRN48",
@@ -3914,40 +3178,6 @@
           "route": "八大宝库/法王著作译传/怀业时语乐空红电灵动自光/怀业时语乐空红电灵动自光-4",
           "title": "怀业时语·乐空红电灵动自光 4",
           "label": "怀业时语04 | 益西彭措堪布"
-        }
-      ]
-    },
-    "GOwlLAVkqIA": {
-      "video_id": "GOwlLAVkqIA",
-      "url": "https://www.youtube.com/watch?v=GOwlLAVkqIA",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-5",
-      "page_title": "法海奇珍 5",
-      "label": "法海奇珍05 益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍",
-      "pages": [
-        {
-          "file": "xianmi-80ec5a4bc1.md",
-          "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-5",
-          "title": "法海奇珍 5",
-          "label": "法海奇珍05 益西彭措堪布"
-        }
-      ]
-    },
-    "GWw3rAgzzis": {
-      "video_id": "GWw3rAgzzis",
-      "url": "https://www.youtube.com/watch?v=GWw3rAgzzis",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静3",
-      "page_title": "四法印-涅槃寂静(3)",
-      "label": "《大圆满前行引导文》讲记第157讲（四法印•涅槃寂静03）益西彭措上师 2017 08 12 （前行正文第132讲）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-97413cc854.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静3",
-          "title": "四法印-涅槃寂静(3)",
-          "label": "《大圆满前行引导文》讲记第157讲（四法印•涅槃寂静03）益西彭措上师 2017 08 12 （前行正文第132讲）"
         }
       ]
     },
@@ -3982,23 +3212,6 @@
           "route": "净土文库原/08-生活净土/18-往生之路/往生之路-6",
           "title": "往生之路 6",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "Gc_I9fip8ho": {
-      "video_id": "Gc_I9fip8ho",
-      "url": "https://www.youtube.com/watch?v=Gc_I9fip8ho",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-2",
-      "page_title": "无常要诀 2",
-      "label": "《大圆满前行引导文》讲记第155讲（无常要诀•02）（前行正文第130讲）（益西彭措上师）（2017 07 23周日上午）",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/震醒常执迷梦",
-      "pages": [
-        {
-          "file": "xianmi-8284c7c7cb.md",
-          "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-2",
-          "title": "无常要诀 2",
-          "label": "《大圆满前行引导文》讲记第155讲（无常要诀•02）（前行正文第130讲）（益西彭措上师）（2017 07 23周日上午）"
         }
       ]
     },
@@ -4254,23 +3467,6 @@
           "route": "八大宝库/法王著作译传/法王著作译传22-愿海同归/愿海同归上-08",
           "title": "愿海同归(上) 08",
           "label": "願海同歸C08 - 益西彭措堪布"
-        }
-      ]
-    },
-    "JgXb0tlBOhc": {
-      "video_id": "JgXb0tlBOhc",
-      "url": "https://www.youtube.com/watch?v=JgXb0tlBOhc",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-6",
-      "page_title": "中观纲要 6",
-      "label": "《中观纲要》第6讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-63a492e2aa.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-6",
-          "title": "中观纲要 6",
-          "label": "《中观纲要》第6讲 智圆法师讲授"
         }
       ]
     },
@@ -4614,23 +3810,6 @@
         }
       ]
     },
-    "Lo8gHX_5Qgk": {
-      "video_id": "Lo8gHX_5Qgk",
-      "url": "https://www.youtube.com/watch?v=Lo8gHX_5Qgk",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解3",
-      "page_title": "百法明门论直解3",
-      "label": "大乘百法明门论直解03 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-aa547bdfb0.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解3",
-          "title": "百法明门论直解3",
-          "label": "大乘百法明门论直解03 | 益西彭措堪布"
-        }
-      ]
-    },
     "M6nN2c__0ck": {
       "video_id": "M6nN2c__0ck",
       "url": "https://www.youtube.com/watch?v=M6nN2c__0ck",
@@ -4906,23 +4085,6 @@
           "route": "净土文库原/03-五经一论/02-阿弥陀佛四十八愿讲记/阿弥陀佛四十八愿讲记/阿弥陀佛四十八愿讲记05",
           "title": "阿弥陀佛四十八愿讲记05",
           "label": "《阿弥陀佛四十八大愿》第5讲 智圆法师讲授"
-        }
-      ]
-    },
-    "OIH6G_FqyVo": {
-      "video_id": "OIH6G_FqyVo",
-      "url": "https://www.youtube.com/watch?v=OIH6G_FqyVo",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-1",
-      "page_title": "佛说十善业道经 1",
-      "label": "《佛说十善业道经》 第1讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-6e6beb83b3.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-1",
-          "title": "佛说十善业道经 1",
-          "label": "《佛说十善业道经》 第1讲 智圆法师讲授"
         }
       ]
     },
@@ -5283,23 +4445,6 @@
         }
       ]
     },
-    "RWBaXvB1NMM": {
-      "video_id": "RWBaXvB1NMM",
-      "url": "https://www.youtube.com/watch?v=RWBaXvB1NMM",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-2",
-      "page_title": "法海奇珍 2",
-      "label": "法海奇珍02 益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍",
-      "pages": [
-        {
-          "file": "xianmi-51bb44a907.md",
-          "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-2",
-          "title": "法海奇珍 2",
-          "label": "法海奇珍02 益西彭措堪布"
-        }
-      ]
-    },
     "RbDTI7ikAac": {
       "video_id": "RbDTI7ikAac",
       "url": "https://www.youtube.com/watch?v=RbDTI7ikAac",
@@ -5334,23 +4479,6 @@
         }
       ]
     },
-    "RqmzV6a8i5M": {
-      "video_id": "RqmzV6a8i5M",
-      "url": "https://www.youtube.com/watch?v=RqmzV6a8i5M",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-9",
-      "page_title": "劝发菩提心文 9",
-      "label": "《劝发菩提心文》第9讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-5778eb6f7e.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-9",
-          "title": "劝发菩提心文 9",
-          "label": "《劝发菩提心文》第9讲 智圆法师讲授"
-        }
-      ]
-    },
     "RxeE0RyZiKA": {
       "video_id": "RxeE0RyZiKA",
       "url": "https://www.youtube.com/watch?v=RxeE0RyZiKA",
@@ -5365,23 +4493,6 @@
           "route": "净土文库原/03-五经一论/06-往生论/往生论注-24",
           "title": "往生论注 24",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "SAoJwAv0dCY": {
-      "video_id": "SAoJwAv0dCY",
-      "url": "https://www.youtube.com/watch?v=SAoJwAv0dCY",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-5",
-      "page_title": "劝发菩提心文 5",
-      "label": "《劝发菩提心文》第5讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-d11acb60ca.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-5",
-          "title": "劝发菩提心文 5",
-          "label": "《劝发菩提心文》第5讲 智圆法师讲授"
         }
       ]
     },
@@ -5433,23 +4544,6 @@
           "route": "八大宝库/佛经宝典系列/佛遗教经略释/佛遗教经-8",
           "title": "佛遗教经 8",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "SeS77FZ2Ui4": {
-      "video_id": "SeS77FZ2Ui4",
-      "url": "https://www.youtube.com/watch?v=SeS77FZ2Ui4",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-3",
-      "page_title": "无常要诀 3",
-      "label": "《大圆满前行引导文》讲记第156讲（无常要诀•03）（前行正文第131讲）（益西彭措上师）（2017 07 24周一晚）",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/震醒常执迷梦",
-      "pages": [
-        {
-          "file": "xianmi-df3bb44c5f.md",
-          "route": "八大宝库/系列三-祖师心髓原/震醒常执迷梦/无常要诀/无常要诀-3",
-          "title": "无常要诀 3",
-          "label": "《大圆满前行引导文》讲记第156讲（无常要诀•03）（前行正文第131讲）（益西彭措上师）（2017 07 24周一晚）"
         }
       ]
     },
@@ -5691,23 +4785,6 @@
         }
       ]
     },
-    "TrLMiOrVPWI": {
-      "video_id": "TrLMiOrVPWI",
-      "url": "https://www.youtube.com/watch?v=TrLMiOrVPWI",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸行无常1",
-      "page_title": "四法印-诸行无常(1)",
-      "label": "《大圆满前行引导文》四法印•诸行无常01 （益西彭措上师）（2017 06 10 ）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-1f116629d1.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸行无常1",
-          "title": "四法印-诸行无常(1)",
-          "label": "《大圆满前行引导文》四法印•诸行无常01 （益西彭措上师）（2017 06 10 ）"
-        }
-      ]
-    },
     "U0IWa4b4gns": {
       "video_id": "U0IWa4b4gns",
       "url": "https://www.youtube.com/watch?v=U0IWa4b4gns",
@@ -5722,23 +4799,6 @@
           "route": "八大宝库/般若文库/般若文库9-中观四百论/中观四百论-1",
           "title": "中观四百论 1",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "U3CxoMTci54": {
-      "video_id": "U3CxoMTci54",
-      "url": "https://www.youtube.com/watch?v=U3CxoMTci54",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解8",
-      "page_title": "百法明门论直解8",
-      "label": "大乘百法明门论直解08 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-dd52064736.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解8",
-          "title": "百法明门论直解8",
-          "label": "大乘百法明门论直解08 | 益西彭措堪布"
         }
       ]
     },
@@ -5997,23 +5057,6 @@
         }
       ]
     },
-    "VxbDGJ1EUtk": {
-      "video_id": "VxbDGJ1EUtk",
-      "url": "https://www.youtube.com/watch?v=VxbDGJ1EUtk",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸行无常2",
-      "page_title": "四法印-诸行无常(2)",
-      "label": "《大圆满前行引导文》四法印•诸行无常02（前行正文第120讲）（益西彭措上师）（2017 06 11 ）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-0193022d17.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-诸行无常2",
-          "title": "四法印-诸行无常(2)",
-          "label": "《大圆满前行引导文》四法印•诸行无常02（前行正文第120讲）（益西彭措上师）（2017 06 11 ）"
-        }
-      ]
-    },
     "VyQimehTy_Q": {
       "video_id": "VyQimehTy_Q",
       "url": "https://www.youtube.com/watch?v=VyQimehTy_Q",
@@ -6113,23 +5156,6 @@
           "route": "八大宝库/法王著作译传/法王著作译传22-愿海同归/愿海同归上-04",
           "title": "愿海同归(上) 04",
           "label": "願海同歸C04 - 益西彭措堪布"
-        }
-      ]
-    },
-    "WHNn9sFNt7k": {
-      "video_id": "WHNn9sFNt7k",
-      "url": "https://www.youtube.com/watch?v=WHNn9sFNt7k",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-3",
-      "page_title": "中观纲要 3",
-      "label": "《中观纲要》第3讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-338bcd4ade.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-3",
-          "title": "中观纲要 3",
-          "label": "《中观纲要》第3讲 智圆法师讲授"
         }
       ]
     },
@@ -6419,23 +5445,6 @@
           "route": "八大宝库/弥勒五论/01-辨法法性论/辨法法性论讲记-5",
           "title": "辨法法性论讲记 5",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "YLmgLtU_Ao0": {
-      "video_id": "YLmgLtU_Ao0",
-      "url": "https://www.youtube.com/watch?v=YLmgLtU_Ao0",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-2",
-      "page_title": "四法印-有漏皆苦 (2)",
-      "label": "《大圆满前行引导文》 四法印•有漏皆苦02 （前行正文第122讲）（益西彭措上师）（2017 06 18 ）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-03677398ab.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-2",
-          "title": "四法印-有漏皆苦 (2)",
-          "label": "《大圆满前行引导文》 四法印•有漏皆苦02 （前行正文第122讲）（益西彭措上师）（2017 06 18 ）"
         }
       ]
     },
@@ -6830,40 +5839,6 @@
         }
       ]
     },
-    "_HRl3qLT9cQ": {
-      "video_id": "_HRl3qLT9cQ",
-      "url": "https://www.youtube.com/watch?v=_HRl3qLT9cQ",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静2",
-      "page_title": "四法印-涅槃寂静(2)",
-      "label": "《大圆满前行引导文》讲记第153讲（前行正文第128讲）（益西彭措上师）（2017 07 09周日上午）（四法印•涅槃寂静02）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-341d1ad7e0.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-涅槃寂静2",
-          "title": "四法印-涅槃寂静(2)",
-          "label": "《大圆满前行引导文》讲记第153讲（前行正文第128讲）（益西彭措上师）（2017 07 09周日上午）（四法印•涅槃寂静02）"
-        }
-      ]
-    },
-    "_IsibZVsMjA": {
-      "video_id": "_IsibZVsMjA",
-      "url": "https://www.youtube.com/watch?v=_IsibZVsMjA",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-8",
-      "page_title": "劝发菩提心文 8",
-      "label": "《劝发菩提心文》第8讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-48afa8e854.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-8",
-          "title": "劝发菩提心文 8",
-          "label": "《劝发菩提心文》第8讲 智圆法师讲授"
-        }
-      ]
-    },
     "_IyMoIwh0HU": {
       "video_id": "_IyMoIwh0HU",
       "url": "https://www.youtube.com/watch?v=_IyMoIwh0HU",
@@ -6898,23 +5873,6 @@
         }
       ]
     },
-    "_VKNAdu_HPk": {
-      "video_id": "_VKNAdu_HPk",
-      "url": "https://www.youtube.com/watch?v=_VKNAdu_HPk",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-3",
-      "page_title": "劝发菩提心文 3",
-      "label": "《劝发菩提心文》第3讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-9383c0f21f.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-3",
-          "title": "劝发菩提心文 3",
-          "label": "《劝发菩提心文》第3讲 智圆法师讲授"
-        }
-      ]
-    },
     "_val5bjYrHE": {
       "video_id": "_val5bjYrHE",
       "url": "https://www.youtube.com/watch?v=_val5bjYrHE",
@@ -6929,23 +5887,6 @@
           "route": "净土文库原/03-五经一论/02-阿弥陀佛四十八愿讲记/阿弥陀佛四十八愿讲记/阿弥陀佛四十八愿讲记04",
           "title": "阿弥陀佛四十八愿讲记04",
           "label": "《阿弥陀佛四十八大愿》第4讲 智圆法师讲授"
-        }
-      ]
-    },
-    "a4Ae8kMY_7s": {
-      "video_id": "a4Ae8kMY_7s",
-      "url": "https://www.youtube.com/watch?v=a4Ae8kMY_7s",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说盂兰盆经",
-      "page_title": "佛说盂兰盆经",
-      "label": "【念诵】《佛说盂兰盆经》#显密学子",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说盂兰盆经",
-      "pages": [
-        {
-          "file": "xianmi-f84e40c9bc.md",
-          "route": "八大宝库/佛经宝典系列/佛说盂兰盆经",
-          "title": "佛说盂兰盆经",
-          "label": "【念诵】《佛说盂兰盆经》#显密学子"
         }
       ]
     },
@@ -6980,23 +5921,6 @@
           "route": "八大宝库/法王著作译传/法王著作译传22-愿海同归/愿海同归上-13",
           "title": "愿海同归(上) 13",
           "label": "願海同歸C13 - 益西彭措堪布"
-        }
-      ]
-    },
-    "aC_jGzubC24": {
-      "video_id": "aC_jGzubC24",
-      "url": "https://www.youtube.com/watch?v=aC_jGzubC24",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-7",
-      "page_title": "劝发菩提心文 7",
-      "label": "《劝发菩提心文》第7讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-227542b180.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-7",
-          "title": "劝发菩提心文 7",
-          "label": "《劝发菩提心文》第7讲 智圆法师讲授"
         }
       ]
     },
@@ -7235,23 +6159,6 @@
           "route": "八大宝库/般若文库/般若文库9-中观四百论/中观四百论-66",
           "title": "中观四百论 66",
           "label": "《中观四百论》第66讲 智圆法师讲授"
-        }
-      ]
-    },
-    "bwtMwliNCVU": {
-      "video_id": "bwtMwliNCVU",
-      "url": "https://www.youtube.com/watch?v=bwtMwliNCVU",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-1",
-      "page_title": "法海奇珍 1",
-      "label": "法海奇珍01 益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍",
-      "pages": [
-        {
-          "file": "xianmi-e63abf9877.md",
-          "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-1",
-          "title": "法海奇珍 1",
-          "label": "法海奇珍01 益西彭措堪布"
         }
       ]
     },
@@ -7524,23 +6431,6 @@
           "route": "八大宝库/法王著作译传/05-教诲甘露明点/教诲甘露明点-7",
           "title": "教诲甘露明点 7",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "e3RHG1IFR88": {
-      "video_id": "e3RHG1IFR88",
-      "url": "https://www.youtube.com/watch?v=e3RHG1IFR88",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-3",
-      "page_title": "法海奇珍 3",
-      "label": "法海奇珍03 益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍",
-      "pages": [
-        {
-          "file": "xianmi-21367f362d.md",
-          "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-3",
-          "title": "法海奇珍 3",
-          "label": "法海奇珍03 益西彭措堪布"
         }
       ]
     },
@@ -7839,40 +6729,6 @@
         }
       ]
     },
-    "fxITDjyPIHs": {
-      "video_id": "fxITDjyPIHs",
-      "url": "https://www.youtube.com/watch?v=fxITDjyPIHs",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-7",
-      "page_title": "中观纲要 7",
-      "label": "《中观纲要》第7讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-88ff0322c9.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-7",
-          "title": "中观纲要 7",
-          "label": "《中观纲要》第7讲 智圆法师讲授"
-        }
-      ]
-    },
-    "g6mJTyjWO4g": {
-      "video_id": "g6mJTyjWO4g",
-      "url": "https://www.youtube.com/watch?v=g6mJTyjWO4g",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-9",
-      "page_title": "佛说十善业道经 9",
-      "label": "《佛说十善业道经》 第9讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-de3cd6adc9.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-9",
-          "title": "佛说十善业道经 9",
-          "label": "《佛说十善业道经》 第9讲 智圆法师讲授"
-        }
-      ]
-    },
     "g81_FGpNMYI": {
       "video_id": "g81_FGpNMYI",
       "url": "https://www.youtube.com/watch?v=g81_FGpNMYI",
@@ -7887,23 +6743,6 @@
           "route": "八大宝库/道次第文库/如何依止善知识/如何依止善知识-11",
           "title": "如何依止善知识 11",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "gB6mmRfUFTo": {
-      "video_id": "gB6mmRfUFTo",
-      "url": "https://www.youtube.com/watch?v=gB6mmRfUFTo",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解1",
-      "page_title": "百法明门论直解1",
-      "label": "大乘百法明门论直解01 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-925d9cb08f.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解1",
-          "title": "百法明门论直解1",
-          "label": "大乘百法明门论直解01 | 益西彭措堪布"
         }
       ]
     },
@@ -8066,23 +6905,6 @@
         }
       ]
     },
-    "hB1zLIxB8A8": {
-      "video_id": "hB1zLIxB8A8",
-      "url": "https://www.youtube.com/watch?v=hB1zLIxB8A8",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-3",
-      "page_title": "佛说十善业道经 3",
-      "label": "《佛说十善业道经》 第3讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-eb5e993cd8.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-3",
-          "title": "佛说十善业道经 3",
-          "label": "《佛说十善业道经》 第3讲 智圆法师讲授"
-        }
-      ]
-    },
     "hE0OHtNppY4": {
       "video_id": "hE0OHtNppY4",
       "url": "https://www.youtube.com/watch?v=hE0OHtNppY4",
@@ -8097,23 +6919,6 @@
           "route": "净土文库原/09-往生传记/15-历代净土圣贤传/历代净土圣贤传-13",
           "title": "历代净土圣贤传 13",
           "label": "《净土圣贤录》第13讲 智圆法师讲授"
-        }
-      ]
-    },
-    "hG9M8jNVUbM": {
-      "video_id": "hG9M8jNVUbM",
-      "url": "https://www.youtube.com/watch?v=hG9M8jNVUbM",
-      "section": "八大宝库",
-      "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-4",
-      "page_title": "法海奇珍 4",
-      "label": "法海奇珍04 益西彭措堪布",
-      "drive_subpath": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍",
-      "pages": [
-        {
-          "file": "xianmi-ed3dcccbd5.md",
-          "route": "八大宝库/系列三-祖师心髓原/祖师心髓1-法海奇珍/法海奇珍-4",
-          "title": "法海奇珍 4",
-          "label": "法海奇珍04 益西彭措堪布"
         }
       ]
     },
@@ -8250,23 +7055,6 @@
           "route": "八大宝库/法王著作译传/03-岩洞老人颤抖歌浅释/岩洞老人颤抖歌浅释-3",
           "title": "岩洞老人颤抖歌浅释 3",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "ihCl-Q4PJX4": {
-      "video_id": "ihCl-Q4PJX4",
-      "url": "https://www.youtube.com/watch?v=ihCl-Q4PJX4",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-10",
-      "page_title": "佛说十善业道经 10",
-      "label": "《佛说十善业道经》 第10讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-6f3b1448b5.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-10",
-          "title": "佛说十善业道经 10",
-          "label": "《佛说十善业道经》 第10讲 智圆法师讲授"
         }
       ]
     },
@@ -8678,23 +7466,6 @@
         }
       ]
     },
-    "lkJ74gAW-j0": {
-      "video_id": "lkJ74gAW-j0",
-      "url": "https://www.youtube.com/watch?v=lkJ74gAW-j0",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解10",
-      "page_title": "百法明门论直解10",
-      "label": "大乘百法明门论直解10 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-049939706c.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解10",
-          "title": "百法明门论直解10",
-          "label": "大乘百法明门论直解10 | 益西彭措堪布"
-        }
-      ]
-    },
     "lp2unUkf38U": {
       "video_id": "lp2unUkf38U",
       "url": "https://www.youtube.com/watch?v=lp2unUkf38U",
@@ -9103,29 +7874,6 @@
         }
       ]
     },
-    "oQ3MpLjrHFc": {
-      "video_id": "oQ3MpLjrHFc",
-      "url": "https://www.youtube.com/watch?v=oQ3MpLjrHFc",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解4",
-      "page_title": "百法明门论直解4",
-      "label": "大乘百法明门论直解05 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-292d7edf4b.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解4",
-          "title": "百法明门论直解4",
-          "label": "大乘百法明门论直解05 | 益西彭措堪布"
-        },
-        {
-          "file": "xianmi-c71ecc71e5.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解5",
-          "title": "百法明门论直解5",
-          "label": "大乘百法明门论直解05 | 益西彭措堪布"
-        }
-      ]
-    },
     "oYeYGgXeys0": {
       "video_id": "oYeYGgXeys0",
       "url": "https://www.youtube.com/watch?v=oYeYGgXeys0",
@@ -9225,23 +7973,6 @@
           "route": "八大宝库/般若文库/般若文库9-中观四百论/中观四百论-40",
           "title": "中观四百论 40",
           "label": "《中观四百论》第40讲 智圆法师讲授"
-        }
-      ]
-    },
-    "p4uqsZJ6OHQ": {
-      "video_id": "p4uqsZJ6OHQ",
-      "url": "https://www.youtube.com/watch?v=p4uqsZJ6OHQ",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解9",
-      "page_title": "百法明门论直解9",
-      "label": "大乘百法明门论直解09 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-5590be5f19.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解9",
-          "title": "百法明门论直解9",
-          "label": "大乘百法明门论直解09 | 益西彭措堪布"
         }
       ]
     },
@@ -9534,23 +8265,6 @@
         }
       ]
     },
-    "r0u5zPfrLK0": {
-      "video_id": "r0u5zPfrLK0",
-      "url": "https://www.youtube.com/watch?v=r0u5zPfrLK0",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-2",
-      "page_title": "劝发菩提心文 2",
-      "label": "《劝发菩提心文》第2讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-544358c011.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-2",
-          "title": "劝发菩提心文 2",
-          "label": "《劝发菩提心文》第2讲 智圆法师讲授"
-        }
-      ]
-    },
     "r21mI9IHLnw": {
       "video_id": "r21mI9IHLnw",
       "url": "https://www.youtube.com/watch?v=r21mI9IHLnw",
@@ -9806,40 +8520,6 @@
         }
       ]
     },
-    "ss4d63Zhqxw": {
-      "video_id": "ss4d63Zhqxw",
-      "url": "https://www.youtube.com/watch?v=ss4d63Zhqxw",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-5",
-      "page_title": "佛说十善业道经 5",
-      "label": "《佛说十善业道经》 第5讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-0bd756f445.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-5",
-          "title": "佛说十善业道经 5",
-          "label": "《佛说十善业道经》 第5讲 智圆法师讲授"
-        }
-      ]
-    },
-    "swW0THU8yMY": {
-      "video_id": "swW0THU8yMY",
-      "url": "https://www.youtube.com/watch?v=swW0THU8yMY",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-1",
-      "page_title": "中观纲要 1",
-      "label": "《中观纲要》第1讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-7c1fc4d089.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-1",
-          "title": "中观纲要 1",
-          "label": "《中观纲要》第1讲 智圆法师讲授"
-        }
-      ]
-    },
     "tMlzMuzjujk": {
       "video_id": "tMlzMuzjujk",
       "url": "https://www.youtube.com/watch?v=tMlzMuzjujk",
@@ -10033,23 +8713,6 @@
         }
       ]
     },
-    "uTJf3jv5CLI": {
-      "video_id": "uTJf3jv5CLI",
-      "url": "https://www.youtube.com/watch?v=uTJf3jv5CLI",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-4",
-      "page_title": "佛说十善业道经 4",
-      "label": "《佛说十善业道经》 第4讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-8c01b6cf9d.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-4",
-          "title": "佛说十善业道经 4",
-          "label": "《佛说十善业道经》 第4讲 智圆法师讲授"
-        }
-      ]
-    },
     "uV3apTK1qls": {
       "video_id": "uV3apTK1qls",
       "url": "https://www.youtube.com/watch?v=uV3apTK1qls",
@@ -10064,23 +8727,6 @@
           "route": "八大宝库/法王著作译传/怀业时语乐空红电灵动自光/怀业时语乐空红电灵动自光-1",
           "title": "怀业时语·乐空红电灵动自光 1",
           "label": "怀业时语01 | 益西彭措堪布"
-        }
-      ]
-    },
-    "uXcShmprA0g": {
-      "video_id": "uXcShmprA0g",
-      "url": "https://www.youtube.com/watch?v=uXcShmprA0g",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-4",
-      "page_title": "四法印-有漏皆苦 (4)",
-      "label": "《大圆满前行引导文》讲记第149讲（前行正文第124讲）（益西彭措上师）（2017 06 25 ）（四法印•有漏皆苦04）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-4b5f34f1e6.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-4",
-          "title": "四法印-有漏皆苦 (4)",
-          "label": "《大圆满前行引导文》讲记第149讲（前行正文第124讲）（益西彭措上师）（2017 06 25 ）（四法印•有漏皆苦04）"
         }
       ]
     },
@@ -10166,40 +8812,6 @@
           "route": "八大宝库/弥勒五论/02-辨中边论/辨中边论-18",
           "title": "辨中边论 18",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "vlVn_afX0OI": {
-      "video_id": "vlVn_afX0OI",
-      "url": "https://www.youtube.com/watch?v=vlVn_afX0OI",
-      "section": "净土文库原",
-      "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-1",
-      "page_title": "劝发菩提心文 1",
-      "label": "《劝发菩提心文》第1讲 智圆法师讲授",
-      "drive_subpath": "净土文库原/05-祖师教言/劝发菩提心文",
-      "pages": [
-        {
-          "file": "xianmi-89658c600a.md",
-          "route": "净土文库原/05-祖师教言/劝发菩提心文/劝发菩提心文-1",
-          "title": "劝发菩提心文 1",
-          "label": "《劝发菩提心文》第1讲 智圆法师讲授"
-        }
-      ]
-    },
-    "vmhg0OO-42s": {
-      "video_id": "vmhg0OO-42s",
-      "url": "https://www.youtube.com/watch?v=vmhg0OO-42s",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-8",
-      "page_title": "佛说十善业道经 8",
-      "label": "《佛说十善业道经》 第8讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-1917e736ad.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-8",
-          "title": "佛说十善业道经 8",
-          "label": "《佛说十善业道经》 第8讲 智圆法师讲授"
         }
       ]
     },
@@ -10396,23 +9008,6 @@
         }
       ]
     },
-    "xbeijlYfVuk": {
-      "video_id": "xbeijlYfVuk",
-      "url": "https://www.youtube.com/watch?v=xbeijlYfVuk",
-      "section": "八大宝库",
-      "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-4",
-      "page_title": "中观纲要 4",
-      "label": "《中观纲要》第4讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/般若文库/般若文库13-中观纲要",
-      "pages": [
-        {
-          "file": "xianmi-da7ad421a5.md",
-          "route": "八大宝库/般若文库/般若文库13-中观纲要/中观纲要-4",
-          "title": "中观纲要 4",
-          "label": "《中观纲要》第4讲 智圆法师讲授"
-        }
-      ]
-    },
     "xkVwh7HqouQ": {
       "video_id": "xkVwh7HqouQ",
       "url": "https://www.youtube.com/watch?v=xkVwh7HqouQ",
@@ -10532,23 +9127,6 @@
         }
       ]
     },
-    "yLMmRd5gjx8": {
-      "video_id": "yLMmRd5gjx8",
-      "url": "https://www.youtube.com/watch?v=yLMmRd5gjx8",
-      "section": "八大宝库",
-      "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-7",
-      "page_title": "佛说十善业道经 7",
-      "label": "《佛说十善业道经》 第7讲 智圆法师讲授",
-      "drive_subpath": "八大宝库/佛经宝典系列/佛说十善业道经",
-      "pages": [
-        {
-          "file": "xianmi-b3df5596a6.md",
-          "route": "八大宝库/佛经宝典系列/佛说十善业道经/佛说十善业道经-7",
-          "title": "佛说十善业道经 7",
-          "label": "《佛说十善业道经》 第7讲 智圆法师讲授"
-        }
-      ]
-    },
     "yV2cTbgp2mU": {
       "video_id": "yV2cTbgp2mU",
       "url": "https://www.youtube.com/watch?v=yV2cTbgp2mU",
@@ -10580,23 +9158,6 @@
           "route": "八大宝库/般若文库/四法印第一法印诸行无常/四法印-诸行无常-7",
           "title": "四法印 诸行无常 7",
           "label": "四法印 诸行无常7 益西彭措上师"
-        }
-      ]
-    },
-    "ygwmvaHNoDc": {
-      "video_id": "ygwmvaHNoDc",
-      "url": "https://www.youtube.com/watch?v=ygwmvaHNoDc",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解2",
-      "page_title": "百法明门论直解2",
-      "label": "大乘百法明门论直解02 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-64b0aff0c1.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解2",
-          "title": "百法明门论直解2",
-          "label": "大乘百法明门论直解02 | 益西彭措堪布"
         }
       ]
     },
@@ -10818,40 +9379,6 @@
           "route": "法门类/五观音法门/呼唤观世音/佛冠上的如意珠-简介六字大明咒的功德",
           "title": "佛冠上的如意珠 ——简介六字大明咒的功德",
           "label": "前往 YouTube 观看视频"
-        }
-      ]
-    },
-    "zsYTWwI7pgM": {
-      "video_id": "zsYTWwI7pgM",
-      "url": "https://www.youtube.com/watch?v=zsYTWwI7pgM",
-      "section": "八大宝库",
-      "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-1",
-      "page_title": "四法印-有漏皆苦 (1)",
-      "label": "《大圆满前行引导文》四法印•有漏皆苦01(前行正文第121讲）（益西彭措上师）（2017 06 17 ）",
-      "drive_subpath": "八大宝库/大圆满前行/系列二-普贤上师言教",
-      "pages": [
-        {
-          "file": "xianmi-0b2f7e0239.md",
-          "route": "八大宝库/大圆满前行/系列二-普贤上师言教/普贤上师言教-四法印无常/四法印-有漏皆苦-1",
-          "title": "四法印-有漏皆苦 (1)",
-          "label": "《大圆满前行引导文》四法印•有漏皆苦01(前行正文第121讲）（益西彭措上师）（2017 06 17 ）"
-        }
-      ]
-    },
-    "zz_Vf2Y6dSo": {
-      "video_id": "zz_Vf2Y6dSo",
-      "url": "https://www.youtube.com/watch?v=zz_Vf2Y6dSo",
-      "section": "八大宝库",
-      "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解7",
-      "page_title": "百法明门论直解7",
-      "label": "大乘百法明门论直解07 | 益西彭措堪布",
-      "drive_subpath": "八大宝库/弥勒五论/08-百法明门论直解",
-      "pages": [
-        {
-          "file": "xianmi-52b3d10a6f.md",
-          "route": "八大宝库/弥勒五论/08-百法明门论直解/百法明门论直解7",
-          "title": "百法明门论直解7",
-          "label": "大乘百法明门论直解07 | 益西彭措堪布"
         }
       ]
     }

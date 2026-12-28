@@ -1,6 +1,11 @@
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  parseDriveResourceUrl,
+  cleanDriveLabel,
+  buildDriveProxyUrls,
+} from './src/utils/drive-links.mjs';
 
 function loadSyncedRoutes() {
   const routes = new Set();
@@ -74,6 +79,131 @@ function extractText(node) {
   return node.children.map(extractText).join('');
 }
 
+function getClassList(node) {
+  const cls = node?.properties?.className;
+  if (Array.isArray(cls)) return cls;
+  return cls ? [cls] : [];
+}
+
+function hasImgElement(node) {
+  if (!node) return false;
+  if (node.type === 'element' && node.tagName === 'img') return true;
+  return Array.isArray(node.children) && node.children.some(hasImgElement);
+}
+
+function hasNestedList(node) {
+  if (!Array.isArray(node?.children)) return false;
+  return node.children.some(
+    (c) =>
+      c.type === 'element' && (c.tagName === 'ul' || c.tagName === 'ol' || hasNestedList(c)),
+  );
+}
+
+function isDriveMediaLink(node) {
+  if (node?.type !== 'element' || node.tagName !== 'a') return false;
+  const classes = getClassList(node);
+  const media = node.properties?.['data-drive-media'];
+  return classes.includes('drive-link') && (media === 'audio' || media === 'video');
+}
+
+function findDriveMediaLinks(node, out = []) {
+  if (!Array.isArray(node?.children)) return out;
+  for (const child of node.children) {
+    if (child.type !== 'element') continue;
+    if (child.tagName === 'ul' || child.tagName === 'ol') continue;
+    if (isDriveMediaLink(child)) out.push(child);
+    else findDriveMediaLinks(child, out);
+  }
+  return out;
+}
+
+function createPlayerBox(mediaLink) {
+  const media = mediaLink.properties['data-drive-media'];
+  const src = String(mediaLink.properties.href || '');
+  const name = String(mediaLink.properties['data-drive-name'] || '');
+  const playerNode =
+    media === 'video'
+      ? {
+          type: 'element',
+          tagName: 'video',
+          properties: {
+            controls: true,
+            preload: 'none',
+            playsInline: true,
+            className: ['drive-video-player'],
+            src,
+            'data-drive-name': name,
+          },
+          children: [],
+        }
+      : {
+          type: 'element',
+          tagName: 'audio',
+          properties: {
+            controls: true,
+            preload: 'none',
+            className: ['drive-audio-player'],
+            src,
+            'data-drive-name': name,
+          },
+          children: [],
+        };
+
+  return {
+    type: 'element',
+    tagName: 'div',
+    properties: { className: ['drive-player-box'] },
+    children: [playerNode],
+  };
+}
+
+function createInlineActions({ downloadUrl, downloadFilename, originUrl }) {
+  const chips = [];
+  if (downloadUrl) {
+    chips.push({
+      type: 'element',
+      tagName: 'a',
+      properties: {
+        className: ['drive-chip'],
+        'data-drive-origin-link': 'true',
+        href: downloadUrl,
+        download: downloadFilename || '',
+      },
+      children: [{ type: 'text', value: '下载' }],
+    });
+  }
+  chips.push({
+    type: 'element',
+    tagName: 'a',
+    properties: {
+      className: ['drive-chip', 'drive-chip-origin'],
+      'data-drive-origin-link': 'true',
+      href: originUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      title: '前往 Google Drive 原链接',
+    },
+    children: [{ type: 'text', value: '原链' }],
+  });
+  return {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['drive-inline-actions'] },
+    children: chips,
+  };
+}
+
+function matchResourceCardKind(blockquoteNode) {
+  const text = extractText(blockquoteNode).trim();
+  const kindMap = [
+    ['视频资源', 'video'],
+    ['网盘资料', 'drive'],
+    ['在线文档', 'doc'],
+    ['外部资源', 'link'],
+  ];
+  return kindMap.find(([prefix]) => text.startsWith(prefix + '：') || text.startsWith(prefix + ':'));
+}
+
 function rehypeMirrorEnhance() {
   const { routes: syncedRoutes, byTwoSeg, byLeaf } = loadSyncedRoutes();
 
@@ -91,33 +221,81 @@ function rehypeMirrorEnhance() {
     return null;
   };
 
-  const walk = (node) => {
+  const walk = (node, insideResourceCard = false) => {
     if (!node.children) return;
     node.children = node.children.flatMap((child) => {
-      walk(child);
+      const resourceHit =
+        child.type === 'element' && child.tagName === 'blockquote'
+          ? matchResourceCardKind(child)
+          : null;
+
+      walk(child, insideResourceCard || Boolean(resourceHit));
 
       // Style resource-embed blockquotes (> **视频资源**：[...](url)) as cards
-      if (child.type === 'element' && child.tagName === 'blockquote') {
-        const text = extractText(child).trim();
-        const kindMap = [
-          ['视频资源', 'video'],
-          ['网盘资料', 'drive'],
-          ['在线文档', 'doc'],
-          ['外部资源', 'link'],
-        ];
-        const hit = kindMap.find(([prefix]) => text.startsWith(prefix + '：') || text.startsWith(prefix + ':'));
-        if (hit) {
-          child.properties = child.properties || {};
-          const existing = Array.isArray(child.properties.className)
-            ? child.properties.className
-            : child.properties.className
-              ? [child.properties.className]
-              : [];
-          child.properties.className = [...existing, 'resource-card', `resource-${hit[1]}`];
+      if (resourceHit) {
+        child.properties = child.properties || {};
+        const existing = getClassList(child);
+        child.properties.className = [...existing, 'resource-card', `resource-${resourceHit[1]}`];
+
+        // Attach inline player directly inside <blockquote> (never inside <p>)
+        if (resourceHit[1] === 'drive') {
+          const directP = child.children?.find((c) => c.type === 'element' && c.tagName === 'p');
+          if (directP) {
+            const mediaLinks = findDriveMediaLinks(directP);
+            if (mediaLinks.length === 1) {
+              child.children.push(createPlayerBox(mediaLinks[0]));
+            }
+          }
+        }
+      }
+
+      // Attach inline player directly inside <li> when it holds a single audio/video link
+      if (child.type === 'element' && child.tagName === 'li' && !hasNestedList(child)) {
+        const mediaLinks = findDriveMediaLinks(child);
+        if (mediaLinks.length === 1) {
+          child.children.push(createPlayerBox(mediaLinks[0]));
+        }
+      }
+
+      // Convert standalone audio/video <p> links (e.g. open?id= MP3 lines) into valid block cards
+      if (child.type === 'element' && child.tagName === 'p' && !insideResourceCard) {
+        const meaningful = (child.children || []).filter(
+          (c) => !(c.type === 'text' && !String(c.value || '').trim()),
+        );
+        const mediaLinks = meaningful.filter(isDriveMediaLink);
+        const onlyMediaAndActions = meaningful.every(
+          (c) =>
+            isDriveMediaLink(c) ||
+            (c.type === 'element' &&
+              c.tagName === 'span' &&
+              getClassList(c).includes('drive-inline-actions')),
+        );
+        if (mediaLinks.length === 1 && onlyMediaAndActions) {
+          return [
+            {
+              type: 'element',
+              tagName: 'div',
+              properties: { className: ['drive-media-card'] },
+              children: [
+                {
+                  type: 'element',
+                  tagName: 'div',
+                  properties: { className: ['drive-media-head'] },
+                  children: child.children,
+                },
+                createPlayerBox(mediaLinks[0]),
+              ],
+            },
+          ];
         }
       }
 
       if (child.type === 'element' && child.tagName === 'a') {
+        // Never double-process generated download/origin fallback chips
+        if (child.properties?.['data-drive-origin-link']) {
+          return [child];
+        }
+
         const rawHref = String(child.properties?.href || '').trim();
         const sanitized = rawHref.replace(/[\x00-\x20\x7f]+/g, '');
         const isSafeRelative =
@@ -153,14 +331,89 @@ function rehypeMirrorEnhance() {
               },
             ];
           }
-          // External resource links (YouTube / Google Drive / Docs etc.): keep clickable in new tab
+
+          // Rewrite Google Drive & Docs/Slides/Sheets links to same-origin Pages Functions proxy
+          const parsedDrive = parseDriveResourceUrl(href);
+          if (parsedDrive) {
+            const rawLabel = extractText(child);
+            const titleAttr = String(child.properties?.title || '');
+            const cleanLabel = cleanDriveLabel(rawLabel, titleAttr, parsedDrive);
+            const urls = buildDriveProxyUrls(parsedDrive, cleanLabel);
+
+            if (hasImgElement(child) && !rawLabel.trim()) {
+              child.properties.href = urls.mediaType === 'doc' ? urls.downloadUrl : urls.proxyUrl;
+              child.properties.target = '_blank';
+              child.properties.rel = 'noopener noreferrer';
+              return [child];
+            }
+
+            if (parsedDrive.kind === 'folder') {
+              const toggleBtn = {
+                type: 'element',
+                tagName: 'button',
+                properties: {
+                  type: 'button',
+                  className: ['drive-folder-toggle'],
+                  'data-drive-folder': parsedDrive.id,
+                  'data-drive-name': cleanLabel,
+                  'data-drive-origin': parsedDrive.originUrl,
+                  'aria-expanded': 'false',
+                },
+                children: [
+                  {
+                    type: 'element',
+                    tagName: 'span',
+                    properties: { className: ['drive-folder-caret'], 'aria-hidden': 'true' },
+                    children: [{ type: 'text', value: '▸' }],
+                  },
+                  {
+                    type: 'element',
+                    tagName: 'span',
+                    properties: { className: ['drive-folder-label'] },
+                    children: [{ type: 'text', value: cleanLabel }],
+                  },
+                  {
+                    type: 'element',
+                    tagName: 'span',
+                    properties: { className: ['drive-folder-badge'] },
+                    children: [{ type: 'text', value: '展开目录' }],
+                  },
+                ],
+              };
+              return [toggleBtn, createInlineActions({ originUrl: parsedDrive.originUrl })];
+            }
+
+            if (child.children?.length && child.children.every((c) => c.type === 'text')) {
+              child.children = [{ type: 'text', value: cleanLabel }];
+            }
+            child.properties.href = urls.mediaType === 'doc' ? urls.downloadUrl : urls.proxyUrl;
+            child.properties.target = '_blank';
+            child.properties.rel = 'noopener noreferrer';
+            const existing = getClassList(child);
+            child.properties.className = [
+              ...existing.filter((c) => c !== 'drive-link'),
+              'drive-link',
+              `drive-link-${urls.mediaType}`,
+            ];
+            child.properties['data-drive-kind'] = parsedDrive.kind;
+            child.properties['data-drive-id'] = parsedDrive.id;
+            child.properties['data-drive-media'] = urls.mediaType;
+            child.properties['data-drive-name'] = cleanLabel;
+
+            return [
+              child,
+              createInlineActions({
+                downloadUrl: urls.downloadUrl,
+                downloadFilename: urls.downloadFilename,
+                originUrl: parsedDrive.originUrl,
+              }),
+            ];
+          }
+
+          // External resource links (YouTube / Google Forms / other sites): keep clickable in new tab
           child.properties.target = '_blank';
           child.properties.rel = 'noopener noreferrer';
-          const existing = Array.isArray(child.properties.className)
-            ? child.properties.className
-            : child.properties.className
-              ? [child.properties.className]
-              : [];
+          const existing = getClassList(child);
           if (!existing.includes('ext-link')) {
             child.properties.className = [...existing, 'ext-link'];
           }
@@ -180,7 +433,7 @@ function rehypeMirrorEnhance() {
     });
   };
 
-  return (tree) => walk(tree);
+  return (tree) => walk(tree, false);
 }
 
 export default defineConfig({

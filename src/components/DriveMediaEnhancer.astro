@@ -1,0 +1,296 @@
+---
+// Client-side progressive enhancement for Google Drive folder expansion,
+// single-active audio/video playback, and inline playback error hints.
+---
+<script is:inline>
+  (() => {
+    const scope = document.querySelector('.prose');
+    if (!scope) return;
+
+    const getFolderPanel = (btn) => {
+      const id = btn.getAttribute('data-drive-folder') || '';
+      const existing = btn._drivePanel;
+      if (existing && existing.isConnected) return existing;
+
+      const panel = document.createElement('div');
+      panel.className = 'drive-folder-panel';
+      panel.dataset.driveFolderPanel = id;
+      panel.hidden = true;
+
+      const parentLi = btn.closest('li');
+      const parentCard = btn.closest('blockquote.resource-card');
+      const parentP = btn.closest('p');
+
+      if (parentLi && (!parentCard || parentCard.contains(parentLi))) {
+        parentLi.appendChild(panel);
+      } else if (parentCard && parentP && parentP.parentElement === parentCard) {
+        parentP.insertAdjacentElement('afterend', panel);
+      } else if (parentP && scope.contains(parentP)) {
+        parentP.insertAdjacentElement('afterend', panel);
+      } else {
+        const next = btn.nextElementSibling;
+        const anchor = next && next.classList.contains('drive-inline-actions') ? next : btn;
+        anchor.insertAdjacentElement('afterend', panel);
+      }
+
+      btn._drivePanel = panel;
+      return panel;
+    };
+
+    const createChipLink = (label, href, opts = {}) => {
+      const a = document.createElement('a');
+      a.className = opts.origin ? 'drive-chip drive-chip-origin' : 'drive-chip';
+      a.textContent = label;
+      a.href = href;
+      if (opts.download !== undefined) {
+        a.setAttribute('download', opts.download);
+      } else {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      if (opts.title) a.title = opts.title;
+      return a;
+    };
+
+    const createInlinePlayer = (item) => {
+      const box = document.createElement('div');
+      box.className = 'drive-player-box';
+      const el = document.createElement(item.mediaType === 'video' ? 'video' : 'audio');
+      el.controls = true;
+      el.preload = 'auto';
+      el.className = item.mediaType === 'video' ? 'drive-video-player' : 'drive-audio-player';
+      if (item.mediaType === 'video') el.playsInline = true;
+      el.src = item.proxyUrl;
+      el.setAttribute('data-drive-name', item.name || '');
+      box.appendChild(el);
+      return { box, el };
+    };
+
+    const renderFolderItems = (panel, items, originUrl) => {
+      panel.textContent = '';
+      if (!Array.isArray(items) || items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'drive-folder-status';
+        empty.appendChild(document.createTextNode('目录为空，或当前无法读取内容。'));
+        if (originUrl) {
+          empty.appendChild(document.createTextNode(' '));
+          empty.appendChild(createChipLink('原链查看', originUrl, { origin: true }));
+        }
+        panel.appendChild(empty);
+        return;
+      }
+
+      const list = document.createElement('ul');
+      list.className = 'drive-folder-list';
+
+      for (const item of items) {
+        if (!item || !item.id || !item.name) continue;
+        const li = document.createElement('li');
+        li.className = 'drive-folder-item';
+
+        const row = document.createElement('div');
+        row.className = 'drive-folder-row';
+
+        if (item.kind === 'folder') {
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'drive-folder-toggle';
+          toggle.setAttribute('data-drive-folder', item.id);
+          toggle.setAttribute('data-drive-folder-url', item.proxyUrl);
+          toggle.setAttribute('data-drive-name', item.name);
+          toggle.setAttribute('data-drive-origin', item.originUrl || '');
+          toggle.setAttribute('aria-expanded', 'false');
+
+          const caret = document.createElement('span');
+          caret.className = 'drive-folder-caret';
+          caret.setAttribute('aria-hidden', 'true');
+          caret.textContent = '▸';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'drive-folder-label';
+          lbl.textContent = item.name;
+
+          const badge = document.createElement('span');
+          badge.className = 'drive-folder-badge';
+          badge.textContent = '子目录';
+
+          toggle.append(caret, lbl, badge);
+          row.appendChild(toggle);
+
+          const actions = document.createElement('span');
+          actions.className = 'drive-inline-actions';
+          if (item.originUrl) {
+            actions.appendChild(
+              createChipLink('原链', item.originUrl, { origin: true, title: '前往 Google Drive 原链接' }),
+            );
+          }
+          row.appendChild(actions);
+        } else {
+          const isPlayable = item.mediaType === 'audio' || item.mediaType === 'video';
+          const mainLink = document.createElement('a');
+          mainLink.className = `drive-link drive-link-${item.mediaType || 'other'}`;
+          mainLink.textContent = item.name;
+          if (item.mediaType === 'doc' || item.mediaType === 'other') {
+            mainLink.href = item.downloadUrl || item.proxyUrl;
+            mainLink.setAttribute('download', item.name);
+          } else {
+            mainLink.href = item.proxyUrl;
+            mainLink.target = '_blank';
+            mainLink.rel = 'noopener noreferrer';
+          }
+          row.appendChild(mainLink);
+
+          const actions = document.createElement('span');
+          actions.className = 'drive-inline-actions';
+
+          if (isPlayable) {
+            const playBtn = document.createElement('button');
+            playBtn.type = 'button';
+            playBtn.className = 'drive-chip drive-play-btn';
+            playBtn.textContent = '播放';
+            playBtn.addEventListener('click', () => {
+              const existingBox = li._playerBox;
+              if (existingBox && existingBox.isConnected) {
+                const mediaEl = existingBox.querySelector('audio, video');
+                if (mediaEl) mediaEl.pause();
+                existingBox.remove();
+                li._playerBox = null;
+                playBtn.textContent = '播放';
+                return;
+              }
+              const { box, el } = createInlinePlayer(item);
+              li._playerBox = box;
+              li.appendChild(box);
+              playBtn.textContent = '收起';
+              el.play().catch(() => {});
+            });
+            actions.appendChild(playBtn);
+          }
+
+          if (item.downloadUrl) {
+            actions.appendChild(createChipLink('下载', item.downloadUrl, { download: item.name }));
+          }
+          if (item.originUrl) {
+            actions.appendChild(
+              createChipLink('原链', item.originUrl, { origin: true, title: '前往 Google Drive 原链接' }),
+            );
+          }
+          row.appendChild(actions);
+        }
+
+        li.appendChild(row);
+        list.appendChild(li);
+      }
+
+      panel.appendChild(list);
+    };
+
+    const loadFolder = async (btn, panel) => {
+      const id = btn.getAttribute('data-drive-folder') || '';
+      const url = btn.getAttribute('data-drive-folder-url') || `/api/drive/folder/${encodeURIComponent(id)}`;
+      const originUrl = btn.getAttribute('data-drive-origin') || '';
+
+      panel.textContent = '';
+      const status = document.createElement('div');
+      status.className = 'drive-folder-status';
+      status.textContent = '正在读取网盘目录…';
+      panel.appendChild(status);
+      panel.dataset.loading = 'true';
+
+      try {
+        const resp = await fetch(url, { headers: { Accept: 'application/json' } });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data?.error || `读取失败（HTTP ${resp.status}）`);
+        }
+        panel.dataset.loaded = 'true';
+        delete panel.dataset.loading;
+        renderFolderItems(panel, data?.items || [], originUrl);
+      } catch (err) {
+        delete panel.dataset.loading;
+        panel.textContent = '';
+        const errBox = document.createElement('div');
+        errBox.className = 'drive-folder-status is-error';
+        errBox.appendChild(
+          document.createTextNode(
+            `目录加载失败：${err?.message || '请稍后重试'}`,
+          ),
+        );
+        const actions = document.createElement('span');
+        actions.className = 'drive-inline-actions';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'drive-chip';
+        retry.textContent = '重试';
+        retry.addEventListener('click', () => loadFolder(btn, panel));
+        actions.appendChild(retry);
+        if (originUrl) {
+          actions.appendChild(createChipLink('原链', originUrl, { origin: true }));
+        }
+        errBox.appendChild(document.createTextNode(' '));
+        errBox.appendChild(actions);
+        panel.appendChild(errBox);
+      }
+    };
+
+    scope.addEventListener('click', (event) => {
+      const btn = event.target?.closest?.('.drive-folder-toggle[data-drive-folder]');
+      if (!btn || !scope.contains(btn)) return;
+      event.preventDefault();
+
+      const panel = getFolderPanel(btn);
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      const nextOpen = !isOpen;
+      btn.setAttribute('aria-expanded', String(nextOpen));
+      panel.hidden = !nextOpen;
+
+      const badge = btn.querySelector('.drive-folder-badge');
+      if (badge) {
+        const isSub = Boolean(btn.closest('.drive-folder-panel'));
+        badge.textContent = nextOpen ? '收起' : isSub ? '子目录' : '展开目录';
+      }
+
+      if (nextOpen && panel.dataset.loaded !== 'true' && panel.dataset.loading !== 'true') {
+        loadFolder(btn, panel);
+      }
+    });
+
+    // Ensure only one audio/video element plays at a time
+    scope.addEventListener(
+      'play',
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLMediaElement)) return;
+        for (const el of scope.querySelectorAll('audio, video')) {
+          if (el !== target && !el.paused) el.pause();
+        }
+      },
+      true,
+    );
+
+    // Show friendly inline error hint when proxied media fails to load
+    scope.addEventListener(
+      'error',
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLMediaElement)) return;
+        const box = target.closest('.drive-player-box');
+        if (!box || box.querySelector('.drive-player-error')) return;
+        const hint = document.createElement('p');
+        hint.className = 'drive-player-error';
+        hint.textContent = '在线播放加载失败（可能受 Google 网盘临时限流影响），请尝试点击「下载」或「原链」。';
+        box.appendChild(hint);
+      },
+      true,
+    );
+
+    const clearError = (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLMediaElement)) return;
+      const hint = target.closest('.drive-player-box')?.querySelector('.drive-player-error');
+      if (hint) hint.remove();
+    };
+    scope.addEventListener('playing', clearError, true);
+    scope.addEventListener('loadeddata', clearError, true);
+  })();
+</script>

@@ -1762,6 +1762,244 @@ button:active {
   pointer-events: none;
 }
 
+/* Google Drive Proxy: Inline Actions, Media Players & Expandable Folder Browser */
+.prose .drive-link {
+  word-break: break-word;
+}
+
+.prose .drive-inline-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.45rem;
+  vertical-align: middle;
+  font-family: var(--font-sans);
+}
+
+.prose .drive-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--jade);
+  background: var(--jade-soft);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.prose .drive-chip-origin {
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+}
+
+.prose .drive-play-btn {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prose .drive-chip:hover {
+    border-color: var(--jade-border);
+    color: var(--jade);
+    text-decoration: none;
+  }
+
+  .prose .drive-play-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+.prose .drive-media-card {
+  margin: 0.9rem 0;
+  padding: 0.85rem 1.05rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.prose .drive-media-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
+.prose .drive-media-head .drive-inline-actions {
+  margin-left: 0;
+}
+
+.prose .drive-player-box {
+  margin-top: 0.65rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.prose .drive-audio-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.prose .drive-video-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 460px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.prose .drive-player-error {
+  margin: 0.45rem 0 0;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--cinnabar);
+  background: var(--cinnabar-soft);
+  border-radius: 6px;
+}
+
+.prose .drive-folder-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.prose .drive-folder-label {
+  word-break: break-word;
+}
+
+.prose .drive-folder-caret {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--gold);
+  transition: transform 150ms ease;
+}
+
+.prose .drive-folder-toggle[aria-expanded="true"] .drive-folder-caret {
+  transform: rotate(90deg);
+}
+
+.prose .drive-folder-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 9999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prose .drive-folder-toggle:hover {
+    border-color: var(--gold);
+    background: var(--paper);
+  }
+}
+
+.prose .drive-folder-panel {
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.prose .drive-folder-panel[hidden] {
+  display: none;
+}
+
+.prose blockquote.resource-card .drive-folder-list,
+.prose .drive-folder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prose blockquote.resource-card .drive-folder-item,
+.prose .drive-folder-item {
+  margin: 0;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.prose blockquote.resource-card .drive-folder-item:last-child,
+.prose .drive-folder-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.prose .drive-folder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+}
+
+.prose .drive-folder-row .drive-inline-actions {
+  margin-left: 0;
+}
+
+.prose .drive-folder-status {
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
+.prose .drive-folder-status.is-error {
+  color: var(--cinnabar);
+}
+
+@media (max-width: 640px) {
+  .prose .drive-inline-actions {
+    margin-left: 0.25rem;
+  }
+
+  .prose .drive-media-card {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .prose .drive-folder-panel {
+    padding: 0.55rem 0.65rem;
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

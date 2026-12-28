@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ReaderDrawer from '../components/ReaderDrawer.astro';
+import DriveMediaEnhancer from '../components/DriveMediaEnhancer.astro';
 import { getPageIndex, routeToHref, type PageEntry } from '../utils/site';
 
 export async function getStaticPaths() {
@@ -199,4 +200,5 @@ const pageTitle =
   </div>
 
   <ReaderDrawer />
+  <DriveMediaEnhancer />
 </Base>

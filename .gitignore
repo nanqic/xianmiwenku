@@ -9,3 +9,4 @@ __pycache__/
 .dev.vars*
 search-import.sql
 functions/_lib/drive-allowlist.generated.js
+release-artifacts/

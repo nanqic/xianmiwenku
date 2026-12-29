@@ -6,6 +6,7 @@ on:
   push:
     tags:
       - "*"
+      - "!static-*"
   schedule:
     # Mondays 03:00 UTC (11:00 Asia/Shanghai)
     - cron: "0 3 * * 1"
@@ -23,6 +24,14 @@ on:
         description: "Force re-downloading images even for unchanged pages"
         type: boolean
         default: false
+      skip_sync:
+        description: "Skip crawling and only build & publish a static Release from current main"
+        type: boolean
+        default: false
+      publish_release:
+        description: "Package compiled dist/ as .tar.gz and publish a GitHub Release"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -40,6 +49,9 @@ jobs:
       INCLUDE_FAMEN: ${{ inputs.include_famen }}
       MAX_PAGES: ${{ inputs.max_pages }}
       REFRESH_IMAGES: ${{ inputs.refresh_images }}
+      SKIP_SYNC: ${{ inputs.skip_sync }}
+      PUBLISH_RELEASE: ${{ inputs.publish_release }}
+      KEEP_STATIC_RELEASES: "12"
       EVENT_NAME: ${{ github.event_name }}
     steps:
       - uses: actions/checkout@v4
@@ -47,15 +59,18 @@ jobs:
           ref: main
 
       - uses: actions/setup-python@v5
+        if: env.SKIP_SYNC != 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: scripts/requirements-sync.txt
 
       - name: Install Python dependencies
+        if: env.SKIP_SYNC != 'true'
         run: pip install -r scripts/requirements-sync.txt
 
       - name: Crawl / sync
+        if: env.SKIP_SYNC != 'true'
         run: |
           set -euo pipefail
           MAX_PAGES="${MAX_PAGES:-0}"
@@ -74,28 +89,66 @@ jobs:
           fi
           python scripts/sync_xianmixuezi.py "${ARGS[@]}"
 
-      - name: Check for changes
+      - name: Check for changes and release plan
         id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          CHANGED="false"
+          if [ "${SKIP_SYNC:-false}" = "true" ]; then
+            echo "Skipping sync; checking release plan for current main."
+          elif [ -z "$(git status --porcelain)" ]; then
             echo "No content changes."
           else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            CHANGED="true"
             git status --short | head -n 50
           fi
+          echo "changed=${CHANGED}" >> "$GITHUB_OUTPUT"
+
+          MAX_PAGES="${MAX_PAGES:-0}"
+          SHOULD_RELEASE="false"
+          if [ "$MAX_PAGES" != "0" ]; then
+            echo "Dry-run limit max_pages=${MAX_PAGES}; skipping static release."
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "${PUBLISH_RELEASE:-true}" = "false" ]; then
+            echo "publish_release=false; skipping static release."
+          elif [ "$CHANGED" = "true" ] || [ "${SKIP_SYNC:-false}" = "true" ]; then
+            SHOULD_RELEASE="true"
+          else
+            LATEST_TAG="$(
+              gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+                --jq '.[] | select(.draft == false and (.tag_name | test("^static-[0-9]{4}-[0-9]{2}-[0-9]{2}$"))) | .tag_name' \
+                | sort -r \
+                | awk 'NR==1{print}'
+            )"
+            if [ -z "$LATEST_TAG" ]; then
+              echo "No existing static release found; will publish initial static release."
+              SHOULD_RELEASE="true"
+            else
+              HEAD_SHA="$(git rev-parse HEAD)"
+              LS_OUT="$(git ls-remote origin "refs/tags/${LATEST_TAG}" "refs/tags/${LATEST_TAG}^{}" || true)"
+              LATEST_SHA="$(printf '%s\n' "$LS_OUT" | awk '$2 ~ /\^\{\}$/ { peeled=$1 } $2 !~ /\^\{\}$/ && $1 != "" { plain=$1 } END { print (peeled != "" ? peeled : plain) }')"
+              if [ "$LATEST_SHA" != "$HEAD_SHA" ]; then
+                echo "HEAD (${HEAD_SHA}) differs from latest static release ${LATEST_TAG} (${LATEST_SHA:-missing}); will publish."
+                SHOULD_RELEASE="true"
+              else
+                echo "Latest static release ${LATEST_TAG} already matches HEAD (${HEAD_SHA})."
+              fi
+            fi
+          fi
+          echo "should_release=${SHOULD_RELEASE}" >> "$GITHUB_OUTPUT"
 
       - uses: pnpm/action-setup@v4
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true' || steps.changes.outputs.should_release == 'true'
 
       - uses: actions/setup-node@v4
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true' || steps.changes.outputs.should_release == 'true'
         with:
           node-version: "22"
           cache: pnpm
 
       - name: Validate build
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true' || steps.changes.outputs.should_release == 'true'
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
@@ -131,3 +184,65 @@ jobs:
           git add -A src/content src/data public scripts/.sync_manifest.json
           git commit -m "chore(sync): mirror updates from xianmixuezi.com ($(date -u +'%Y-%m-%d'))"
           git push origin main
+
+      - name: Package static release
+        id: pack
+        if: steps.changes.outputs.should_release == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/package-static-release.mjs \
+            --commit "$(git rev-parse HEAD)" \
+            --repo "$GITHUB_REPOSITORY" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        if: steps.changes.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.pack.outputs.tag }}
+          RELEASE_TITLE: ${{ steps.pack.outputs.title }}
+          ARCHIVE_PATH: ${{ steps.pack.outputs.archive_path }}
+          CHECKSUM_PATH: ${{ steps.pack.outputs.checksum_path }}
+          NOTES_PATH: ${{ steps.pack.outputs.notes_path }}
+        run: |
+          set -euo pipefail
+          HEAD_SHA="$(git rev-parse HEAD)"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Updating existing release ${RELEASE_TAG} -> ${HEAD_SHA}"
+            git tag -f "$RELEASE_TAG" "$HEAD_SHA"
+            git push -f origin "refs/tags/${RELEASE_TAG}"
+            gh release upload "$RELEASE_TAG" "$ARCHIVE_PATH" "$CHECKSUM_PATH" --clobber
+            gh release edit "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes-file "$NOTES_PATH" --latest
+          elif git ls-remote --exit-code --tags origin "refs/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Tag ${RELEASE_TAG} already exists without a release; updating tag and creating release."
+            git tag -f "$RELEASE_TAG" "$HEAD_SHA"
+            git push -f origin "refs/tags/${RELEASE_TAG}"
+            gh release create "$RELEASE_TAG" "$ARCHIVE_PATH" "$CHECKSUM_PATH" \
+              --title "$RELEASE_TITLE" \
+              --notes-file "$NOTES_PATH" \
+              --latest
+          else
+            echo "Creating release ${RELEASE_TAG} at ${HEAD_SHA}"
+            gh release create "$RELEASE_TAG" "$ARCHIVE_PATH" "$CHECKSUM_PATH" \
+              --target "$HEAD_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes-file "$NOTES_PATH" \
+              --latest
+          fi
+
+          KEEP="${KEEP_STATIC_RELEASES:-12}"
+          OLD_TAGS="$(
+            gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+              --jq '.[] | select(.draft == false and (.tag_name | test("^static-[0-9]{4}-[0-9]{2}-[0-9]{2}$"))) | .tag_name' \
+              | sort -r \
+              | awk -v keep="$KEEP" -v cur="$RELEASE_TAG" 'NR > keep && $0 != cur { print }'
+          )"
+          if [ -n "$OLD_TAGS" ]; then
+            while IFS= read -r old_tag; do
+              [ -n "$old_tag" ] || continue
+              echo "Pruning old static release ${old_tag}"
+              if ! gh release delete "$old_tag" --cleanup-tag --yes; then
+                echo "::warning::Failed to delete old static release ${old_tag}."
+              fi
+            done <<< "$OLD_TAGS"
+          fi

@@ -13,6 +13,7 @@
     "sync:dry": "python3 scripts/sync_xianmixuezi.py --include-famen --max-pages 20 --dry-run",
     "search:sql": "node scripts/build-search-sql.mjs",
     "drive:allowlist": "node scripts/build-drive-allowlist.mjs",
+    "youtube:map": "python3 scripts/sync-youtube-drive-map.py",
     "release:pack": "node scripts/package-static-release.mjs",
     "test": "node --test tests/*.test.mjs"
   },

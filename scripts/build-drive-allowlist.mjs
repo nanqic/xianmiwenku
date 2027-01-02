@@ -94,6 +94,30 @@ export function buildDriveAllowlist({
     }
   }
 
+  const ytMapPath = path.join(rootDir, 'src/data/youtube-drive-map.json');
+  if (fs.existsSync(ytMapPath)) {
+    try {
+      const ytMap = JSON.parse(fs.readFileSync(ytMapPath, 'utf8'));
+      if (ytMap?.videos && typeof ytMap.videos === 'object') {
+        for (const entry of Object.values(ytMap.videos)) {
+          addIfValid(fileIds, entry?.fileId);
+        }
+      }
+      if (ytMap?.playlists && typeof ytMap.playlists === 'object') {
+        for (const pl of Object.values(ytMap.playlists)) {
+          addIfValid(folderIds, pl?.folderId);
+          if (Array.isArray(pl?.items)) {
+            for (const item of pl.items) {
+              addIfValid(fileIds, item?.fileId);
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.warn(`[drive-allowlist] warning: failed to read youtube-drive-map: ${err.message}`);
+    }
+  }
+
   const sortedFiles = [...fileIds].sort();
   const sortedFolders = [...folderIds].sort();
   const sortedDocs = [...docKeys].sort();

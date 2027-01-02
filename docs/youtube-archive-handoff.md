@@ -220,6 +220,8 @@ python3 scripts/archive_youtube_to_gdrive.py \
    - 建议在构建期（`astro.config.mjs` / `scripts/build-drive-allowlist.mjs`）读取一份独立的 `youtube_id -> gdrive_file_id` 映射表做改写和加白，**避免直接修改 `src/content/pages/*.md`**，防止被每周一自动运行的 `scripts/sync_xianmixuezi.py` 覆盖。
    - 另外请留意：Google Drive 对高热度单文件存在日下载配额限制，因此原 YouTube 链接仍建议保留作为「原链」备用。
 
+> **状态更新**：以上接入已完成。`显密文库-YouTube视频归档` 已设为只读公开链接（不可搜索发现），并通过 `scripts/sync-youtube-drive-map.py` 生成 `src/data/youtube-drive-map.json`（不修改 `src/content/pages/*.md`）。构建期自动将已归档视频和播放列表改写为本站 `/api/drive/file/[id]` 代理播放器与 `/data/yt-playlists/[id].json` 选集列表，原 YouTube 链接保留为新窗口打开的「YouTube 备用」。后续新增归档后执行 `pnpm run youtube:map` 刷新即可。
+
 ## 6. 备注：站点播放器兼容性修复已同步推送
 
 此前发现老旧 `mpeg4 (mp4v)` 编码的 `.mp4` 在浏览器 `<video>` 中会出现「无画面、只有声音」的问题，已在仓库 `main` 分支完成修复并推送：

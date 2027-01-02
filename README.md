@@ -35,6 +35,10 @@ pnpm run build   # 构建输出 dist/
 - 可选 Cloudflare Pages 环境变量：
   - `GOOGLE_DRIVE_API_KEY`：配置后优先走 Google Drive API v3（更稳定、减少匿名直链限流），失败自动回退匿名直链。
   - `DRIVE_PROXY_SECRET`：目录子项 HMAC 签名密钥（不设置时使用构建期生成的随机密钥）。
+- 已归档 YouTube 视频 / 播放列表代理映射：
+  - `src/data/youtube-drive-map.json` 记录 `youtube_id -> gdrive_file_id` 与播放列表选集映射（已纳入构建期白名单，不改动 `src/content/pages/*.md`，避免被每周自动同步覆盖）。
+  - 构建时自动改写为 `/api/drive/file/[id]` 内嵌播放器与 `/data/yt-playlists/[id].json` 选集面板，原 YouTube 链接保留为新窗口打开的「YouTube 备用」。
+  - 后续若网盘归档目录新增视频，运行 `pnpm run youtube:map`（`scripts/sync-youtube-drive-map.py`）即可刷新映射表。
 
 ## 静态发行版（GitHub Releases）
 

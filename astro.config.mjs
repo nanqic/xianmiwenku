@@ -6,6 +6,13 @@ import {
   cleanDriveLabel,
   buildDriveProxyUrls,
 } from './src/utils/drive-links.mjs';
+import {
+  parseYouTubeUrl,
+  cleanYouTubeLabel,
+  loadYouTubeDriveMap,
+  buildYouTubeVideoProxyUrls,
+  buildYouTubePlaylistJsonUrl,
+} from './src/utils/youtube-links.mjs';
 
 function loadSyncedRoutes() {
   const routes = new Set();
@@ -122,6 +129,7 @@ function createPlayerBox(mediaLink) {
   const src = String(mediaLink.properties.href || '');
   const name = String(mediaLink.properties['data-drive-name'] || '');
   const downloadUrl = String(mediaLink.properties['data-drive-download'] || '');
+  const ytOrigin = String(mediaLink.properties['data-yt-origin'] || '');
   const playerNode =
     media === 'video'
       ? {
@@ -135,6 +143,7 @@ function createPlayerBox(mediaLink) {
             src,
             'data-drive-name': name,
             ...(downloadUrl ? { 'data-drive-download': downloadUrl } : {}),
+            ...(ytOrigin ? { 'data-yt-origin': ytOrigin } : {}),
           },
           children: [],
         }
@@ -159,7 +168,13 @@ function createPlayerBox(mediaLink) {
   };
 }
 
-function createInlineActions({ downloadUrl, downloadFilename, originUrl }) {
+function createInlineActions({
+  downloadUrl,
+  downloadFilename,
+  originUrl,
+  originLabel = '原链',
+  originTitle = '前往 Google Drive 原链接',
+}) {
   const chips = [];
   if (downloadUrl) {
     chips.push({
@@ -183,9 +198,9 @@ function createInlineActions({ downloadUrl, downloadFilename, originUrl }) {
       href: originUrl,
       target: '_blank',
       rel: 'noopener noreferrer',
-      title: '前往 Google Drive 原链接',
+      title: originTitle,
     },
-    children: [{ type: 'text', value: '原链' }],
+    children: [{ type: 'text', value: originLabel }],
   });
   return {
     type: 'element',
@@ -208,6 +223,7 @@ function matchResourceCardKind(blockquoteNode) {
 
 function rehypeMirrorEnhance() {
   const { routes: syncedRoutes, byTwoSeg, byLeaf } = loadSyncedRoutes();
+  const ytMap = loadYouTubeDriveMap();
 
   const resolveSyncedRoute = (mirrorRoute) => {
     if (syncedRoutes.has(mirrorRoute)) return mirrorRoute;
@@ -240,7 +256,7 @@ function rehypeMirrorEnhance() {
         child.properties.className = [...existing, 'resource-card', `resource-${resourceHit[1]}`];
 
         // Attach inline player directly inside <blockquote> (never inside <p>)
-        if (resourceHit[1] === 'drive') {
+        if (resourceHit[1] === 'drive' || resourceHit[1] === 'video') {
           const directP = child.children?.find((c) => c.type === 'element' && c.tagName === 'p');
           if (directP) {
             const mediaLinks = findDriveMediaLinks(directP);
@@ -415,7 +431,102 @@ function rehypeMirrorEnhance() {
             ];
           }
 
-          // External resource links (YouTube / Google Forms / other sites): keep clickable in new tab
+          // Rewrite archived YouTube videos & playlists to same-origin Drive proxy; keep YouTube as new-tab fallback
+          const parsedYt = parseYouTubeUrl(href);
+          if (parsedYt) {
+            const rawLabel = extractText(child);
+            if (!(hasImgElement(child) && !rawLabel.trim())) {
+              if (parsedYt.kind === 'playlist' && ytMap.playlists?.[parsedYt.id]) {
+                const pl = ytMap.playlists[parsedYt.id];
+                const items = Array.isArray(pl.items) ? pl.items : [];
+                if (items.length > 0) {
+                  const cleanLabel = cleanYouTubeLabel(rawLabel, pl.title);
+                  const countStr = String(items.length);
+                  const toggleBtn = {
+                    type: 'element',
+                    tagName: 'button',
+                    properties: {
+                      type: 'button',
+                      className: ['drive-folder-toggle', 'yt-playlist-toggle'],
+                      'data-yt-playlist': parsedYt.id,
+                      'data-yt-playlist-url': buildYouTubePlaylistJsonUrl(parsedYt.id),
+                      'data-yt-count': countStr,
+                      'data-drive-name': cleanLabel,
+                      'data-drive-origin': parsedYt.originUrl,
+                      'aria-expanded': 'false',
+                    },
+                    children: [
+                      {
+                        type: 'element',
+                        tagName: 'span',
+                        properties: { className: ['drive-folder-caret'], 'aria-hidden': 'true' },
+                        children: [{ type: 'text', value: '▸' }],
+                      },
+                      {
+                        type: 'element',
+                        tagName: 'span',
+                        properties: { className: ['drive-folder-label'] },
+                        children: [{ type: 'text', value: cleanLabel }],
+                      },
+                      {
+                        type: 'element',
+                        tagName: 'span',
+                        properties: { className: ['drive-folder-badge'] },
+                        children: [{ type: 'text', value: `展开选集（${countStr} 集）` }],
+                      },
+                    ],
+                  };
+                  return [
+                    toggleBtn,
+                    createInlineActions({
+                      originUrl: parsedYt.originUrl,
+                      originLabel: 'YouTube 备用',
+                      originTitle: '在新窗口打开 YouTube 备用链接',
+                    }),
+                  ];
+                }
+              }
+
+              const videoKey = parsedYt.kind === 'video' ? parsedYt.id : parsedYt.videoId;
+              const videoEntry = videoKey ? ytMap.videos?.[videoKey] : null;
+              if (videoEntry) {
+                const cleanLabel = cleanYouTubeLabel(rawLabel, videoEntry.title);
+                const urls = buildYouTubeVideoProxyUrls(videoEntry);
+                if (child.children?.length && child.children.every((c) => c.type === 'text')) {
+                  child.children = [{ type: 'text', value: cleanLabel }];
+                }
+                child.properties.href = urls.proxyUrl;
+                child.properties.target = '_blank';
+                child.properties.rel = 'noopener noreferrer';
+                const existing = getClassList(child);
+                child.properties.className = [
+                  ...existing.filter((c) => c !== 'drive-link'),
+                  'drive-link',
+                  'drive-link-video',
+                  'yt-archive-link',
+                ];
+                child.properties['data-drive-kind'] = 'file';
+                child.properties['data-drive-id'] = videoEntry.fileId;
+                child.properties['data-drive-media'] = 'video';
+                child.properties['data-drive-name'] = videoEntry.filename;
+                child.properties['data-drive-download'] = urls.downloadUrl;
+                child.properties['data-yt-origin'] = parsedYt.originUrl;
+
+                return [
+                  child,
+                  createInlineActions({
+                    downloadUrl: urls.downloadUrl,
+                    downloadFilename: urls.downloadFilename,
+                    originUrl: parsedYt.originUrl,
+                    originLabel: 'YouTube 备用',
+                    originTitle: '在新窗口打开 YouTube 备用链接',
+                  }),
+                ];
+              }
+            }
+          }
+
+          // External resource links (unarchived YouTube / Google Forms / other sites): keep clickable in new tab
           child.properties.target = '_blank';
           child.properties.rel = 'noopener noreferrer';
           const existing = getClassList(child);
